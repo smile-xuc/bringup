@@ -28,17 +28,17 @@
 
 | 商业化品类 | 商业项目／商业集成例子 | 开发者项目例子 | 判断要点与仓内依据 |
 |---|---|---|---|
-| 01 IPC／AI 视觉 | Wyze Duo Cam Doorbell：门铃硬件与 Cam Unlimited Pro 服务；Frigate：可集成的开源 NVR 软件 | jetson-inference：Jetson 推理指南与视觉示例 | [商业产品](../../awesome/commercial-products/by-category/01-ipc.md)、[开源项目](../../awesome/open-source/by-category/01-ipc.md)。门铃商品、NVR 软件和推理示例是不同交付对象；套餐能力按地区与机型区分。 |
-| 02 AI 眼镜 | Ray-Ban Meta Gen 2：眼镜整机、手机应用与 AI 服务 | OpenGlass：基于 XIAO ESP32-S3 的开源眼镜原型 | [商业产品](../../awesome/commercial-products/by-category/02-ai-glasses.md)、[开源项目](../../awesome/open-source/by-category/02-ai-glasses.md)。OpenGlass 的原型身份不影响眼镜品类商业化；MIT 本身也不证明原型已有佩戴、续航和整机交付能力。 |
-| 03 AI 玩具／陪伴 | Curio Grem／Gabbo：玩具整机与配套服务；小智固件：商业设备可用的终端基础 | 小智社区后端：语音编排与设备管理的开发验证组合 | [商业产品](../../awesome/commercial-products/by-category/03-toys-companion.md)、[开源项目](../../awesome/open-source/by-category/03-toys-companion.md)、[小智分层导读](../../solutions/by-solution/02-xiaozhi.md)。小智固件、具体社区后端和托管服务分别判断，不能互相代替许可或生产条件。 |
-| 04 Agent 硬件 | SwitchBot AI Hub：家庭中枢整机与 VLM 服务；OpenEmbodied：上游定位面向量产的硬件接入方案 | Muse Gadget SDK＋默认 SDK Token：当前条款下的个人非商业开发组合 | [商业产品](../../awesome/commercial-products/by-category/04-agent-hardware.md)、[开源项目](../../awesome/open-source/by-category/04-agent-hardware.md)、[Muse 案例与 Token 条款](../../solutions/by-category/04-agent-hardware/04-cases.md)。SDK 开源不自动授予商业平台接入权；方案商量产定位也不等于本仓完成量产验收。 |
-| 05 桌宠 | StackChan：公开销售、软硬件开源且可二次开发的桌面机器人 | ElectronBot：表情屏与动作硬件参考；StackChan 同样面向开发者 | [商业产品](../../awesome/commercial-products/by-category/05-desktop-pet.md)、[开源项目](../../awesome/open-source/by-category/05-desktop-pet.md)。StackChan 同时具有开发者用途和商业产品属性，是二者不互斥的直接例子；ElectronBot 的 GPL-3.0 不能解读成禁止商用。 |
-| 06 AI 耳机 | Timekettle WT2 Edge／W3：耳机整机与手机翻译应用 | RTranslator：可配合蓝牙耳机的开源翻译 App；OpenEarable：耳部感知开发平台 | [商业产品](../../awesome/commercial-products/by-category/06-ai-earphone.md)、[开源项目](../../awesome/open-source/by-category/06-ai-earphone.md)。翻译 App、传感平台与可购买耳机分别描述，不把软件参考当成耳机整机。 |
-| 07 录音卡／会议盒子 | Plaud Note：硬件销售与转写／摘要套餐 | whisper.cpp：本地语音识别组件；本仓 map-reduce-summary：长录音摘要示例 | [商业产品](../../awesome/commercial-products/by-category/07-recorder.md)、[开源项目](../../awesome/open-source/by-category/07-recorder.md)、[品类参考实现](../../solutions/by-category/07-recorder/README.md)。组件和示例可进入商业流水线；它们自身不等于完整录音设备与订阅服务。 |
-| 08 智能手表／健康可穿戴 | WHOOP 5.0／MG：可穿戴硬件与会员服务 | InfiniTime：PineTime 社区固件；Open-Smartwatch OS：开源手表系统 | [商业产品](../../awesome/commercial-products/by-category/08-smart-watch.md)、[开源项目](../../awesome/open-source/by-category/08-smart-watch.md)。固件的开发者定位与商业使用权限分别判断；GPL 不等于非商业许可，健康解读能力也不自动代表医疗用途资质。 |
-| 09 具身智能 | Unitree Go2：销售中的机器人本体；Universal Robots e-Series：协作臂与集成商交付 | LeRobot：机器人学习框架；SO-ARM100／SO-101：开源机械臂与训练参考 | [商业产品](../../awesome/commercial-products/by-category/09-embodied.md)、[开源项目](../../awesome/open-source/by-category/09-embodied.md)。本体销售、训练框架和具体作业单元分别判断，不能因本仓只做模拟动作就把上游本体列为 demo。 |
+| 01 IPC／AI 视觉 | Wyze Duo Cam Doorbell：门铃硬件与 Cam Unlimited Pro 服务；Frigate：可集成的开源 NVR 软件 | jetson-inference：Jetson 推理指南与视觉示例 | [商业产品](../awesome/commercial-products/by-category/01-ipc.md)、[开源项目](../awesome/open-source/by-category/01-ipc.md)。门铃商品、NVR 软件和推理示例是不同交付对象；套餐能力按地区与机型区分。 |
+| 02 AI 眼镜 | Ray-Ban Meta Gen 2：眼镜整机、手机应用与 AI 服务 | OpenGlass：基于 XIAO ESP32-S3 的开源眼镜原型 | [商业产品](../awesome/commercial-products/by-category/02-ai-glasses.md)、[开源项目](../awesome/open-source/by-category/02-ai-glasses.md)。OpenGlass 的原型身份不影响眼镜品类商业化；MIT 本身也不证明原型已有佩戴、续航和整机交付能力。 |
+| 03 AI 玩具／陪伴 | Curio Grem／Gabbo：玩具整机与配套服务；小智固件：商业设备可用的终端基础 | 小智社区后端：语音编排与设备管理的开发验证组合 | [商业产品](../awesome/commercial-products/by-category/03-toys-companion.md)、[开源项目](../awesome/open-source/by-category/03-toys-companion.md)、[小智分层导读](../solutions/by-solution/02-xiaozhi.md)。小智固件、具体社区后端和托管服务分别判断，不能互相代替许可或生产条件。 |
+| 04 Agent 硬件 | SwitchBot AI Hub：家庭中枢整机与 VLM 服务；OpenEmbodied：上游定位面向量产的硬件接入方案 | Muse Gadget SDK＋默认 SDK Token：当前条款下的个人非商业开发组合 | [商业产品](../awesome/commercial-products/by-category/04-agent-hardware.md)、[开源项目](../awesome/open-source/by-category/04-agent-hardware.md)、[Muse 案例与 Token 条款](../solutions/by-category/04-agent-hardware/04-cases.md)。SDK 开源不自动授予商业平台接入权；方案商量产定位也不等于本仓完成量产验收。 |
+| 05 桌宠 | StackChan：公开销售、软硬件开源且可二次开发的桌面机器人 | ElectronBot：表情屏与动作硬件参考；StackChan 同样面向开发者 | [商业产品](../awesome/commercial-products/by-category/05-desktop-pet.md)、[开源项目](../awesome/open-source/by-category/05-desktop-pet.md)。StackChan 同时具有开发者用途和商业产品属性，是二者不互斥的直接例子；ElectronBot 的 GPL-3.0 不能解读成禁止商用。 |
+| 06 AI 耳机 | Timekettle WT2 Edge／W3：耳机整机与手机翻译应用 | RTranslator：可配合蓝牙耳机的开源翻译 App；OpenEarable：耳部感知开发平台 | [商业产品](../awesome/commercial-products/by-category/06-ai-earphone.md)、[开源项目](../awesome/open-source/by-category/06-ai-earphone.md)。翻译 App、传感平台与可购买耳机分别描述，不把软件参考当成耳机整机。 |
+| 07 录音卡／会议盒子 | Plaud Note：硬件销售与转写／摘要套餐 | whisper.cpp：本地语音识别组件；本仓 map-reduce-summary：长录音摘要示例 | [商业产品](../awesome/commercial-products/by-category/07-recorder.md)、[开源项目](../awesome/open-source/by-category/07-recorder.md)、[品类参考实现](../solutions/by-category/07-recorder/README.md)。组件和示例可进入商业流水线；它们自身不等于完整录音设备与订阅服务。 |
+| 08 智能手表／健康可穿戴 | WHOOP 5.0／MG：可穿戴硬件与会员服务 | InfiniTime：PineTime 社区固件；Open-Smartwatch OS：开源手表系统 | [商业产品](../awesome/commercial-products/by-category/08-smart-watch.md)、[开源项目](../awesome/open-source/by-category/08-smart-watch.md)。固件的开发者定位与商业使用权限分别判断；GPL 不等于非商业许可，健康解读能力也不自动代表医疗用途资质。 |
+| 09 具身智能 | Unitree Go2：销售中的机器人本体；Universal Robots e-Series：协作臂与集成商交付 | LeRobot：机器人学习框架；SO-ARM100／SO-101：开源机械臂与训练参考 | [商业产品](../awesome/commercial-products/by-category/09-embodied.md)、[开源项目](../awesome/open-source/by-category/09-embodied.md)。本体销售、训练框架和具体作业单元分别判断，不能因本仓只做模拟动作就把上游本体列为 demo。 |
 
-品类的商业模式与客户背景见 [按品类总览](../../solutions/by-category/README.md)；商品收录规则见 [商业产品库](../../awesome/commercial-products/README.md)。开发者项目的名称、主品类与技术描述沿用 [开源项目库](../../awesome/open-source/README.md)。正式采购或集成时再按所选版本、地区和服务合同核实商业条件。
+品类的商业模式与客户背景见 [按品类总览](../solutions/by-category/README.md)；商品收录规则见 [商业产品库](../awesome/commercial-products/README.md)。开发者项目的名称、主品类与技术描述沿用 [开源项目库](../awesome/open-source/README.md)。正式采购或集成时再按所选版本、地区和服务合同核实商业条件。
 
 ## 三条 ESP32 路线如何分层
 
@@ -50,7 +50,7 @@
 | ESP-Skainet 离线语音控制 | ESP-SR／ESP-Skainet 的 ESPRESSIF MIT 限用于乐鑫产品，商用唤醒词与商标权利另核对；满足条件的组件可用于商业集成。官方示例是开发起点。 | 提供中文命令 → 白名单 → LED → ACK 的设计与预算；LED 映射、防重复和回执仍是集成工作，尚无烧录和误触发率实测。 |
 | ESP32 Camera 拍照问答 | esp32-camera 驱动 Apache-2.0 可用于商业集成；许可范围是驱动。固件框架、云服务和完整设备各有交付条件。 | 提供 JPEG 捕获 → 导出 → 网页问答的参考设计；网页上传能力已实现，设备采集尚未实测，产品 HTTPS 网关与设备回传尚待集成。 |
 
-上述固定版本 README、许可正文与构建依据见 [本轮 review 的硬件链路](ITERATION_REVIEW.md#三条硬件链路)。小智的固件、组件、托管云和自建后端分层也见 [小智方案导读](../../solutions/by-solution/02-xiaozhi.md#2-仓库与部署形态)。这些条件应写在相应组件或组合旁，不能把后端的一条限制扩展为整个生态的商业结论。
+上述固定版本 README、许可正文与构建依据见 [本轮 review 的硬件链路](ITERATION_REVIEW.md#三条硬件链路)。小智的固件、组件、托管云和自建后端分层也见 [小智方案导读](../solutions/by-solution/02-xiaozhi.md#2-仓库与部署形态)。这些条件应写在相应组件或组合旁，不能把后端的一条限制扩展为整个生态的商业结论。
 
 ## 页面与文档的使用方式
 

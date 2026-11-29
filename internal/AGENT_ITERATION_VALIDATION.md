@@ -26,8 +26,8 @@
 
 ## 范围与证据等级
 
-- **A：体验中心与项目能力更新**：[审计](app/CAPABILITY_AUDIT.md)、[开发指南](../solutions/by-solution/12-agent-capabilities.md)、四组实验室页面、本地 runner、实际 MM core 客户端。
-- **B：独立原理文章**：[从语音聊天到语音 Agent：真正缺的是哪一层？](voice-agent-runtime.html)，包含三层职责、具体任务、机制取舍、两种方案与 Demo 入口。
+- **A：体验中心与项目能力更新**：[审计](CAPABILITY_AUDIT.md)、[开发指南](../solutions/by-solution/12-agent-capabilities.md)、四组实验室页面、本地 runner、实际 MM core 客户端。
+- **B：独立原理文章**：[从语音聊天到语音 Agent：真正缺的是哪一层？](../docs/voice-agent-runtime.html)，包含三层职责、具体任务、机制取舍、两种方案与 Demo 入口。
 - 九个既有 Bailian 注册场景仍为 `pending-live`，`live_records=0`；没有通过新实验室的测试改变它们的验证状态。本文中的“通过”只适用于明确列出的检查。
 - 网页实验室与 Node 状态 runner 是 `mock`；`inspect_media.py` 是 `local-tools`，实际调用 Qwen-MM-Plugins core MCP，但没有宿主模型或云端模型理解。CLI 帮助验证也不代表执行了模型命令。
 

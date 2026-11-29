@@ -6,7 +6,7 @@ const money=values=>fmtYuan(values);
 const badge=()=>html`<span class="chip ${POSITION.design.cls}" data-reference-design>${POSITION.design.label}</span>`;
 const positioning=p=>html`<dl class="kv" data-hardware-positioning><dt>上游商业集成基础</dt><dd data-upstream-basis>${p.assessment.upstream}</dd><dt>选用组合与条件</dt><dd data-integration-boundary>${p.assessment.combination}</dd><dt>本仓交付与验证</dt><dd data-delivery-evidence>${p.assessment.delivery}</dd></dl>`;
 export function renderHardware(view,reg,id) {
-  document.title='AIHW · 硬件方案';
+  document.title='Bringup · 硬件方案';
   const project=PROJECTS.find(p=>p.id===id);
   if(id&&!project){mountPage(view,html`<h1>没有这个硬件方案</h1><a href="#/hardware">返回硬件方案</a>`);return;}
   if(!project){
@@ -16,7 +16,7 @@ export function renderHardware(view,reg,id) {
       <section class="section panel"><h2>如何阅读这些参考设计</h2><p>先看上游项目提供哪些商业集成基础，再核对所选固件、后端和服务组合的条件，最后看本仓的具体交付与验证证据。</p><p>开发者工具也可以用于商业集成。品类与具体项目的用途见各品类项目页；这里的“实机待验证”仅描述本仓这套设计的进度。</p><a href="#/cost-lab">打开跑测账本，准备模型费用核对</a></section>`);
     return;
   }
-  document.title=project.title+' · AIHW';
+  document.title=project.title+' · Bringup';
   const page=mountPage(view,html`<div class="subbar"><a class="back-link" href="#/hardware">${icon('back')}全部硬件方案</a></div>
     <header class="page-head"><div class="chips">${badge()}<span class="chip warn">本仓实机待验证</span></div><h1>${project.title}</h1><p>${project.summary}</p></header>
     <section class="section panel"><h2>上游基础、组合条件与交付进度</h2>${positioning(project)}</section>

@@ -24,23 +24,23 @@
 
 | 12 | [🧪 跨能力实验室与开发路线](./12-agent-capabilities.md) | 🛠️ 交互样本 / 本地工具 | CLI 校验、媒体证据、纯语音任务控制与视觉上下文；各能力另附固定源码路径 | 浏览器无 Key 状态演练；MM core 实际媒体处理无模型调用，与 08–11 的专题 Demo 互补 |
 
-> 千问方案的子形态：[Omni 实时端到端 · Runtime Host 中间层](./01-qwen/omni-realtime/) — Qwen-Omni-Realtime 端到端实时语音 + 自建宿主，适合桌面 / 伴随机器人等对首字延迟和拟人度要求高的高价值单品。可视化架构页：<https://smile-xuc.github.io/aihw-starter/omni-runtime-host.html>
+> 千问方案的子形态：[Omni 实时端到端 · Runtime Host 中间层](./01-qwen/omni-realtime/) — Qwen-Omni-Realtime 端到端实时语音 + 自建宿主，适合桌面 / 伴随机器人等对首字延迟和拟人度要求高的高价值单品。可视化架构页：<https://smile-xuc.github.io/bringup/omni-runtime-host.html>
 
 > **与品类维度对齐**：`solutions/by-category/` 下 01–09 现均为完整版（README + 商业 + 方案 + 算账 + 案例 + FAQ + 可跑 demo）。本目录是横切视图，不重复维护品类正文。
 
 ## 方案延迟横评
 
-同一场景（如「孩子问一个问题到听到回答」）下，不同技术架构串起来的实际体感延迟差异，是选型最直观的决策依据。以下数据来自 [benchmark/](../benchmark/) 目录的可复现 demo。
+同一场景（如「孩子问一个问题到听到回答」）下，不同技术架构串起来的实际体感延迟差异，是选型最直观的决策依据。以下数据来自 [benchmark/](../../benchmark/) 目录的可复现 demo。
 
 **体感延迟**定义：从音频发起请求，到 TTS 第一帧音频播出（即用户说完话到听到 AI 第一个字的等待时间）。
 
 | 方案链路 | 体感延迟（轻/复杂/搜索） | 并发承载 | 语义打断 | Demo |
 |---|---|---|---|---|
-| 千问大模型串接（ASR → LLM → TTS，阻塞式） | 5502 / 9449 / 7416 ms | 依不同模型而定，可扩容 | 不支持 | [method1_blocking](../benchmark/scripts/method1_blocking_sdk.py) |
-| 千问大模型串接（ASR → LLM → TTS，流式） | 2473 / 2846 / 2980 ms | 依不同模型而定，可扩容 | 不支持 | [method2_streaming](../benchmark/scripts/method2_streaming_sdk.py) |
-| 百炼硬件 Agent 开发平台（Agent Studio for Hardware，原多模态交互开发套件，全双工） | **997 / 1058 / 1660 ms** | 默认 10 QPS，可扩容 | 支持 | [method4_duplex](../benchmark/scripts/method4_duplex_sdk.py) |
-| Qwen-Omni 端到端（qwen3.5-omni-flash，HTTP 流式） | **1204 / 1317 / 1318 ms** | 可扩容 | 支持 | [method3_omni](../benchmark/scripts/method3_omni_sdk.py) |
-| Qwen-Omni Realtime（qwen3.5-omni-flash-realtime，WebSocket 双工） | **347 / 375 / 433 ms** | 可扩容 | 支持 | [method3_omni_realtime](../benchmark/scripts/method3_omni_realtime_sdk.py) |
+| 千问大模型串接（ASR → LLM → TTS，阻塞式） | 5502 / 9449 / 7416 ms | 依不同模型而定，可扩容 | 不支持 | [method1_blocking](../../benchmark/scripts/method1_blocking_sdk.py) |
+| 千问大模型串接（ASR → LLM → TTS，流式） | 2473 / 2846 / 2980 ms | 依不同模型而定，可扩容 | 不支持 | [method2_streaming](../../benchmark/scripts/method2_streaming_sdk.py) |
+| 百炼硬件 Agent 开发平台（Agent Studio for Hardware，原多模态交互开发套件，全双工） | **997 / 1058 / 1660 ms** | 默认 10 QPS，可扩容 | 支持 | [method4_duplex](../../benchmark/scripts/method4_duplex_sdk.py) |
+| Qwen-Omni 端到端（qwen3.5-omni-flash，HTTP 流式） | **1204 / 1317 / 1318 ms** | 可扩容 | 支持 | [method3_omni](../../benchmark/scripts/method3_omni_sdk.py) |
+| Qwen-Omni Realtime（qwen3.5-omni-flash-realtime，WebSocket 双工） | **347 / 375 / 433 ms** | 可扩容 | 支持 | [method3_omni_realtime](../../benchmark/scripts/method3_omni_realtime_sdk.py) |
 
 > ⚠️ 延迟数据因网络环境会略有不同，以上为特定测试环境下的参考值，具体测试条件见下方说明。
 
@@ -51,7 +51,7 @@
 - **体感延迟**：从音频发起请求到 TTS 第一帧音频返回的时间
 - **测试语音样本**：统一 3 句短问答，覆盖轻度 / 复杂 / 搜索（需联网）三档
 
-> 🧪 **Demo 位置**：可运行 benchmark 脚本位于 [`benchmark/`](../benchmark/)，含 3 段测试音频 + SDK/CLI 两套脚本，可完整复现表格中数字。测试机、网络环境、时间点等前置条件写在 [benchmark/README.md](../benchmark/README.md)。
+> 🧪 **Demo 位置**：可运行 benchmark 脚本位于 [`benchmark/`](../../benchmark/)，含 3 段测试音频 + SDK/CLI 两套脚本，可完整复现表格中数字。测试机、网络环境、时间点等前置条件写在 [benchmark/README.md](../../benchmark/README.md)。
 
 ---
 

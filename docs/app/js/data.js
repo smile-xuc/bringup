@@ -62,7 +62,7 @@ export const label = (map, id) => map.get(id) || id;
 
 // 仓库里的文件、目录 → GitHub 链接
 export function repoLink(reg, path, dir = false) {
-  const base = (dir ? reg.repo.tree_base : reg.repo.blob_base) || `https://github.com/smile-xuc/aihw-starter/${dir ? 'tree' : 'blob'}/master/`;
+  const base = (dir ? reg.repo.tree_base : reg.repo.blob_base) || `https://github.com/smile-xuc/bringup/${dir ? 'tree' : 'blob'}/master/`;
   return base + String(path).replace(/^\/+/, '').split('/').map(encodeURIComponent).join('/');
 }
 

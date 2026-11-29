@@ -1,7 +1,7 @@
 <!-- HERO:START -->
 <div align="center">
 
-<sub><a href="../../../README.md">🏠 aihw-starter</a> &nbsp;›&nbsp; <a href="README.md">🧸 AI 玩具 / 陪伴 / 儿童伴学</a> &nbsp;›&nbsp; <b>💰 成本与计费</b></sub>
+<sub><a href="../../../README.md">🏠 Bringup</a> &nbsp;›&nbsp; <a href="README.md">🧸 AI 玩具 / 陪伴 / 儿童伴学</a> &nbsp;›&nbsp; <b>💰 成本与计费</b></sub>
 
 # 💰 玩具陪伴 & 儿童伴学 成本与计费
 

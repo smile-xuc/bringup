@@ -2,7 +2,7 @@
 
 本目录交付：**开发者测量工具**，用于比较指定样本的技术链路。该定位仅描述本仓脚本，品类与被测方案的商业化能力、服务和组件许可独立判断；样本延迟与产品 SLA 分别验收。
 
-本目录包含对 [by-solution](../by-solution/) 中"方案延迟横评"表格的可复现 demo。
+本目录包含对 [by-solution](../solutions/by-solution/) 中"方案延迟横评"表格的可复现 demo。
 
 同一批测试样本，用不同技术链路跑一遍，量化「首包延迟」和「端到端延迟」。
 
@@ -63,7 +63,7 @@ export DASHSCOPE_API_KEY=sk-...
 ### 3. 跑 SDK 版
 
 ```bash
-cd solutions/benchmark
+cd benchmark
 
 # 方案 1（阻塞式）
 python3 scripts/method1_blocking_sdk.py
@@ -80,7 +80,7 @@ python3 scripts/method3_omni_sdk.py
 ### 4. 跑 CLI 版
 
 ```bash
-cd solutions/benchmark
+cd benchmark
 
 # 方案 1 · CLI 单条
 ./scripts/method1_blocking_cli.sh samples/q1_light.wav
@@ -171,7 +171,7 @@ WebSocket 双工协议 + server_vad，体感延迟 ≈ 330～394ms，比 HTTP �
 ## 目录结构
 
 ```
-solutions/benchmark/
+benchmark/
 ├── README.md                        # 本文件
 ├── .env.example                     # API Key 配置模板
 ├── samples/                         # 测试音频样本 (wav)

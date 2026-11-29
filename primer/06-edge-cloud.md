@@ -1,7 +1,7 @@
 <!-- HERO:START -->
 <div align="center">
 
-<sub><a href="../README.md">🏠 aihw-starter</a> &nbsp;›&nbsp; <a href="README.md">📚 AI 通识</a> &nbsp;›&nbsp; <b>06 端云协同基础</b></sub>
+<sub><a href="../README.md">🏠 Bringup</a> &nbsp;›&nbsp; <a href="README.md">📚 AI 通识</a> &nbsp;›&nbsp; <b>06 端云协同基础</b></sub>
 
 # 06 · 端云协同基础：什么任务适合端、什么必须上云
 

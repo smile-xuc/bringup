@@ -42,7 +42,7 @@ export function fragment(content) {
   return t.content.firstElementChild;
 }
 
-export const REPO = 'https://github.com/smile-xuc/aihw-starter';
+export const REPO = 'https://github.com/smile-xuc/bringup';
 
 export function repoUrl(path, dir = false) {
   const clean = String(path).replace(/^\/+|\/+$/g, '');
@@ -74,6 +74,7 @@ const PATHS = {
   arm: '<path d="M4 21h16M7 21v-4l4-5m3-2 3-5 3 2-1 3M6 5l4 5m0-7L7 6"/><circle cx="12" cy="12" r="3"/>',
   chart: '<path d="M4 3v17h17M8 15v-3m5 3V8m5 7V5"/>',
   arrow: '<path d="M5 12h14m-6-6 6 6-6 6"/>',
+  code: '<path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-14-2 18"/>',
   upload: '<path d="M12 16V3m-5 5 5-5 5 5M4 16v4h16v-4"/>',
 };
 export const icon = (name, cls = '') =>

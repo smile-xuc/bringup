@@ -40,7 +40,7 @@
 
 ### 实时性与拟人化：设计与公开数据
 
-- **链路**：前台是端到端 Realtime 模型（音频进、音频出），不走 ASR → LLM → TTS 三段。本仓 [benchmark](../benchmark/README.md) 中同走 Realtime 协议的 `qwen3.5-omni-flash-realtime` 体感延迟为 347 / 375 / 433 ms（轻 / 复杂 / 搜索），百炼硬件 Agent 开发平台（Agent Studio for Hardware，原多模态交互开发套件）全双工为 997 / 1058 / 1660 ms；Qwen-Audio-Realtime 和本项目尚未纳入实测，项目也未公布首包时延。
+- **链路**：前台是端到端 Realtime 模型（音频进、音频出），不走 ASR → LLM → TTS 三段。本仓 [benchmark](../../benchmark/README.md) 中同走 Realtime 协议的 `qwen3.5-omni-flash-realtime` 体感延迟为 347 / 375 / 433 ms（轻 / 复杂 / 搜索），百炼硬件 Agent 开发平台（Agent Studio for Hardware，原多模态交互开发套件）全双工为 997 / 1058 / 1660 ms；Qwen-Audio-Realtime 和本项目尚未纳入实测，项目也未公布首包时延。
 - **对话节奏**：`smart_turn` 结合声学与语义判断轮次，用户插话即停止播报；慢任务交给后台，前台不冷场，结果等用户说完再合并播报。
 - **人格一致**：音色、人格文件和长期记忆跨会话保留。Qwen-Audio-3.0-Realtime-Plus 的第三方榜单成绩见 [千问方案第 6 节](./01-qwen/README.md)。
 - **项目自测**（[技术报告](https://arxiv.org/abs/2609.25195)，本仓未复现）：自建座舱基准 134 例、41 个业务工具，前台 Qwen Audio 3.0 Realtime Plus、后台 `qwen3.8-max`。前台直连与后台委派混合执行的任务成功率为 91.04%，只用前台直连为 72.39%，全部委派为 80.60%；前台直连在 48 个多步任务中只完成 14 个。在 80 个所有配置都成功的轮次上，混合执行的平均任务执行时延为 4.729 s，比前台直连低 26.73%，比全部委派低 30.91%（从用户说完计到任务完成，不含回复生成与播放）。
@@ -68,7 +68,7 @@ Gateway（自托管：本机 / 家用电脑 / NAS / 自有服务器，Node.js 22
 
 上游已提供的示例：桌面办公、智能座舱、X-Omni 视觉对话、AI Passport、零售与航空客服；具身智能、直播助手为「规划中」（见[项目 README](https://github.com/QwenAudio/qwen-audio-agent) 与[示例索引](https://qwenaudio.github.io/qwen-audio-agent/zh/scenarios/)）。其中独立硬件终端只有 AI Passport（ESP32-C3，半双工）。本仓在 Agent 硬件品类有两个钉 npm 2.0.1 的开发者示例：[Demo C](../by-category/04-agent-hardware/demo/qwen-audio-agent/)（仅前台，说「你好」验证全双工语音回合）和 [Demo D](../by-category/04-agent-hardware/demo/qwen-audio-agent/acp-edit/)（语音委派 ACP 后台改 fixture 文件），均待真 Key 验证；AI Passport 只链上游[示例目录](https://github.com/QwenAudio/qwen-audio-agent/tree/v2.0.1/examples/ai-passport)，本仓不烧录固件。下表是适配判断，不是已落地案例。
 
-另有[纯语音状态演练](https://smile-xuc.github.io/aihw-starter/app/#/lab/voice)，可无 Key 检查停播、更新、批准、取消和交付；它不连接真实 Gateway，不替代 Demo C / D 的服务验收。
+另有[纯语音状态演练](https://smile-xuc.github.io/bringup/app/#/lab/voice)，可无 Key 检查停播、更新、批准、取消和交付；它不连接真实 Gateway，不替代 Demo C / D 的服务验收。
 
 | 品类 | 适配度 | 说明 |
 |---|:-:|---|

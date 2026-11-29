@@ -5,7 +5,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light"><meta name="theme-color" content="#fafaf8">
 <meta name="description" content="周五晚上同一句话：调灯、看牙还缺啥、打一张奖状。听 L1、L2、L3 分别怎么接，以及机器背后实际跑了什么。">
-<title>同一句话，三种厚度：语音硬件后面到底差在哪 · AIHW Starter</title>
+<title>同一句话，三种厚度：语音硬件后面到底差在哪 · Bringup</title>
 <link rel="icon" href="app/icons/icon-192.png">
 <style>
 :root{--paper:#fafaf8;--ink:#202322;--muted:#626b61;--blue:#345be8;--line:#e5e7e1}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.95 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}a{color:var(--blue);text-underline-offset:4px}a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:4px}h1,h2{line-height:1.45;letter-spacing:-.025em}h1{font-size:clamp(32px,4.5vw,54px);font-weight:650;max-width:950px;margin:20px 0}h2{font-size:27px;margin:0 0 24px}p{margin:0 0 23px}.wrap{max-width:1100px;margin:auto;padding:0 32px}.top{border-bottom:1px solid var(--line)}.top .wrap{display:flex;justify-content:space-between;align-items:center;min-height:76px;gap:18px;flex-wrap:wrap;padding-block:14px}.brand{font-size:21px;font-weight:750;color:var(--ink);text-decoration:none}.top nav{display:flex;gap:24px;font-size:14px}.hero{padding:58px 0 34px;border-bottom:1px solid var(--line)}.eyebrow{font-size:12px;letter-spacing:.1em;color:var(--blue)}.lead{max-width:730px;font-size:20px;color:var(--muted)}.meta{font-size:13px;color:var(--muted)}.layout{display:grid;grid-template-columns:170px minmax(0,700px);gap:56px;padding-block:40px 70px}.toc{position:sticky;top:24px;height:fit-content;font-size:13px}.toc a{display:block;padding:7px 0;color:var(--muted);text-decoration:none}.toc summary{font-weight:650;margin-bottom:12px;cursor:pointer}.article{min-width:0}.article section{margin-bottom:42px;padding-bottom:28px;border-bottom:1px solid var(--line);scroll-margin-top:24px}.article p{color:#3e4942}.article strong{color:var(--ink);font-weight:650}.anchor{scroll-margin-top:24px}.demo-note{font-size:14px;color:var(--muted);padding-left:17px;border-left:2px solid #bec9ed;margin-top:28px}code{font:13px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}.developer-note{font-size:15px}.developer-note h2{font-size:24px}.sources{font-size:13px;overflow-wrap:anywhere}.sources summary{cursor:pointer;color:var(--muted)}.sources li{margin-block:10px}.sources ol{padding-left:24px}.skip{position:absolute;top:-80px;left:20px;background:white;padding:10px}.skip:focus{top:10px}footer{border-top:1px solid var(--line);padding:26px 0;font-size:13px}@media(max-width:850px){.layout{display:block;padding-top:24px}.article{max-width:700px}}@media(max-width:480px){.wrap{padding-inline:20px}.hero{padding-top:32px}.top nav{gap:14px;font-size:12px}h2{font-size:24px}.lead{font-size:18px}.toc nav{column-gap:20px}.toc a{break-inside:avoid}.layout{padding-top:24px}body{font-size:16px}.article section{margin-bottom:30px;padding-bottom:20px}}
@@ -81,12 +81,12 @@ html.js .layer-panel:not(.is-on){height:0;overflow:hidden;margin:0;max-width:100
 <body>
 <a class="skip" href="#article">跳到正文</a>
 <div id="progress" aria-hidden="true"></div>
-<header class="top"><div class="wrap"><a class="brand" href="index.html">AIHW Starter</a><nav aria-label="主导航"><a href="index.html#deep-title">原理阅读</a><a href="app/#/lab">能力实验室</a><a href="https://github.com/smile-xuc/aihw-starter">GitHub</a></nav></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">Bringup</a><nav aria-label="主导航"><a href="index.html#deep-title">原理阅读</a><a href="app/#/lab">能力实验室</a><a href="https://github.com/smile-xuc/bringup">GitHub</a></nav></div></header>
 <div class="hero"><div class="wrap"><p class="eyebrow">原理阅读 · 2026-10-26</p><h1>同一句话，三种厚度：<br>语音硬件后面到底差在哪</h1><p class="lead">同一句人话，三种方案。你听到的后半段不一样，机器背后跑的也不一样。</p><nav class="roadmap" aria-label="读法地图"><a href="#scene"><b>场景</b>周五晚上</a><a href="#l1"><b>L1</b>听见并分发</a><a href="#l2"><b>L2</b>把事办完</a><a href="#l3"><b>L3</b>生成再落地</a><a href="#compare"><b>表</b>对照</a><a href="#read"><b>问</b>读案例</a><a href="#l2-deep"><b>附录</b>L2 深挖</a></nav></div></div>
 <div class="wrap layout">
 <aside class="toc"><details open><summary><span class="toc-kicker">本文内容</span><span class="toc-now">当前：文首</span></summary><nav aria-label="文章目录"><a href="#scene">周五晚上那句话</a><a href="#l1">L1 · 听见并分发</a><a href="#l2">L2 · 把事办完</a><a href="#l3">L3 · 生成再落地</a><a href="#compare">对照一张表</a><a href="#read">读案例三问</a><a href="#l2-deep">L2 深挖附录</a><a href="#state">改口</a><a href="#visual">旧画面</a><a href="#delivery">晚一点播报</a><a href="#sources">开发者说明与来源</a></nav></details></aside>
 <main class="article" id="article">
-<p class="layers-link">分层怎么划，写在仓库说明的 <a href="https://github.com/smile-xuc/aihw-starter/blob/master/README.md#ai-硬件方案分层">AI 硬件方案分层</a>。这篇接着那一节，把同一句话听完。</p>
+<p class="layers-link">分层怎么划，写在仓库说明的 <a href="https://github.com/smile-xuc/bringup/blob/master/README.md#ai-硬件方案分层">AI 硬件方案分层</a>。这篇接着那一节，把同一句话听完。</p>
 <section id="scene">
 <h2>周五晚上，同一句话</h2>
 <p>周五晚上七点半。你抱着娃从幼儿园回来，手里还拎着要修的标签机。沙发上的音箱亮了一下。</p>
@@ -255,19 +255,19 @@ html.js .layer-panel:not(.is-on){height:0;overflow:hidden;margin:0;max-width:100
 </section>
 <section id="sources" class="developer-note">
 <h2>留给准备动手的读者</h2>
-<p>附录里的打印机检查是一个假设任务。版本关联、旧批准失效和画面过期策略是本文的集成建议，本站 Demo 用本地状态逻辑演示这些做法，不代表已经接通上游服务。网页和 Node runner 均无模型请求；真实本地路径见<a href="https://github.com/smile-xuc/aihw-starter/blob/master/solutions/by-solution/12-agent-capabilities.md">四组能力开发指南</a>，其中另有 <a href="app/#/lab/cli">CLI 命令模板</a>和<a href="app/#/lab/media">媒体证据演练</a>。</p>
+<p>附录里的打印机检查是一个假设任务。版本关联、旧批准失效和画面过期策略是本文的集成建议，本站 Demo 用本地状态逻辑演示这些做法，不代表已经接通上游服务。网页和 Node runner 均无模型请求；真实本地路径见<a href="https://github.com/smile-xuc/bringup/blob/master/solutions/by-solution/12-agent-capabilities.md">四组能力开发指南</a>，其中另有 <a href="app/#/lab/cli">CLI 命令模板</a>和<a href="app/#/lab/media">媒体证据演练</a>。</p>
 <p>纯语音方案可从电脑上的 Gateway、WebUI 麦克风和已配置的 Qwen Code 后台开始。<code>AGENT_PROTOCOL=none</code> 只用于前台聊天，不执行后台任务。本文依据 main 提交 <code>d2a8dc4</code>；仓内 Demo C / D 使用已发布的 npm 2.0.1，默认模型和前台 Key 变量有所不同。安装时沿同一条版本路径操作；<code>/api/health</code> 返回正常，也不代表一次任务已经成功。</p>
 <p>视觉方案的完整桌面路径需要 macOS 12+、Node.js ≥22.13；源码构建还需 Xcode 命令行工具，Host 与 daemon 要配套。项目的主动观察按每秒一帧、每轮两秒运行；记忆虽保存在本地，整理与向量化仍会调用配置的模型服务。具体设置和依赖以固定源码及开发指南为准。</p>
-<p>CLI 接受本地媒体路径时可能上传临时服务存储。MM core 原生媒体工具不另发模型请求，但宿主理解图像仍可能走云端并计费。本文没有付费模型、真实语音、macOS Host 或整机实测；已做与未做的检查见<a href="https://github.com/smile-xuc/aihw-starter/blob/master/docs/AGENT_ITERATION_VALIDATION.md">验收记录</a>。</p>
+<p>CLI 接受本地媒体路径时可能上传临时服务存储。MM core 原生媒体工具不另发模型请求，但宿主理解图像仍可能走云端并计费。本文没有付费模型、真实语音、macOS Host 或整机实测；已做与未做的检查见<a href="https://github.com/smile-xuc/bringup/blob/master/internal/AGENT_ITERATION_VALIDATION.md">验收记录</a>。</p>
 <details class="sources" open><summary>源码与延伸阅读</summary><ol>
 <li id="source-audio"><a href="https://github.com/QwenAudio/qwen-audio-agent/blob/d2a8dc45b9b49d560c876eb7ed449eb9b90df1b9/docs/architecture/deep-dive.zh.md">qwen-audio-agent 架构说明</a>：任务关联、修改、权限、确认式取消与播放回执；<a href="https://github.com/QwenAudio/qwen-audio-agent/blob/d2a8dc45b9b49d560c876eb7ed449eb9b90df1b9/docs/getting-started/quickstart.zh.md">快速开始</a>；<a href="https://github.com/QwenAudio/qwen-audio-agent/blob/d2a8dc45b9b49d560c876eb7ed449eb9b90df1b9/docs/contract.md">Gateway contract</a>。<span id="source-quickstart"></span></li>
 <li id="source-live"><a href="https://github.com/QwenLM/Qwen-Live-Harness/blob/b2d17b8706b226ff7792683ecd8f050f18f9752e/README_ZH.md">Qwen-Live-Harness 项目说明</a>：平台要求、视觉输入、主动观察与本地记忆。</li>
 <li id="source-cli"><a href="https://github.com/modelstudioai/cli/blob/3c8031f4d994c30820eb4d145d9404ba4a0acd39/skills/bailian-gen/SKILL.md">Bailian CLI 媒体命令与上传约定</a>；<a id="source-mm" href="https://github.com/QwenLM/Qwen-MM-Plugins/blob/d7ca19a9c8b60f02a86350706ff5e19095c33850/src/capabilities/core/skill/SKILL.md">Qwen-MM-Plugins core 工具说明</a>。</li>
 </ol><p>源码复核日期：2026-10-25。上面的具体时序用于解释机制，不是产品效果或性能测量。</p></details>
 </section>
-<p class="meta"><a href="https://github.com/smile-xuc/aihw-starter/blob/master/README.md#ai-硬件方案分层">返回 AI 硬件方案分层</a> · <a href="omni-runtime-host.html">继续阅读：多模态 Runtime Host</a> · <a href="index.html#deep-title">返回原理阅读</a></p>
+<p class="meta"><a href="https://github.com/smile-xuc/bringup/blob/master/README.md#ai-硬件方案分层">返回 AI 硬件方案分层</a> · <a href="omni-runtime-host.html">继续阅读：多模态 Runtime Host</a> · <a href="index.html#deep-title">返回原理阅读</a></p>
 </main></div>
-<footer><div class="wrap">AIHW Starter · <a href="app/#/lab">能力实验室</a></div></footer>
+<footer><div class="wrap">Bringup · <a href="app/#/lab">能力实验室</a></div></footer>
 <script>
 (function(){
   "use strict";

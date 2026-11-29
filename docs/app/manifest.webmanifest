@@ -1,6 +1,6 @@
 {
-  "name": "AIHW Starter · 体验中心",
-  "short_name": "AIHW",
+  "name": "Bringup · 体验中心",
+  "short_name": "Bringup",
   "description": "探索九个商业化品类，体验照片问答与会议纪要，查看硬件参考设计和成本账本。",
   "lang": "zh-CN",
   "start_url": "./",

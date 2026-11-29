@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/smile-xuc/aihw-starter/blob/master/solutions/demo-standard/registry.schema.json",
+  "$id": "https://github.com/smile-xuc/bringup/blob/master/solutions/demo-standard/registry.schema.json",
   "title": "aihw-starter 方案注册表 aihw/registry@0.1",
   "description": "build_registry.py 生成的 docs/app/data/registry.json。字段说明见 solutions/demo-standard/README.md「APP 数据」一节。消费方要忽略不认识的字段。",
   "type": "object",

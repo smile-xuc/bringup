@@ -1,7 +1,7 @@
 <!-- HERO:START -->
 <div align="center">
 
-<sub><a href="../../../README.md">🏠 aihw-starter</a> &nbsp;›&nbsp; <a href="README.md">🪴 桌宠</a> &nbsp;›&nbsp; <b>💰 成本与计费</b></sub>
+<sub><a href="../../../README.md">🏠 Bringup</a> &nbsp;›&nbsp; <a href="README.md">🪴 桌宠</a> &nbsp;›&nbsp; <b>💰 成本与计费</b></sub>
 
 # 💰 桌宠 / 毛绒 成本与计费
 
@@ -81,7 +81,7 @@ Qwen-Omni-Realtime / Qwen-Audio-3.0-Realtime 按音频时长计费。3.5 代 Omn
 - 客单 ≥ 800 元、对话是主体验
 - 需要语义打断与拟人节奏
 
-不适合：白牌工位摆件、日活轮次低的礼品款。架构说明见 [`../../by-solution/01-qwen/omni-realtime/`](../../by-solution/01-qwen/omni-realtime/)，延迟横评见 [`../../benchmark/`](../../benchmark/)。
+不适合：白牌工位摆件、日活轮次低的礼品款。架构说明见 [`../../by-solution/01-qwen/omni-realtime/`](../../by-solution/01-qwen/omni-realtime/)，延迟横评见 [`../../../benchmark/`](../../../benchmark/)。
 
 ### 2.4 记忆日记增量
 

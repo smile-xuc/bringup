@@ -20,7 +20,7 @@ try{
  assert.match(await page.locator('#l1').innerText(),/5 元\/设备终身/);
  assert.match(await page.locator('#l2').innerText(),/能办事/);
  assert.match(await page.locator('#read').innerText(),/有没有生成或物理输出闭环/);
- assert.equal(await page.locator('a[href="https://github.com/smile-xuc/aihw-starter/blob/master/README.md#ai-硬件方案分层"]').count(),2);
+ assert.equal(await page.locator('a[href="https://github.com/smile-xuc/bringup/blob/master/README.md#ai-硬件方案分层"]').count(),2);
  assert.ok(await page.evaluate(()=>!!(document.getElementById('read').compareDocumentPosition(document.getElementById('l2-deep'))&Node.DOCUMENT_POSITION_FOLLOWING)),'L2 appendix follows the mainline');
  const broken=await page.evaluate(()=>Array.from(document.querySelectorAll('a[href^="#"]')).map(a=>a.hash.slice(1)).filter(id=>!document.getElementById(id)));assert.deepEqual(broken,[]);
  const ids=await page.locator('[id]').evaluateAll(elements=>elements.map(el=>el.id));assert.equal(new Set(ids).size,ids.length,'unique fragment targets');

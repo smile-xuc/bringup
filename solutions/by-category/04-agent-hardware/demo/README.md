@@ -1,7 +1,7 @@
 <!-- HERO:START -->
 <div align="center">
 
-<sub><a href="../../../../README.md">🏠 aihw-starter</a> &nbsp;›&nbsp; <a href="../README.md">🤖 Agent 硬件</a> &nbsp;›&nbsp; <b>🧪 Demo</b></sub>
+<sub><a href="../../../../README.md">🏠 Bringup</a> &nbsp;›&nbsp; <a href="../README.md">🤖 Agent 硬件</a> &nbsp;›&nbsp; <b>🧪 Demo</b></sub>
 
 # 🧪 Demo · Agent 硬件
 

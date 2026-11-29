@@ -1,7 +1,7 @@
 <!-- HERO:START -->
 <div align="center">
 
-<sub><a href="../README.md">🏠 aihw-starter</a> &nbsp;›&nbsp; <a href="README.md">📚 AI 通识</a> &nbsp;›&nbsp; <b>02 模型规格与芯片载体</b></sub>
+<sub><a href="../README.md">🏠 Bringup</a> &nbsp;›&nbsp; <a href="README.md">📚 AI 通识</a> &nbsp;›&nbsp; <b>02 模型规格与芯片载体</b></sub>
 
 # 02 · 模型规格与芯片载体
 

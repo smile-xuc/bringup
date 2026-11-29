@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/smile-xuc/aihw-starter/blob/master/solutions/demo-standard/stack.schema.json",
+  "$id": "https://github.com/smile-xuc/bringup/blob/master/solutions/demo-standard/stack.schema.json",
   "title": "aihw-starter 栈声明 aihw/stack@0.1",
   "description": "一个栈要用户自己填的凭证与接入点，以及接入点的推导规则。字段说明见 solutions/demo-standard/README.md「APP 数据」一节。",
   "type": "object",

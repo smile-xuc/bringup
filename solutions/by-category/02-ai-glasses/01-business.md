@@ -1,7 +1,7 @@
 <!-- HERO:START -->
 <div align="center">
 
-<sub><a href="../../../README.md">🏠 aihw-starter</a> &nbsp;›&nbsp; <a href="README.md">👓 AI 眼镜</a> &nbsp;›&nbsp; <b>💼 商业化分析</b></sub>
+<sub><a href="../../../README.md">🏠 Bringup</a> &nbsp;›&nbsp; <a href="README.md">👓 AI 眼镜</a> &nbsp;›&nbsp; <b>💼 商业化分析</b></sub>
 
 # 💼 AI 眼镜 商业化分析
 

@@ -1,7 +1,7 @@
 <!-- HERO:START -->
 <div align="center">
 
-<sub><a href="../../../README.md">🏠 aihw-starter</a> &nbsp;›&nbsp; <a href="README.md">🤖 Agent 硬件</a> &nbsp;›&nbsp; <b>🛠️ 技术方案</b></sub>
+<sub><a href="../../../README.md">🏠 Bringup</a> &nbsp;›&nbsp; <a href="README.md">🤖 Agent 硬件</a> &nbsp;›&nbsp; <b>🛠️ 技术方案</b></sub>
 
 # 🛠️ Agent 硬件 技术方案
 
@@ -118,7 +118,7 @@ else:
 - 百炼 CLI（`bl`，开发机 / 宿主脚本里直接调百炼，`--dry-run` 只看请求体）：见 [`../../by-solution/09-bailian-cli.md`](../../by-solution/09-bailian-cli.md)；本仓示例 [`demo/bailian-cli/`](./demo/bailian-cli/)
 - 编程 Agent 的多模态插件（读规格书、截图、样机视频）：见 [`../../by-solution/10-qwen-mm-plugins.md`](../../by-solution/10-qwen-mm-plugins.md)
 - Mac 桌面看屏语音 harness（仅 macOS，交互参考，不是硬件方案）：见 [`../../by-solution/11-qwen-live-harness.md`](../../by-solution/11-qwen-live-harness.md)
-- 延迟横评：见 [`../../benchmark/`](../../benchmark/)
+- 延迟横评：见 [`../../../benchmark/`](../../../benchmark/)
 - 具身 / 机器人调度：见 [`../../by-solution/05-qwen-robot.md`](../../by-solution/05-qwen-robot.md)（勿与本品类混为一谈）
 - 随身设备把本品类当执行端：眼镜、耳机、录音卡、口袋设备只负责开口，复杂任务交给云端或家里电脑上的 Agent（如装了 OpenClaw 的家用盒子）。和根 README 里「一句话办完多步任务」不同，那边是盒子自己先在端侧办。见 [亮点功能速览](../../../README.md)
 

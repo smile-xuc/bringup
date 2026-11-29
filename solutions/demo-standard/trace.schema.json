@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/smile-xuc/aihw-starter/blob/master/solutions/demo-standard/trace.schema.json",
+  "$id": "https://github.com/smile-xuc/bringup/blob/master/solutions/demo-standard/trace.schema.json",
   "title": "aihw-starter 回放轨迹 aihw/trace@0.1",
   "description": "demo_kit 的 --trace 写出的一次运行记录。字段说明见 solutions/demo-standard/README.md「APP 数据」一节。",
   "type": "object",

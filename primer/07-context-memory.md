@@ -1,7 +1,7 @@
 <!-- HERO:START -->
 <div align="center">
 
-<sub><a href="../README.md">🏠 aihw-starter</a> &nbsp;›&nbsp; <a href="README.md">📚 AI 通识</a> &nbsp;›&nbsp; <b>07 上下文与记忆</b></sub>
+<sub><a href="../README.md">🏠 Bringup</a> &nbsp;›&nbsp; <a href="README.md">📚 AI 通识</a> &nbsp;›&nbsp; <b>07 上下文与记忆</b></sub>
 
 # 07 · 上下文与记忆：窗口里的「现在」与跨会话的「记得你」
 

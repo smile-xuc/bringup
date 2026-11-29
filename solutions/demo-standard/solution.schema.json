@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/smile-xuc/aihw-starter/blob/master/solutions/demo-standard/solution.schema.json",
+  "$id": "https://github.com/smile-xuc/bringup/blob/master/solutions/demo-standard/solution.schema.json",
   "title": "aihw-starter solution.yaml v0.2",
   "description": "一个「品类 × 栈」方案的最小清单。字段说明见 solutions/demo-standard/README.md。@0.2 在 @0.1 上只加字段；reference 方案要填 experience、hardware、features 和 metrics.unit。词表（archetype、features、parts、compliance_tags）见 vocab.yaml。",
   "type": "object",

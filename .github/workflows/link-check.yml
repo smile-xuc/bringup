@@ -31,7 +31,7 @@ jobs:
           git -c core.quotePath=false diff --name-only --diff-filter=ACMR \
             "$BASE_SHA...$HEAD_SHA" > "$RUNNER_TEMP/pr-files.txt"
           # Same scope as lychee-full below; deleted files are skipped.
-          grep -E '^(README\.md|CONTRIBUTING\.md|faq\.md|CHANGELOG\.md|awesome/.+\.md|awesome/open-source/[^/]+\.html|solutions/.+\.md|primer/.+\.md|docs/[^/]+\.html)$' \
+          grep -E '^(README\.md|CONTRIBUTING\.md|faq\.md|CHANGELOG\.md|awesome/.+\.md|solutions/.+\.md|primer/.+\.md|benchmark/.+\.md|internal/.+\.md|docs/[^/]+\.html)$' \
             "$RUNNER_TEMP/pr-files.txt" > "$RUNNER_TEMP/changed-files.txt" || true
           count=$(wc -l < "$RUNNER_TEMP/changed-files.txt" | tr -d ' ')
           echo "count=$count" >> "$GITHUB_OUTPUT"
@@ -59,7 +59,7 @@ jobs:
             --retry-wait-time 5
             --timeout 30
             --accept 200,204,206,429
-            --remap '^https://github\.com/smile-xuc/aihw-starter/(?:blob|tree)/master/(.*)$ file://${{ github.workspace }}/$1'
+            --remap '^https://github\.com/smile-xuc/bringup/(?:blob|tree)/master/(.*)$ file://${{ github.workspace }}/$1'
             --files-from ${{ runner.temp }}/changed-files.txt
 
       # Renaming or deleting a file can break links in files the PR didn't
@@ -75,7 +75,7 @@ jobs:
             --no-progress
             README.md CONTRIBUTING.md faq.md CHANGELOG.md
             'awesome/**/*.md'
-            'awesome/open-source/*.html'
+            ''
             'solutions/**/*.md'
             'primer/**/*.md'
             'docs/*.html'
@@ -109,10 +109,10 @@ jobs:
             --retry-wait-time 5
             --timeout 30
             --accept 200,204,206,429
-            --remap '^https://github\.com/smile-xuc/aihw-starter/(?:blob|tree)/master/(.*)$ file://${{ github.workspace }}/$1'
+            --remap '^https://github\.com/smile-xuc/bringup/(?:blob|tree)/master/(.*)$ file://${{ github.workspace }}/$1'
             README.md CONTRIBUTING.md faq.md CHANGELOG.md
             'awesome/**/*.md'
-            'awesome/open-source/*.html'
+            ''
             'solutions/**/*.md'
             'primer/**/*.md'
             'docs/*.html'

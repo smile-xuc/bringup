@@ -1,6 +1,6 @@
 # 从工具调用到持续办事：四组 Agent 能力的开发路线
 
-查证：2026-10-25。本文对应独立的[体验中心能力实验室](https://smile-xuc.github.io/aihw-starter/app/#/lab)，不是某篇文章的附属示例。所有浏览器演练无 Key、无模型调用；下面另给真实上游的开发入口。上游源码已核对，付费接口、声学效果、桌面 Host 和硬件尚未实测。
+查证：2026-10-25。本文对应独立的[体验中心能力实验室](https://smile-xuc.github.io/bringup/app/#/lab)，不是某篇文章的附属示例。所有浏览器演练无 Key、无模型调用；下面另给真实上游的开发入口。上游源码已核对，付费接口、声学效果、桌面 Host 和硬件尚未实测。
 
 ## 与单项目导读和专题 Demo 的关系
 
@@ -29,7 +29,7 @@
 
 **结构**：用户任务 → shell 参数 → `bl` 的命令路由 / 认证 / 服务请求 → 模型服务 → 文件或结构化结果。CLI 适合批处理和供 Agent 调用；它不会因为出现在终端里就变成离线推理。
 
-[命令生成器](https://smile-xuc.github.io/aihw-starter/app/#/lab/cli)提供文字、图片、ASR、TTS 四个模板，拒绝空输入、控制字符和无效音频路径，以 POSIX 单引号转义用户内容。生成器不执行命令，不读取文件，也不验证账户权限。PowerShell 需要按其自身语法转换。
+[命令生成器](https://smile-xuc.github.io/bringup/app/#/lab/cli)提供文字、图片、ASR、TTS 四个模板，拒绝空输入、控制字符和无效音频路径，以 POSIX 单引号转义用户内容。生成器不执行命令，不读取文件，也不验证账户权限。PowerShell 需要按其自身语法转换。
 
 ### 最小本地路径
 
@@ -64,7 +64,7 @@ npm install --no-save bailian-cli@2.5.1
 
 **结构**：Skill 提供任务策略，MCP server 暴露工具，宿主模型决定调用顺序。视频先 `media_info` 读时长、帧率、旋转和音轨，再 `read_video` 选择时间窗抽帧；需要细节时 `save_view` 导出关键帧、`crop` 看局部。返回的图像交给宿主多模态模型推理。core 原生模式没有额外模型请求，宿主处理图像仍可能走云端并计费；关闭原生模式的 caption fallback 还会另调 VL 服务。
 
-[浏览器演练](https://smile-xuc.github.io/aihw-starter/app/#/lab/media)包含人工编写的巡检教程证据时间线，以及独立的仓内照片局部检查。两份素材不伪装成同一视频；网页放大不是 OCR 或目标检测。真实开发应保存 `asset_id + 时间窗 + 帧时间 + 裁剪坐标 + 模型结论`，而不是只留一段摘要。
+[浏览器演练](https://smile-xuc.github.io/bringup/app/#/lab/media)包含人工编写的巡检教程证据时间线，以及独立的仓内照片局部检查。两份素材不伪装成同一视频；网页放大不是 OCR 或目标检测。真实开发应保存 `asset_id + 时间窗 + 帧时间 + 裁剪坐标 + 模型结论`，而不是只留一段摘要。
 
 ### 最小本地路径
 
@@ -95,9 +95,9 @@ printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}' | .ve
 本仓还提供可执行的 MCP 客户端，实际调用 core 的读取、裁图及可选视频抽帧，不调用宿主模型。假设两个仓库是同级目录，在 Qwen-MM-Plugins 目录执行：
 
 ```bash
-.venv/bin/python ../aihw-starter/solutions/by-solution/agent-capability-lab/inspect_media.py \
+.venv/bin/python ../bringup/solutions/by-solution/agent-capability-lab/inspect_media.py \
   --source . \
-  --image ../aihw-starter/docs/app/data/assets/02-ai-glasses.bailian/samples/dish.jpg \
+  --image ../bringup/docs/app/data/assets/02-ai-glasses.bailian/samples/dish.jpg \
   --output ./inspection-output
 # 要检查视频，另加 --video /absolute/path/inspection.mp4（只读取前 3 秒，最多 3 帧）
 ```
@@ -115,7 +115,7 @@ printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}' | .ve
 
 **结构**：WebUI / TUI / 桌面客户端采音 → Gateway 内的实时语音前台 → 编排运行时创建任务 → 后台适配器（ACP / A2A 等）执行 → 结果交付队列 → 当前会话播放回执。Gateway 是服务宿主，编排是逻辑职责，不要把两者混成一种模型协议。
 
-[纯语音任务演练](https://smile-xuc.github.io/aihw-starter/app/#/lab/voice)用文字按钮代替说话：开始巡检草稿、停止播报、改要求、等待批准、失败重试、确认取消、接收旧结果、等用户说完再交付。它运行真实的本地状态逻辑，但后台结果是样本，不是上游 Gateway 的协议兼容实现。
+[纯语音任务演练](https://smile-xuc.github.io/bringup/app/#/lab/voice)用文字按钮代替说话：开始巡检草稿、停止播报、改要求、等待批准、失败重试、确认取消、接收旧结果、等用户说完再交付。它运行真实的本地状态逻辑，但后台结果是样本，不是上游 Gateway 的协议兼容实现。
 
 ### 最小本地路径
 
@@ -153,7 +153,7 @@ npm run cli -- webui
 
 **结构**：Electron Host 管理设备权限、采集和播放 → 本机 WebSocket → Node daemon 管理对话 / 工具 / 记忆 → Omni Realtime 与可选后台 Harness。On Demand 将所选显示器或摄像头截图交给独立视觉子智能体；Live Feed 持续给主模型送图。后台文件修改、命令执行仍需已安装并登录的 Harness。
 
-[视觉上下文演练](https://smile-xuc.github.io/aihw-starter/app/#/lab/visual)展示“这里”的指代风险：从铭牌 A 换到接口 B 后，旧画面授权不能用于新内容，旧结果不能覆盖新需求。本站使用两张手绘 SVG 示意图，显示来源、frame ID、场景取样时间与年龄；15 秒新鲜度阈值仅为教学假设。模拟过期后暂停并清除旧授权 / 结果，重新核对或切换画面后才能继续。不读取实际屏幕，也未连接 Live Harness。
+[视觉上下文演练](https://smile-xuc.github.io/bringup/app/#/lab/visual)展示“这里”的指代风险：从铭牌 A 换到接口 B 后，旧画面授权不能用于新内容，旧结果不能覆盖新需求。本站使用两张手绘 SVG 示意图，显示来源、frame ID、场景取样时间与年龄；15 秒新鲜度阈值仅为教学假设。模拟过期后暂停并清除旧授权 / 结果，重新核对或切换画面后才能继续。不读取实际屏幕，也未连接 Live Harness。
 
 ### 最小本地路径
 
@@ -208,7 +208,7 @@ python3 -m http.server 8000 --bind 127.0.0.1 -d docs
 | [Qwen-Live-Harness](https://github.com/QwenLM/Qwen-Live-Harness/tree/b2d17b8706b226ff7792683ecd8f050f18f9752e) | `b2d17b8706b226ff7792683ecd8f050f18f9752e` | package 1.0.0；macOS / Node；三种视觉路径 |
 | [qwen-audio-agent](https://github.com/QwenAudio/qwen-audio-agent/tree/d2a8dc45b9b49d560c876eb7ed449eb9b90df1b9) | `d2a8dc45b9b49d560c876eb7ed449eb9b90df1b9` | package 2.0.1；health 5.10.0；wire 7.0.0；none 边界 |
 
-源码快照可复查，npm 包与该 commit 不保证逐字相同。依赖安装或模型可用性变化时先核对版本，再记录实际失败，不用切换到不明网关绕过问题。工作流审计与独立验收见[能力更新审计](../../docs/app/CAPABILITY_AUDIT.md)。
+源码快照可复查，npm 包与该 commit 不保证逐字相同。依赖安装或模型可用性变化时先核对版本，再记录实际失败，不用切换到不明网关绕过问题。工作流审计与独立验收见[能力更新审计](../../internal/CAPABILITY_AUDIT.md)。
 
 ## 原理阅读
 

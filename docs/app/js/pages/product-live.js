@@ -72,7 +72,7 @@ function readPetMemory() {
 }
 
 export function renderProductLive(view, reg, product) {
-  document.title = `${product.title} · AIHW`;
+  document.title = `${product.title} · Bringup`;
   const saved = loadCredentials('bailian');
   const setup = `#/me?return=${encodeURIComponent(product.href)}`;
   const page = mountPage(view, html`

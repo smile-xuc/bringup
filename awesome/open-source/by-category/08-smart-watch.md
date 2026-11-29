@@ -1,7 +1,7 @@
 # 开源项目 · 智能手表 / 健康可穿戴
 
 > 本页收录智能手表与健康可穿戴相关开源项目。
-> 完整索引见 [`../ai-hardware-projects.html`](../ai-hardware-projects.html)。
+> 完整索引见 [在线检索雷达 ↗](https://smile-xuc.github.io/bringup/open-source.html)（[`docs/open-source.html`](../../../docs/open-source.html)）。
 > 对应方案：[`solutions/by-category/08-smart-watch/`](../../../solutions/by-category/08-smart-watch/)
 >
 > **说明**：HTML 大盘中「完整 AI 手表整机」优质开源偏少。本页以可核验的开源手表 OS / 健康可穿戴为主；不足部分亦见 [`_others.md`](./_others.md)。勿为凑数收录无 license 空壳仓。

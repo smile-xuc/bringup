@@ -81,7 +81,7 @@ try {
         assert.equal(target.hash,'#/c/'+category);
       } else {
         assert.equal(target.origin,'https://github.com');
-        assert.match(target.pathname,new RegExp('^/smile-xuc/aihw-starter/(?:tree|blob)/master/solutions/by-category/'+category+'/?$'));
+        assert.match(target.pathname,new RegExp('^/smile-xuc/bringup/(?:tree|blob)/master/solutions/by-category/'+category+'/?$'));
       }
       assert.ok(matches[0].text.length,'Category links need readable names');
     }
@@ -172,7 +172,7 @@ try {
     await copyPage.goto(base);
     assert.ok(await copyPage.locator('#copy-status').getAttribute('aria-live'),'Copy status must be announced');
     const command=(await copyPage.locator('#clone-command').innerText()).trim();
-    assert.match(command,/git clone https:\/\/github\.com\/smile-xuc\/aihw-starter\.git/);
+    assert.match(command,/git clone https:\/\/github\.com\/smile-xuc\/bringup\.git/);
     await copyPage.locator('button[data-copy-command]').click();
     await copyPage.waitForFunction(()=>document.querySelector('#copy-status').textContent.trim().length>0);
     const status=await copyPage.locator('#copy-status').innerText();

@@ -28,9 +28,9 @@ STD = ROOT / "solutions" / "demo-standard"
 CATEGORIES = ROOT / "solutions" / "by-category"
 DATA = ROOT / "docs" / "app" / "data"
 OWNED = ("registry.json", "traces", "assets")  # data/ 下由本工具生成的部分；其余文件不碰
-REPO = {"url": "https://github.com/smile-xuc/aihw-starter", "branch": "master",
-        "blob_base": "https://github.com/smile-xuc/aihw-starter/blob/master/",
-        "tree_base": "https://github.com/smile-xuc/aihw-starter/tree/master/"}
+REPO = {"url": "https://github.com/smile-xuc/bringup", "branch": "master",
+        "blob_base": "https://github.com/smile-xuc/bringup/blob/master/",
+        "tree_base": "https://github.com/smile-xuc/bringup/tree/master/"}
 STANDARD_VERSION = "0.3"
 STACKS = ("bailian", "xiaozhi", "tuyaopen", "volcengine", "agora", "tencent")
 STATUS_LABELS = {"pending-live": "待真 Key 验证", "live-verified": "已真 Key 验证"}

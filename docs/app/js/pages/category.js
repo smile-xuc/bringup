@@ -41,7 +41,7 @@ export function renderCategory(view, reg, id) {
     location.replace('#/');
     return null;
   }
-  document.title = `${cat.name} · AIHW`;
+  document.title = `${cat.name} · Bringup`;
   const ind = cat.industry || {};
   const units = cat.industry_units || {};
   const have = new Set(cat.solutions.map((s) => reg.stacks.get(s.stack)?.name));
@@ -57,7 +57,7 @@ export function renderCategory(view, reg, id) {
       <p>${CATEGORY_BUSINESS[id] || cat.capabilities || ''}</p>
     </section>
 
-    <nav class="category-jumps" aria-label="本页内容"><button type="button" class="secondary-action" data-category-jump="category-projects">项目精选</button><button type="button" class="secondary-action" data-category-jump="category-experiences">体验参考实现</button><button type="button" class="secondary-action" data-category-jump="category-docs">品类资料</button></nav>
+    <nav class="category-jumps" aria-label="本页内容"><button type="button" class="secondary-action" data-category-jump="category-projects">项目精选</button><button type="button" class="secondary-action" data-category-jump="category-overview">行业速览</button><button type="button" class="secondary-action" data-category-jump="category-experiences">参考实现</button><button type="button" class="secondary-action" data-category-jump="category-docs">品类文档</button></nav>
     <section class="section" id="category-projects" tabindex="-1" aria-label="品类项目">
       <div class="section-title"><h2>项目精选 <small>${projects.length}</small></h2></div>
       <p class="small">按项目的交付范围和现有资料判断。商业产品、集成方案与开发者用途可重叠；开发者项目也可用于商业产品。</p>
@@ -67,8 +67,8 @@ export function renderCategory(view, reg, id) {
       <p class="small">${POSITIONING_REVIEW_DATE} 复核仓内资料；销售状态沿用各资料的查证日期，未重新核实今日库存或测试整机。完整项目库：<a href="${repoLink(reg,`awesome/commercial-products/by-category/${id}.md`)}" rel="noopener">商业产品</a> · <a href="${repoLink(reg,`awesome/open-source/by-category/${id}.md`)}" rel="noopener">开源项目</a>。</p>
     </section>
 
-    <section class="section">
-      <div class="section-title"><h2>速览</h2><small>来自品类总表，欢迎校准</small></div>
+    <section class="section" id="category-overview" tabindex="-1">
+      <div class="section-title"><h2>行业速览</h2><small>来自品类总表，欢迎校准</small></div>
       <div class="metric-grid">
         <div class="metric"><small>年出货（${units.shipments || '万台/年'}）</small><strong>${ind.shipments || '—'}</strong></div>
         <div class="metric"><small>总营收（${units.revenue || '亿元/年'}）</small><strong>${ind.revenue || '—'}</strong></div>

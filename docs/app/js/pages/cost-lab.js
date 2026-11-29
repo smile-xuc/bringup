@@ -6,7 +6,7 @@ import { loadCredentials } from '../settings.js';
 import { redact } from '../experience.js';
 
 export function renderCostLab(view,reg) {
-  document.title='AIHW · 跑测账本';
+  document.title='Bringup · 跑测账本';
   let active=true,profile=null,ledger=null;
   const sources=readHistory().records.map(r=>({id:r.id,trace:r.trace,origin:'本机历史',selected:true}));
   const secrets=[...reg.stacks.values()].flatMap(s=>(s.fields||[]).filter(f=>f.input==='secret').map(f=>loadCredentials(s.id)?.values[f.key])).filter(Boolean);

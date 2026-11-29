@@ -2,82 +2,121 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Hardware Projects - GitHub Open Source Collection</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fafaf8">
+<meta name="description" content="Bringup 开源 AI 硬件项目雷达：收录 139+ 个 GitHub 开源 AI 硬件仓库，覆盖语音、视觉、可穿戴、机器人、ESP32 开发板等 15 个方向，支持实时搜索与分类筛选。">
+<title>开源 AI 硬件项目雷达 · Bringup</title>
+<link rel="icon" href="app/icons/icon-192.png">
 <style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0d1117; color: #c9d1d9; line-height: 1.6; }
-.header { background: linear-gradient(135deg, #161b22 0%, #0d1117 100%); border-bottom: 1px solid #30363d; padding: 40px 20px; text-align: center; }
-.header h1 { font-size: 2.4em; color: #f0f6fc; margin-bottom: 8px; }
-.header p { color: #8b949e; font-size: 1.1em; max-width: 700px; margin: 0 auto; }
-.stats-bar { display: flex; justify-content: center; gap: 32px; margin-top: 20px; flex-wrap: wrap; }
-.stat { text-align: center; }
-.stat-num { font-size: 1.8em; font-weight: bold; color: #58a6ff; }
-.stat-label { font-size: 0.85em; color: #8b949e; }
-.container { max-width: 1400px; margin: 0 auto; padding: 20px; }
-
-/* Search & Filter */
-.controls { position: sticky; top: 0; z-index: 100; background: #0d1117; padding: 16px 0; border-bottom: 1px solid #30363d; margin-bottom: 24px; }
-.search-box { width: 100%; padding: 12px 16px; background: #161b22; border: 1px solid #30363d; border-radius: 8px; color: #c9d1d9; font-size: 1em; outline: none; transition: border-color 0.2s; }
-.search-box:focus { border-color: #58a6ff; }
-.filter-tags { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
-.tag { padding: 6px 14px; border-radius: 20px; font-size: 0.85em; cursor: pointer; border: 1px solid #30363d; background: #161b22; color: #8b949e; transition: all 0.2s; user-select: none; }
-.tag:hover { border-color: #58a6ff; color: #58a6ff; }
-.tag.active { background: #1f6feb; border-color: #1f6feb; color: #fff; }
-
-/* Category */
-.category { margin-bottom: 40px; }
-.category-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; cursor: pointer; padding: 12px 16px; background: #161b22; border-radius: 8px; border: 1px solid #30363d; }
-.category-header:hover { border-color: #58a6ff; }
-.category-icon { font-size: 1.5em; }
-.category-title { font-size: 1.3em; color: #f0f6fc; font-weight: 600; }
-.category-count { background: #30363d; color: #8b949e; padding: 2px 10px; border-radius: 12px; font-size: 0.8em; margin-left: auto; }
-.category-toggle { color: #8b949e; font-size: 1.2em; transition: transform 0.2s; }
-.category-toggle.collapsed { transform: rotate(-90deg); }
-
-/* Project Cards */
-.projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 16px; }
-.project-card { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 20px; transition: all 0.2s; position: relative; }
-.project-card:hover { border-color: #58a6ff; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(88,166,255,0.1); }
-.project-name { font-size: 1.1em; font-weight: 600; color: #58a6ff; text-decoration: none; display: block; margin-bottom: 8px; }
-.project-name:hover { text-decoration: underline; }
-.project-desc { color: #8b949e; font-size: 0.9em; margin-bottom: 12px; line-height: 1.5; }
-.project-meta { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
-.meta-item { display: flex; align-items: center; gap: 4px; font-size: 0.8em; color: #8b949e; }
-.meta-item .star { color: #e3b341; }
-.platform-badge { background: #1c2128; border: 1px solid #30363d; padding: 2px 8px; border-radius: 4px; font-size: 0.75em; color: #7ee787; }
-.feature-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
-.feature-tag { background: #1c2128; border: 1px solid #30363d; padding: 2px 8px; border-radius: 4px; font-size: 0.72em; color: #d2a8ff; }
-
-/* Responsive */
-@media (max-width: 768px) {
-  .projects-grid { grid-template-columns: 1fr; }
-  .header h1 { font-size: 1.8em; }
-  .stats-bar { gap: 16px; }
+:root{--paper:#fafaf8;--white:#fff;--ink:#202322;--muted:#626b61;--blue:#345be8;--blue-deep:#2346c4;--blue-soft:#eef2ff;--line:#e5e7e1;--soft:#f0f1ed;--sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font-family:var(--sans);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.wrap{width:min(1180px,calc(100% - 48px));margin-inline:auto}
+.site-header{position:sticky;top:0;z-index:40;background:#fafaf8f0;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.header-inner{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:10px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:720;font-size:19px;letter-spacing:-.04em}
+.brand-mark{display:grid;place-items:center;width:30px;height:30px;background:var(--ink);color:#fff;border-radius:8px;font:600 12px var(--mono)}
+.brand-badge{font:500 10px var(--mono);letter-spacing:.08em;color:var(--blue);background:var(--blue-soft);padding:3px 8px;border-radius:999px}
+.top-nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.top-nav a:hover{color:var(--blue)}
+.hero{padding:48px 0 32px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--blue);font:500 11px var(--mono);letter-spacing:.1em;margin-bottom:12px}
+.hero h1{margin:0 0 12px;font-size:clamp(28px,4vw,42px);letter-spacing:-.045em;line-height:1.2}
+.hero p{margin:0;color:var(--muted);max-width:680px;font-size:15px}
+.stats-row{display:flex;gap:28px;flex-wrap:wrap;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.stat{display:flex;align-items:baseline;gap:8px}
+.stat strong{font:600 22px var(--mono);color:var(--ink);letter-spacing:-.04em}
+.stat span{font-size:12px;color:var(--muted)}
+.controls{position:sticky;top:69px;z-index:30;background:#fafaf8f2;backdrop-filter:blur(14px);padding:16px 0;border-bottom:1px solid var(--line);margin-bottom:28px}
+.search-row{display:flex;gap:10px;align-items:center}
+.search-box{flex:1;min-width:0;padding:11px 15px;background:var(--white);border:1px solid #d5d9d0;border-radius:10px;color:var(--ink);font:inherit;font-size:14px}
+.search-box:focus{outline:2px solid var(--blue);border-color:transparent}
+.reset-btn{padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--white);font-size:13px;color:var(--muted);white-space:nowrap}
+.reset-btn:hover{border-color:#bfc5b9;color:var(--ink)}
+.filter-tags{display:flex;gap:7px;margin-top:11px;flex-wrap:wrap}
+.tag{padding:5px 12px;border-radius:999px;font-size:12px;border:1px solid var(--line);background:var(--white);color:var(--muted);transition:all .15s}
+.tag:hover{border-color:var(--blue);color:var(--blue)}
+.tag[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.status-line{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px;font-size:12px;color:var(--muted)}
+.status-line a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.category{margin-bottom:34px}
+.category-header{width:100%;display:flex;align-items:center;gap:10px;margin-bottom:14px;padding:12px 16px;background:var(--white);border-radius:12px;border:1px solid var(--line);text-align:left}
+.category-header:hover{border-color:#c6cdc0}
+.category-title{font-size:16px;font-weight:620;letter-spacing:-.02em}
+.category-count{background:var(--soft);color:var(--muted);padding:2px 10px;border-radius:999px;font:500 11px var(--mono);margin-left:auto}
+.category-toggle{color:var(--muted);font-size:12px;transition:transform .18s}
+.category-header[aria-expanded="false"] .category-toggle{transform:rotate(-90deg)}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.project-card{background:var(--white);border:1px solid var(--line);border-radius:13px;padding:18px;display:flex;flex-direction:column;gap:10px;transition:border-color .18s,transform .18s}
+.project-card:hover{border-color:#b8c3ea;transform:translateY(-2px)}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.project-name{font-size:15px;font-weight:620;color:var(--blue);word-break:break-word}
+.project-name:hover{text-decoration:underline}
+.star-pill{flex:none;font:500 11px var(--mono);color:#8a5a00;background:#fff8e6;border:1px solid #f0dfad;padding:2px 8px;border-radius:999px}
+.project-desc{color:var(--muted);font-size:13px;line-height:1.65}
+.project-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:auto;padding-top:4px}
+.platform-badge{background:#eef6ef;border:1px solid #d5e6d7;padding:2px 8px;border-radius:6px;font:500 11px var(--mono);color:#2d5a36}
+.feature-tags{display:flex;gap:5px;flex-wrap:wrap}
+.feature-tag{background:var(--soft);padding:2px 8px;border-radius:6px;font-size:11px;color:#555e54}
+.empty-state{padding:48px 24px;text-align:center;background:var(--white);border:1px solid var(--line);border-radius:14px;color:var(--muted)}
+.site-footer{margin-top:56px;padding:28px 0;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.footer-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.hidden{display:none!important}
+@media(max-width:720px){
+  .wrap{width:calc(100% - 32px)}
+  .controls{position:static}
+  .projects-grid{grid-template-columns:1fr}
 }
-.hidden { display: none !important; }
 </style>
 </head>
 <body>
-
-<div class="header">
-  <h1>AI Hardware Projects</h1>
-  <p>GitHub 开源 AI 硬件项目全景收录 — 覆盖语音、视觉、可穿戴、机器人、开发板、IoT、无人机等 15 个品类，150+ 项目</p>
-  <div class="stats-bar">
-    <div class="stat"><div class="stat-num" id="total-count">0</div><div class="stat-label">项目总数</div></div>
-    <div class="stat"><div class="stat-num" id="category-count">0</div><div class="stat-label">品类</div></div>
-    <div class="stat"><div class="stat-num" id="top-stars">0</div><div class="stat-label">最高 Stars</div></div>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">BU</span><span>Bringup</span><span class="brand-badge">OPEN SOURCE RADAR</span></a>
+    <nav class="top-nav" aria-label="页面导航">
+      <a href="./">← 返回广场首页</a>
+      <a href="app/">在线体验中心</a>
+      <a href="https://github.com/smile-xuc/bringup/tree/master/awesome/open-source">按九大品类精读 ↗</a>
+      <a href="https://github.com/smile-xuc/bringup">GitHub ↗</a>
+    </nav>
   </div>
-</div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">ECOSYSTEM RADAR · 开源项目索引</div>
+    <h1>开源 AI 硬件项目全景雷达</h1>
+    <p>持续收录 GitHub 上真实开源、可参考的 AI 硬件仓库——覆盖语音交互、视觉、可穿戴、桌宠、具身机器人、ESP32 开发框架等 15 个能力方向。</p>
+    <div class="stats-row">
+      <div class="stat"><strong id="total-count">139+</strong><span>收录开源项目</span></div>
+      <div class="stat"><strong id="category-count">15</strong><span>技术与形态分类</span></div>
+      <div class="stat"><strong id="top-stars">27k+</strong><span>最高 GitHub Stars</span></div>
+    </div>
+  </section>
 
-<div class="container">
-  <div class="controls">
-    <input type="text" class="search-box" placeholder="搜索项目名称、描述、平台、特性..." id="searchInput">
-    <div class="filter-tags" id="filterTags"></div>
+  <section class="controls" aria-label="搜索与筛选">
+    <div class="search-row">
+      <input type="search" class="search-box" placeholder="搜索项目名、芯片平台（如 ESP32 / RPi）、能力标签（如 MCP / 实时语音 / 眼镜）..." id="searchInput" aria-label="搜索开源项目">
+      <button type="button" class="reset-btn" id="resetBtn" hidden>清空筛选</button>
+    </div>
+    <div class="filter-tags" id="filterTags" role="group" aria-label="按分类筛选"></div>
+  </section>
+
+  <div class="status-line">
+    <span id="result-status" role="status" aria-live="polite">正在加载项目索引…</span>
+    <span>想对标已量产商品？查看 <a href="https://github.com/smile-xuc/bringup/tree/master/awesome/commercial-products">137+ 在售商业产品拆解库 ↗</a> · <a href="https://github.com/smile-xuc/bringup/blob/master/CONTRIBUTING.md">提交新开源项目 ↗</a></span>
   </div>
+
   <div id="content"></div>
-</div>
-
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>Bringup · AI 硬件开源广场（Star 数为收录快照，实时数据以各 GitHub 仓库为准）</span>
+    <a href="./">← 返回广场首页</a>
+  </div>
+</footer>
 <script>
 const PROJECTS = [
   // ==================== 语音 AI 硬件 ====================
@@ -263,100 +302,115 @@ const CATEGORIES = [
   { id: "参考合集", icon: "📚", label: "Awesome 合集 & 参考" },
 ];
 
-// State
-let activeFilters = new Set();
+const activeFilters = new Set();
 let searchQuery = "";
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+}
+
+function formatStars(n) {
+  if (n >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, "") + "k";
+  return String(n);
+}
 
 function render() {
   const content = document.getElementById("content");
-  let html = "";
+  const resetBtn = document.getElementById("resetBtn");
+  resetBtn.hidden = activeFilters.size === 0 && !searchQuery;
+  let out = "";
   let visibleCount = 0;
+  let visibleCats = 0;
 
   CATEGORIES.forEach(cat => {
     let projects = PROJECTS.filter(p => p.category === cat.id);
     if (activeFilters.size > 0 && !activeFilters.has(cat.id)) return;
     if (searchQuery) {
-      projects = projects.filter(p => {
-        const q = searchQuery.toLowerCase();
-        return p.name.toLowerCase().includes(q) ||
-               p.desc.toLowerCase().includes(q) ||
-               p.platform.toLowerCase().includes(q) ||
-               p.features.some(f => f.toLowerCase().includes(q));
-      });
+      const q = searchQuery.toLowerCase();
+      projects = projects.filter(p =>
+        p.name.toLowerCase().includes(q) ||
+        p.desc.toLowerCase().includes(q) ||
+        p.platform.toLowerCase().includes(q) ||
+        p.features.some(f => f.toLowerCase().includes(q))
+      );
     }
-    if (projects.length === 0) return;
-
+    if (!projects.length) return;
     projects.sort((a, b) => b.stars - a.stars);
     visibleCount += projects.length;
+    visibleCats += 1;
 
-    html += `<div class="category" data-category="${cat.id}">
-      <div class="category-header" onclick="toggleCategory(this)">
-        <span class="category-icon">${cat.icon}</span>
-        <span class="category-title">${cat.label}</span>
-        <span class="category-count">${projects.length} 项目</span>
-        <span class="category-toggle">▼</span>
-      </div>
+    out += `<section class="category" data-category="${esc(cat.id)}">
+      <button type="button" class="category-header" aria-expanded="true" data-toggle-cat>
+        <span aria-hidden="true">${esc(cat.icon)}</span>
+        <span class="category-title">${esc(cat.label)}</span>
+        <span class="category-count">${projects.length} 个项目</span>
+        <span class="category-toggle" aria-hidden="true">▼</span>
+      </button>
       <div class="projects-grid">`;
 
     projects.forEach(p => {
-      html += `<div class="project-card">
-        <a class="project-name" href="${p.url}" target="_blank">${p.name}</a>
-        <div class="project-desc">${p.desc}</div>
-        <div class="project-meta">
-          <span class="meta-item"><span class="star">★</span> ${formatStars(p.stars)}</span>
-          <span class="platform-badge">${p.platform}</span>
+      out += `<article class="project-card">
+        <div class="card-top">
+          <a class="project-name" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.name)} ↗</a>
+          <span class="star-pill" title="GitHub Stars 快照">★ ${formatStars(p.stars)}</span>
         </div>
-        <div class="feature-tags">
-          ${p.features.map(f => `<span class="feature-tag">${f}</span>`).join("")}
-        </div>
-      </div>`;
+        <div class="project-desc">${esc(p.desc)}</div>
+        <div class="project-meta"><span class="platform-badge">${esc(p.platform)}</span></div>
+        <div class="feature-tags">${p.features.map(f => `<span class="feature-tag">${esc(f)}</span>`).join("")}</div>
+      </article>`;
     });
 
-    html += `</div></div>`;
+    out += `</div></section>`;
   });
 
-  content.innerHTML = html;
-
-  // Update stats
+  content.innerHTML = out || `<div class="empty-state">没有找到匹配「${esc(searchQuery)}」的开源项目，试试换个关键词或清空筛选。</div>`;
   document.getElementById("total-count").textContent = PROJECTS.length;
   document.getElementById("category-count").textContent = CATEGORIES.length;
   document.getElementById("top-stars").textContent = formatStars(Math.max(...PROJECTS.map(p => p.stars)));
+  document.getElementById("result-status").textContent =
+    (activeFilters.size || searchQuery)
+      ? `筛选结果：共 ${visibleCount} 个项目（分布在 ${visibleCats} 个分类）`
+      : `当前展示全部 ${PROJECTS.length} 个开源 AI 硬件项目（按 Star 数排序）`;
 }
 
-function formatStars(n) {
-  if (n >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, "") + "k";
-  return n.toString();
-}
-
-function toggleCategory(el) {
-  const grid = el.nextElementSibling;
-  const toggle = el.querySelector(".category-toggle");
-  grid.classList.toggle("hidden");
-  toggle.classList.toggle("collapsed");
-}
-
-// Filter tags
 function renderFilters() {
   const container = document.getElementById("filterTags");
   container.innerHTML = CATEGORIES.map(cat =>
-    `<span class="tag ${activeFilters.has(cat.id) ? 'active' : ''}" data-id="${cat.id}" onclick="toggleFilter('${cat.id}')">${cat.icon} ${cat.label}</span>`
+    `<button type="button" class="tag" aria-pressed="${activeFilters.has(cat.id)}" data-filter-id="${esc(cat.id)}">${esc(cat.icon)} ${esc(cat.label)}</button>`
   ).join("");
 }
 
-function toggleFilter(id) {
+document.getElementById("filterTags").addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-filter-id]");
+  if (!btn) return;
+  const id = btn.getAttribute("data-filter-id");
   if (activeFilters.has(id)) activeFilters.delete(id);
   else activeFilters.add(id);
   renderFilters();
   render();
-}
+});
 
-// Search
+document.getElementById("content").addEventListener("click", (e) => {
+  const header = e.target.closest("[data-toggle-cat]");
+  if (!header) return;
+  const open = header.getAttribute("aria-expanded") === "true";
+  header.setAttribute("aria-expanded", String(!open));
+  header.nextElementSibling.classList.toggle("hidden", open);
+});
+
 document.getElementById("searchInput").addEventListener("input", (e) => {
   searchQuery = e.target.value.trim();
   render();
 });
 
-// Init
+document.getElementById("resetBtn").addEventListener("click", () => {
+  activeFilters.clear();
+  searchQuery = "";
+  document.getElementById("searchInput").value = "";
+  renderFilters();
+  render();
+});
+
 renderFilters();
 render();
 </script>

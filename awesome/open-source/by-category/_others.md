@@ -1,7 +1,7 @@
 # 开源项目 · 其他 / 基础设施与合集
 
 > 承接 HTML 大盘中暂无法映射到 solutions 01–09 的项目：芯片平台、模型部署、参考合集、无人机、网络/汽车/农业等。
-> 完整交互式索引仍以 [`../ai-hardware-projects.html`](../ai-hardware-projects.html) 为准。
+> 完整交互式索引仍以 [在线检索雷达 ↗](https://smile-xuc.github.io/bringup/open-source.html)（[`docs/open-source.html`](../../../docs/open-source.html)） 为准。
 > 对应品类成熟后可迁入正式分册。
 
 ## 芯片平台

@@ -51,9 +51,9 @@ function setNav(current) {
 
 function renderError(error) {
   const missing = error instanceof DataMissing;
-  document.title = 'AIHW · 数据不可用';
+  document.title = 'Bringup · 数据不可用';
   mountPage(view, html`
-    <header class="app-top"><a class="wordmark" href="#/"><span class="brandmark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>AIHW</a></header>
+    <header class="app-top"><a class="wordmark" href="#/"><span class="brandmark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Bringup</a></header>
     <section class="intro"><h1>方案数据暂时不可用</h1>
       <p>${missing ? '这个页面的数据在部署时生成，这次没有找到。' : '加载数据时出错。'}稍后刷新再试；Key 设置不受影响，可以在「我的」里查看。</p></section>
     <a class="secondary-action" href="#/me">查看本机设置与历史</a>
@@ -62,7 +62,7 @@ function renderError(error) {
 }
 
 function renderNotFound() {
-  document.title = '页面未找到 · AIHW Starter';
+  document.title = '页面未找到 · Bringup';
   mountPage(view, html`<section class="intro" data-route-missing><p class="eyebrow">链接可能已失效</p><h1>没有找到这个页面</h1><p>可以回体验中心重新选择品类、体验或硬件方案。保存在本机的设置与历史不会因此清除。</p></section>
     <a class="primary-action" href="#/">返回体验中心</a>`);
 }

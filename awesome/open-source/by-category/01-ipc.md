@@ -1,7 +1,7 @@
 # 开源项目 · IPC/视觉方向
 
 > 本页收录 IPC/视觉方向的开源 AI 硬件项目。
-> 完整索引见 [`../ai-hardware-projects.html`](../ai-hardware-projects.html)。
+> 完整索引见 [在线检索雷达 ↗](https://smile-xuc.github.io/bringup/open-source.html)（[`docs/open-source.html`](../../../docs/open-source.html)）。
 > 对应方案：[`solutions/by-category/01-ipc/`](../../../solutions/by-category/01-ipc/)
 
 ## 推荐参考项目

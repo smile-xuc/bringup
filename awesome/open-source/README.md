@@ -5,7 +5,7 @@
 
 ## 1. 综合索引（HTML 大盘）
 
-完整项目集（138+ 项目，15 个品类）：[`ai-hardware-projects.html`](./ai-hardware-projects.html)
+完整项目集（139+ 项目，15 个品类）：**[在线搜索与筛选大盘 ↗](https://smile-xuc.github.io/bringup/open-source.html)**（仓内静态源页：[`../../docs/open-source.html`](../../docs/open-source.html)）
 
 可在浏览器打开 HTML 进行搜索、分类筛选、Star 数排序。**HTML 是浏览/检索大盘**，按能力轴分类（语音 AI、视觉 AI、机器人、可穿戴、芯片平台等）。
 
@@ -15,7 +15,7 @@
 
 | 轨 | 定位 | 分类轴 |
 |---|---|---|
-| **HTML** `ai-hardware-projects.html` | 搜索、排序、全量浏览 | 能力轴（15 类） |
+| **HTML** [`docs/open-source.html`](../../docs/open-source.html) | 搜索、排序、全量浏览 | 能力轴（15 类） |
 | **MD** `by-category/*.md` | 与 solutions 对齐的可读入口 | 解决方案品类（01–09 + `_others`） |
 
 映射 **不是 1:1**：一个 HTML 项目只落 **一个主 MD 品类**（避免九份拷贝）；次要关联用「另见」一行。HTML 里的「芯片平台 / 模型部署 / 参考合集 / 无人机」等多数进 [`_others.md`](./by-category/_others.md)，不强行塞进 01–09。

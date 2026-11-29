@@ -1,7 +1,7 @@
 # 开源项目 · 桌宠 / 桌面形态
 
 > 本页收录桌宠、桌面机器人与桌面显示形态的开源项目。
-> 完整索引见 [`../ai-hardware-projects.html`](../ai-hardware-projects.html)。
+> 完整索引见 [在线检索雷达 ↗](https://smile-xuc.github.io/bringup/open-source.html)（[`docs/open-source.html`](../../../docs/open-source.html)）。
 > 对应方案：[`solutions/by-category/05-desktop-pet/`](../../../solutions/by-category/05-desktop-pet/)
 
 ## 推荐参考项目

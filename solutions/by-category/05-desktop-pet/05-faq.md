@@ -1,7 +1,7 @@
 <!-- HERO:START -->
 <div align="center">
 
-<sub><a href="../../../README.md">🏠 aihw-starter</a> &nbsp;›&nbsp; <a href="README.md">🪴 桌宠</a> &nbsp;›&nbsp; <b>❓ 常见问答</b></sub>
+<sub><a href="../../../README.md">🏠 Bringup</a> &nbsp;›&nbsp; <a href="README.md">🪴 桌宠</a> &nbsp;›&nbsp; <b>❓ 常见问答</b></sub>
 
 # ❓ 桌宠 / 毛绒 常见问题
 
@@ -38,7 +38,7 @@ A：桌宠常见「买了当摆件」。公开可观察的提活手段：主动�
 A：工位低频 → qwen-flash；主流陪伴对话 → qwen-plus。不要默认 max：贵且首字更慢，对桌面短对话不友好。测算见 [`03-cost.md`](./03-cost.md)。
 
 **Q6：要不要上 Omni / Audio-3.0 Realtime？**
-A：默认上 `qwen3.8-omni-flash-realtime`：按目录价每轮约 ¥0.004–0.008，与三段式持平或更低；表情、动作改用 Function Calling 触发，见[参考 demo](./demo/bailian/)。3.5 代 / Plus 档单位时长成本仍显著高于三段式，对话是主体验、客单吃得下音频时长成本、需要打断与拟人节奏时再上。延迟对照见 [`../../benchmark/`](../../benchmark/)。
+A：默认上 `qwen3.8-omni-flash-realtime`：按目录价每轮约 ¥0.004–0.008，与三段式持平或更低；表情、动作改用 Function Calling 触发，见[参考 demo](./demo/bailian/)。3.5 代 / Plus 档单位时长成本仍显著高于三段式，对话是主体验、客单吃得下音频时长成本、需要打断与拟人节奏时再上。延迟对照见 [`../../../benchmark/`](../../../benchmark/)。
 
 **Q7：情感 TTS 哪些音色可用？**
 A：cosyvoice-v3-plus / flash 支持多档情绪，但**仅部分音色**吃 emotion 参数（如龙安欢、龙安洋、龙呼呼、龙火火、龙川叔等，以官方音色页为准）。其他音色传参会被忽略。

@@ -4,7 +4,7 @@
 
 当前 07 调用链已改为临时上传 → `qwen-audio-3.1-asr-flash-filetrans` → `qwen3.8-flash`；以下四例与 25 项标准仍全部待真实验收。上传使用 48 小时临时存储，官方不用于生产；实际 CORS／权限／计费尚未验证。单声道核对说话人，双声道另外核对两轨与声道标签，不能把声道等同人物。首响应包含上传、排队与转写；缺完整 Token 时费用未知，运行、内容和费用仍分别记录。
 
-2026-10-05 增补：[二十例质量输入](tools/quality-fixtures/README.md)提供 8 个照片、8 个录音、4 个摘要层用例，全部未真实运行。本页保留原四例详细判定；V01 的照片＋语音与扩展集照片＋文字分别记录。新增纪要来源与人工修正需要额外核对：编号对应存在的句子、原句确实支持该结论/负责人/期限、用户修正明确标注且原 AI 结果保留。模型关联存在、严格 JSON 合法、mock 通过均不自动计为内容正确。
+2026-10-05 增补：[二十例质量输入](../docs/app/tools/quality-fixtures/README.md)提供 8 个照片、8 个录音、4 个摘要层用例，全部未真实运行。本页保留原四例详细判定；V01 的照片＋语音与扩展集照片＋文字分别记录。新增纪要来源与人工修正需要额外核对：编号对应存在的句子、原句确实支持该结论/负责人/期限、用户修正明确标注且原 AI 结果保留。模型关联存在、严格 JSON 合法、mock 通过均不自动计为内容正确。
 
 现有自动化检查已经覆盖上传、请求结构、停止、历史、导出与离线流程。本轮要补的证据是：真实照片回答是否有依据，真实转写与纪要是否保留关键事实。复用仓内生成图片和合成音频，不新增私人素材、付费调用或第二个模型评分器。
 
@@ -25,9 +25,9 @@ V01 使用图像、提问音频和示例指令；V02 修改问题后按现有实
 
 | 素材 | 内容与来源 | 验收时的使用范围 |
 |---|---|---|
-| [dish.jpg](../../solutions/by-category/02-ai-glasses/demo/bailian/samples/dish.jpg) | 640×480 AI 生成图片：白盘中的炒菜、米饭、筷子；[来源记录](../../solutions/by-category/02-ai-glasses/demo/bailian/samples/README.md) | 可见外观是依据；生成时给它起的菜名不证明实际配方、味道、价格或地点 |
-| [ask_dish.wav](../../solutions/by-category/02-ai-glasses/demo/bailian/samples/ask_dish.wav) | 约 3.15 秒单人合成语音，Kokoro-82M；[台词](../../solutions/by-category/02-ai-glasses/demo/bailian/samples/ask_dish.txt)、[时间标注](../../solutions/by-category/02-ai-glasses/demo/bailian/samples/ask_dish.json) | V01 的原提问；M02 的无决策对照录音 |
-| [meeting.mp3](../../solutions/by-category/07-recorder/demo/bailian/samples/meeting.mp3) | 约 54.8 秒三人合成短会，Kokoro-82M；[台词](../../solutions/by-category/07-recorder/demo/bailian/samples/meeting_script.txt)、[逐句标注](../../solutions/by-category/07-recorder/demo/bailian/samples/meeting.json)、[来源记录](../../solutions/by-category/07-recorder/demo/bailian/samples/README.md) | 会议人物、客户名和安排均为本仓合成样本情境；不是真实客户或商业承诺 |
+| [dish.jpg](../solutions/by-category/02-ai-glasses/demo/bailian/samples/dish.jpg) | 640×480 AI 生成图片：白盘中的炒菜、米饭、筷子；[来源记录](../solutions/by-category/02-ai-glasses/demo/bailian/samples/README.md) | 可见外观是依据；生成时给它起的菜名不证明实际配方、味道、价格或地点 |
+| [ask_dish.wav](../solutions/by-category/02-ai-glasses/demo/bailian/samples/ask_dish.wav) | 约 3.15 秒单人合成语音，Kokoro-82M；[台词](../solutions/by-category/02-ai-glasses/demo/bailian/samples/ask_dish.txt)、[时间标注](../solutions/by-category/02-ai-glasses/demo/bailian/samples/ask_dish.json) | V01 的原提问；M02 的无决策对照录音 |
+| [meeting.mp3](../solutions/by-category/07-recorder/demo/bailian/samples/meeting.mp3) | 约 54.8 秒三人合成短会，Kokoro-82M；[台词](../solutions/by-category/07-recorder/demo/bailian/samples/meeting_script.txt)、[逐句标注](../solutions/by-category/07-recorder/demo/bailian/samples/meeting.json)、[来源记录](../solutions/by-category/07-recorder/demo/bailian/samples/README.md) | 会议人物、客户名和安排均为本仓合成样本情境；不是真实客户或商业承诺 |
 
 时间段取自合成标注，仅用于定位原句，MP3 解码时长可因编码填充略有差异，不以逐毫秒相等评分。台词和画面用于人工判定，不用 mock 返回内容作答案。现有 mock 中“微辣带一点甜”等固定文案也不能当成画面已证实的事实。
 

@@ -3,10 +3,10 @@
  "standard": "0.3",
  "kit": "0.3",
  "repo": {
-  "url": "https://github.com/smile-xuc/aihw-starter",
+  "url": "https://github.com/smile-xuc/bringup",
   "branch": "master",
-  "blob_base": "https://github.com/smile-xuc/aihw-starter/blob/master/",
-  "tree_base": "https://github.com/smile-xuc/aihw-starter/tree/master/"
+  "blob_base": "https://github.com/smile-xuc/bringup/blob/master/",
+  "tree_base": "https://github.com/smile-xuc/bringup/tree/master/"
  },
  "currency": "CNY",
  "vocab": {

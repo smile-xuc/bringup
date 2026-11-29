@@ -1,7 +1,7 @@
 <!-- HERO:START -->
 <div align="center">
 
-<sub><a href="../README.md">🏠 aihw-starter</a> &nbsp;›&nbsp; <a href="README.md">📚 AI 通识</a> &nbsp;›&nbsp; <b>05 蒸馏</b></sub>
+<sub><a href="../README.md">🏠 Bringup</a> &nbsp;›&nbsp; <a href="README.md">📚 AI 通识</a> &nbsp;›&nbsp; <b>05 蒸馏</b></sub>
 
 # 05 · 蒸馏：小模型如何「学」大模型
 
