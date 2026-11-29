@@ -8,6 +8,7 @@
 - [`open-source.html`](./open-source.html)：139+ 开源 AI 硬件项目在线检索雷达（支持关键词搜索、15 类筛选与按 Star 排序）。
 - [`app/`](./app/README.md)：在线体验中心 PWA（九大品类方案回放、BYOK 浏览器真跑、实时看说、能力实验室、硬件路线与成本账本）。
 - **深度原理交互长文**：
+  - [`lifeval.html`](./lifeval.html)：《最强 AI 离靠谱的“贴身管家”还有多远？看懂OpenAI LifeVal 背后的评测逻辑》。用 169 件日常琐事说明这套评测考什么、谁写评分表、怎样按实际结果判卷。
   - [`personal-agent.html`](./personal-agent.html)：《Personal Agent 设备，会是什么样？》
   - [`voice-agent-runtime.html`](./voice-agent-runtime.html)：《同一句话，三种厚度：语音硬件后面到底差在哪》
   - [`omni-runtime-host.html`](./omni-runtime-host.html)：《Qwen-Omni-Realtime + Harness 的多模态实时交互方案》
