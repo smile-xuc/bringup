@@ -75,7 +75,6 @@ jobs:
             --no-progress
             README.md CONTRIBUTING.md faq.md CHANGELOG.md
             'awesome/**/*.md'
-            ''
             'solutions/**/*.md'
             'primer/**/*.md'
             'docs/*.html'
@@ -112,7 +111,6 @@ jobs:
             --remap '^https://github\.com/smile-xuc/bringup/(?:blob|tree)/master/(.*)$ file://${{ github.workspace }}/$1'
             README.md CONTRIBUTING.md faq.md CHANGELOG.md
             'awesome/**/*.md'
-            ''
             'solutions/**/*.md'
             'primer/**/*.md'
             'docs/*.html'
