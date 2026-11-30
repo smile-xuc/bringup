@@ -434,6 +434,29 @@
 
 > 来源：[Flowtica Scribe 产品页](https://www.flowtica.ai/products/flowtica-scribe) · [店面 JSON](https://www.flowtica.ai/products/flowtica-scribe.js)（均查证 2026-11-20）
 
+---
+
+### Comulytic Note Pro（Comulytic）
+
+- **上市状态**：在售（官网，查证 2026-11-30）。产品页 JSON-LD 三个 Offer 均为 `availability=https://schema.org/InStock`、`price=103.19`、`priceCurrency=USD`；店面 JSON 三色变体均为 `available: true`
+- **官网/渠道**：<https://store.comu.com/products/comulytic-note-pro>；店面 JSON <https://store.comu.com/products/comulytic-note-pro.js>
+- **形态**：卡片式。规格表 Dimensions 0.3×5.2×8.6 cm，Weight 27.6 g，Storage 16GB local，Maximum Recording Duration 45 hours，Standby Time 107 days，Connectivity Bluetooth & Wi-Fi，Microphones 2 MEMS、1 VPU，Display size/resolution 2.0 cm / 128×80。页面不一致：Weight 同格写 0.06 oz，与 27.6 g 不对应，卡片取 27.6 g
+- **定价**：
+  - 首发价：待核实
+  - 现价：**US$103.19**（$103.19 USD）· 美国 · [产品页](https://store.comu.com/products/comulytic-note-pro) · 查证 2026-11-30。官页 Sale price / Save 35%，对照 Regular price（compare_at）**US$158.99**（$158.99 USD）。黑五窗口标价，不是日常价。[店面 JSON](https://store.comu.com/products/comulytic-note-pro.js) 三色均为 available：Black `TN10P011`、Silver `TN10P012`、Orange `TN10P013`，price 均为 10319，compare_at_price 均为 15899。产品页 JSON-LD 三个 Offer 均为 InStock。站点公告条 `data-end="2026-11-30T23:59:59"`、`data-timezone="America/Los_Angeles"`（2026-12-01 15:59:59 北京时间）。静态 HTML 倒计时数字是占位 00，截止以 data-end 为准
+  - MSRP：待核实
+  - 划线价：官网 Regular / compare_at **US$158.99**（$158.99 USD）· 美国 · [产品页](https://store.comu.com/products/comulytic-note-pro) · 查证 2026-11-30。不是已核 MSRP
+  - 订阅：同页「Comu Plans」。Starter $0 USD，AI Models 为 ChatGPT / Gemini / Whisper / Azure。Premium $10.00 USD/月（原文 “$10.00/mo billed annually”）或 $14.99 USD/月（原文 “$14.99/mo monthly”）。Elite $29.99 USD/月（原文 “$29.99/mo billed annually”）或 $39.99 USD/月（原文 “$39.99/mo monthly”）。Premium 与 Elite 的 AI Models 在 Starter 名单上另有 Claude。营销句 “Power up with Premium: … from US$10 per month” 只作概述，年付与月付并列 · [产品页](https://store.comu.com/products/comulytic-note-pro) · 查证 2026-11-30
+- **目标市场**：产品页 “Made For Everyone” 列举 salespeople、consultants、executives、HRs、seniors、entrepreneurs，并写 phone 与 in person 都可记录。本次核的是 store.comu.com 美元标价
+- **AI 能力**：
+  - AI 功能：做什么：页写 “Unlimited Free AI Transcriptions and Basic Summaries”，并写 “Use AI to record, summarize, and transcribe in over 100 languages for free and without usage limits.” 同页套餐表「Multi-language Support」三档都写 113 languages。over 100 languages 与 113 languages 并列。怎么实现：原文 “Transfer recordings from your Comulytic Note Pro to the Comu app via Bluetooth or Wi-Fi, then start transcription.” 官方未写端侧或云端推理。模型取同页「Comu Plans」套餐表，不是默认模型，也不是端侧模型：Starter 为 ChatGPT / Gemini / Whisper / Azure；Premium 与 Elite 为 ChatGPT / Claude / Gemini / Whisper / Azure（[产品页](https://store.comu.com/products/comulytic-note-pro) · [店面 JSON](https://store.comu.com/products/comulytic-note-pro.js)，查证 2026-11-30）
+- **大模型方案**：套餐表 AI Models 名单，不是默认模型，官方未写端侧模型。Starter：ChatGPT / Gemini / Whisper / Azure。Premium / Elite：ChatGPT / Claude / Gemini / Whisper / Azure（**非千问默认绑定**）。推理位置官方未写
+- **公开数据**：未见公开销量。Shopify `published_at` 为 2025-11-06T22:32:20-08:00，不作为首发价
+- **关键差异化**：① 卡片式，规格表 0.3×5.2×8.6 cm、27.6 g，显示 2.0 cm / 128×80；② Starter 为 $0 USD，页写 Unlimited Free AI Transcriptions and Basic Summaries；语种并列 over 100 languages 与套餐表 113 languages；③ 录音经 Bluetooth 或 Wi-Fi 传到 Comu 应用后再转写，套餐表按档列出模型，官方未写推理位置
+- **商业模式**：硬件按官页 Sale price 销售（黑五窗口 **US$103.19**，对照 Regular **US$158.99**）+ Comu Plans。Starter $0 USD；Premium $10.00 USD/月（年付）或 $14.99 USD/月；Elite $29.99 USD/月（年付）或 $39.99 USD/月
+
+> 来源：[Comulytic Note Pro 产品页](https://store.comu.com/products/comulytic-note-pro) · [店面 JSON](https://store.comu.com/products/comulytic-note-pro.js)（均查证 2026-11-30）
+
 ## 待补充清单
 
 ### 海外 / 可穿戴
