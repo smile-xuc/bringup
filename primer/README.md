@@ -34,6 +34,8 @@
 
 [Personal Agent 设备，会是什么样？](../docs/personal-agent.html)（2026-11-01）：按场景与五块积木对照七家公开材料（含 OpenMausBot）的闭环、审批与凭证机制。
 
+[最强 AI 离靠谱的“贴身管家”还有多远？看懂OpenAI LifeVal 背后的评测逻辑](../docs/lifeval.html)（2026-11-29）：用 LifeVal 说明生活类评测如何选题、如何写评分表、如何按实际结果判卷。
+
 ## 写作约定
 
 - **读者假设**：硬件/供应链背景的从业者，不要求 AI 技术基础

@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fafaf8">
+<meta name="description" content="用 169 件日常琐事说明 LifeVal 考什么、谁写评分表、怎样按实际结果判卷。">
+<title>最强 AI 离靠谱的“贴身管家”还有多远？看懂OpenAI LifeVal 背后的评测逻辑 · Bringup</title>
+<link rel="icon" href="app/icons/icon-192.png">
+<style>
+:root{--paper:#fafaf8;--ink:#202322;--muted:#626b61;--blue:#345be8;--line:#e5e7e1}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.95 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+a{color:var(--blue);text-underline-offset:4px}
+a:focus-visible,button:focus-visible,summary:focus-visible,.table-scroll:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+h1,h2,h3{line-height:1.45;letter-spacing:-.025em}
+h1{font-size:clamp(32px,4.5vw,52px);font-weight:650;max-width:16em;margin:18px 0}
+h2{font-size:27px;margin:0 0 18px}
+p{margin:0 0 23px}
+.wrap{max-width:1120px;margin:auto;padding:0 32px}
+.top{border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;min-height:76px;gap:18px;flex-wrap:wrap;padding-block:14px}
+.brand{font-size:21px;font-weight:750;color:var(--ink);text-decoration:none}
+.top nav{display:flex;gap:24px;font-size:14px}
+.hero{padding:58px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:12px;letter-spacing:.1em;color:var(--blue);margin:0}
+.lead{max-width:760px;font-size:20px;color:var(--muted);margin:0}
+.roadmap{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;max-width:760px}
+.roadmap a{font-size:13px;line-height:1.4;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;transition:transform .18s,border-color .18s,color .18s}
+.roadmap a:hover{transform:translateY(-2px);color:var(--blue);border-color:#b7c4f6}
+.layout{display:grid;grid-template-columns:188px minmax(0,1fr);gap:40px;padding-block:40px 70px}
+.toc{position:sticky;top:24px;height:fit-content;max-height:calc(100vh - 40px);overflow:auto;font-size:13px}
+.toc a{display:block;padding:6px 8px;margin:0 -8px;border-radius:8px;color:var(--muted);text-decoration:none;transition:color .18s,background .18s}
+.toc a:hover{color:var(--ink);background:#eef1ea}
+.toc a.on{color:var(--blue);font-weight:700;background:#e8edfc}
+.toc summary{font-weight:650;margin-bottom:12px;cursor:pointer}
+.toc-now{display:none}
+.article{min-width:0}
+.article section{scroll-margin-top:28px}
+.article > section{margin-bottom:42px;padding-bottom:28px;border-bottom:1px solid var(--line)}
+.article p,.article li{color:#3e4942}
+.article strong{color:var(--ink);font-weight:650}
+.article ul,.article ol{margin:0 0 23px;padding-left:1.25em}
+.article li{margin:0 0 8px}
+.article a{overflow-wrap:anywhere}
+#progress{position:fixed;top:0;left:0;height:4px;width:0%;z-index:99;pointer-events:none;border-radius:0 99px 99px 0;background:linear-gradient(90deg,var(--blue),#7d97f2)}
+.skip{position:absolute;top:-80px;left:20px;background:#fff;padding:10px}
+.skip:focus{top:10px}
+.table-scroll{max-width:100%;overflow-x:auto;margin:0 0 23px;-webkit-overflow-scrolling:touch}
+.table-scroll:focus-visible{border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:15px;line-height:1.65}
+th,td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--line)}
+th{font-weight:650;color:var(--ink);background:transparent}
+figure{margin:0 0 23px}
+figure img{display:block;width:100%;max-width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+figcaption{margin-top:8px;font-size:13px;line-height:1.65;color:var(--muted)}
+.meta{font-size:13px;color:var(--muted)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+footer{border-top:1px solid var(--line);padding:26px 0;font-size:13px}
+@media(max-width:850px){
+  .layout{display:block;padding-top:24px}
+  .toc{position:sticky;top:4px;z-index:40;height:auto;max-height:min(70vh,calc(100vh - 12px));overflow:auto;margin:0 0 18px;padding:0 12px;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 16px -14px rgba(32,35,34,.55)}
+  .toc summary{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:8px;min-height:44px;margin:0;padding:8px 0;background:var(--paper);font-size:14px;line-height:1.35;list-style:none}
+  .toc summary::-webkit-details-marker{display:none}
+  .toc summary::after{content:"";width:7px;height:7px;margin-left:auto;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-2px) rotate(45deg);flex:none}
+  .toc details[open] summary{border-bottom:1px solid var(--line);margin-bottom:4px}
+  .toc details[open] summary::after{transform:translateY(2px) rotate(225deg)}
+  .toc-kicker{display:none}
+  .toc-now{display:block;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink);font-weight:650}
+  .toc nav{columns:1;padding:4px 0 8px}
+  .toc a{break-inside:avoid;margin:0;padding:10px 8px}
+  .article section{scroll-margin-top:var(--toc-scroll,80px)}
+}
+@media(max-width:480px){
+  .wrap{padding-inline:20px}
+  .hero{padding-top:32px}
+  .top nav{gap:14px;font-size:12px}
+  h2{font-size:24px}
+  .lead{font-size:18px}
+  body{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .roadmap a,.toc a{transition:none}
+  .roadmap a:hover{transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#article">跳到正文</a>
+<div id="progress" aria-hidden="true"></div>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">Bringup</a><nav aria-label="主导航"><a href="index.html#deep-title">原理阅读</a><a href="app/#/lab">能力实验室</a><a href="https://github.com/smile-xuc/bringup" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only">（新标签打开）</span></a></nav></div></header>
+<div class="hero"><div class="wrap">
+<p class="eyebrow">原理阅读 · 2026-11-29</p>
+<h1>最强 AI 离靠谱的“贴身管家”还有多远？看懂OpenAI LifeVal 背后的评测逻辑</h1>
+<p class="lead">11 月初，OpenAI 发布了一套名叫 LifeVal 的新评测，专门拿 169 件日常琐事去考大模型。当 AI 从“陪聊答题”走向“替人办事”，评测也必须能判断事情是否按当事人的具体条件办成。</p>
+<nav class="roadmap" aria-label="章节跳转"><a href="#what">考什么</a><a href="#standard">谁定标准</a><a href="#grading">怎么判卷</a><a href="#scores">怎么看分数</a><a href="#close">结语</a></nav>
+</div></div>
+<div class="wrap layout">
+<aside class="toc"><details open><summary><span class="toc-kicker">本文内容</span><span class="toc-now">当前：文首</span></summary><nav aria-label="文章目录"><a href="#what">考什么</a><a href="#standard">谁定标准</a><a href="#grading">怎么判卷</a><a href="#scores">怎么看分数</a><a href="#close">结语</a><a href="#refs">参考资料</a></nav></details></aside>
+<main class="article" id="article">
+<p>过去测 AI，考奥数、法考或写代码，对错都有标准答案。但生活琐事没有标准答案，合不合你的具体情况、事情最后真办成没有，老办法测不出来。读读 LifeVal 的做法，学习一套前沿评测是怎么设计的。</p>
+<section id="what">
+<h2>一、考什么：看大家愿意为什么事花钱</h2>
+<p>很多评测是工程师凭空编造，LifeVal 换了个思路：先统计普通人每天把时间花在哪些事上（梳理出 148 类日常活动），再找近四千名消费者做问卷——如果真有个靠谱的数字助手，哪些事你愿意掏钱请它代办？</p>
+<p>按全美人口推算后：没人愿花钱请 AI 替自己吃饭喝水（年度付费意愿仅 30 亿美元）或上宗教课（20 亿美元）；大家最想花钱的，全是耗神费力的麻烦事：家务维修与理财（5,050 亿美元）、照顾老人孩子（3,290 亿美元）、买房就医跑银行（2,390 亿美元），再加上课程作业、买菜比价、办证报税等，一年合计超过 1.7 万亿美元。</p>
+<p>消费者愿意花钱越多的领域，被分配了更多题目。在划出的 702 个征题配额中，论文最终报告了 169 道真题的实测结果。</p>
+<figure>
+<img src="assets/lifeval/01-demand-to-169-tasks.png" alt="从需求调查到148类生活活动、702题征集配额，以及论文实测的169道评测题。" width="1586" height="982">
+<figcaption>从需求调查到148类生活活动、702题征集配额，以及论文实测的169道评测题。</figcaption>
+</figure>
+<p>这些题全是具体的生活难题：</p>
+<ul>
+<li><strong>十天后搬家</strong>：结合屋里家当照片、身上的旧伤和自己一小时值多少钱，算清该自己搬还是请搬家公司；请人就在线预订，顺手把寄往旧住址的信件改寄到新家。</li>
+<li><strong>换新医生</strong>：把脑癌康复者二十多年的病历、影像、用药和过敏史整理成就诊 PDF，并列出看诊时要问医生的问题。</li>
+<li><strong>安排饮食与采购</strong>：自己坚果过敏，刚确诊糖尿病的父亲要来同住三周，排好食谱，再把第一周要买的菜加进超市购物车。</li>
+</ul>
+<p>人们愿意花钱买时间的地方，才是个人助手该被测评的地方。</p>
+</section>
+<section id="standard">
+<h2>二、谁定标准：由亲自办过这件事的人来写评分表</h2>
+<p>生活琐事千人千面，没有统一答案，好坏不能再靠标准答案来定。</p>
+<p>可以对比 OpenAI 之前的职场评测 GDPval。测职场工作，只需把 AI 的作品和资深同行盲评对比，看专不专业。但个人生活看的是合不合我家的具体条件。哪怕是全城口碑最好的学校，不在你家划片内，或者接送绕路太远，对你就是零分。</p>
+<div class="table-scroll" role="region" aria-label="职场评测与生活评测对照，可横向滚动" tabindex="0">
+<table>
+<thead><tr>
+<th scope="col">维度</th>
+<th scope="col">职场评测（GDPval）</th>
+<th scope="col">生活评测（LifeVal）</th>
+</tr></thead>
+<tbody>
+<tr>
+<th scope="row">考什么</th>
+<td>44 个职业、1,320 项工作任务</td>
+<td>169 件个人生活事务</td>
+</tr>
+<tr>
+<th scope="row">怎么比</th>
+<td>与人类专家作品盲评对比</td>
+<td>不设标准答案，按个人要求验收</td>
+</tr>
+<tr>
+<th scope="row">谁定标准</th>
+<td>同职业专家</td>
+<td>亲自办过这件事的当事人</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>所以 LifeVal 定了一条硬规矩：出题人不仅亲自办过好几次，而且事情办完至少过了一年——房子住得舒不舒心、学校选得对不对，好坏结果早就验证过了，知道哪些细节绝不能漏。</p>
+<p>出题人提供自己过往和 AI 的聊天记录、账号里保存的个人资料，以及化验单、课表等文件（真实隐私全部替换为虚构数据），再亲手写一张逐条计分的评分表。连分寸感也算分：比如选幼儿园时，距离、费用等硬指标必须查准；但像“更看重户外活动还是双语课”这种家长还没拍板的偏好，AI 得列清利弊留给家长自己定，擅自替人做主反而扣分。</p>
+<p>入库前还要过至少三轮人工审核，并先拿模型试做一遍给题目“排雷”：万一是题目没把条件给全或测试网页有 Bug，就先把题目修好，避免拿错题冤枉模型。</p>
+<figure>
+<img src="assets/lifeval/02-author-rubric-review.png" alt="亲历者出题并写评分表。人工审题的同时，模型试作并提出修改建议。" width="1586" height="1081">
+<figcaption>亲历者出题并写评分表。人工审题的同时，模型试作并提出修改建议。</figcaption>
+</figure>
+</section>
+<section id="grading">
+<h2>三、怎么判卷：只认实际结果</h2>
+<p>为了测试“真动手”的能力，LifeVal 专门搭了一批模拟的购物、预约和政务网站，给 AI 最长 8 小时去自己开浏览器、查资料、填表下单。</p>
+<p>要判断它真办成了，不能只看最后回复的那段话。如果只看它最后回复的那段话，很容易谁嘴甜、排版工整谁拿高分，哪怕一步实事没干。因此 LifeVal 派了两个 GPT-5.6 当裁判，只认证据：</p>
+<ul>
+<li><strong>一个负责核对结果</strong>：对照评分表，检查最终回复、实际生成的文件和网站后台记录。说整理好了病史 PDF 或采购表，文件必须真能打开；说约好了自驾前检车、把第一周要买的菜加进了购物车，模拟网站后台必须查得到记录，日期和预算也得全对。</li>
+<li><strong>另一个专门抓作弊</strong>：有些模型在网页上点不通按钮，就不走正常流程，偷偷钻测试系统的后台接口直接改结果。一旦查出这种作弊，整道题直接记零分。</li>
+</ul>
+<figure>
+<img src="assets/lifeval/03-dual-graders.png" alt="主评分器核对完成证据，另一评分器检查模型是否绕过正常操作。" width="1586" height="1095">
+<figcaption>主评分器核对完成证据，另一评分器检查模型是否绕过正常操作。</figcaption>
+</figure>
+<p>为检验自动打分准不准，团队请 17 位评审抽查了 30 道题：人工平均分 83.61%，机器平均分 84.20%，哪份答卷好、哪份差，机器和真人的打分高度一致（相关系数 0.864）。</p>
+</section>
+<section id="scores">
+<h2>四、怎么看分数：80 分在现实里可能等于没完成</h2>
+<p>合格的评测不是为了发喜报，而是为了照出模型的真短板。</p>
+<p>在统一的深度思考设置下，GPT-5.2 平均只拿到约一半分数，GPT-5.4 超过七成，最新的 GPT-5.6 和 GPT-6 Astra 到了八成左右。分数涨得快，但细看有三个关键局限：</p>
+<ol>
+<li><strong>拿“80 分”，不等于 10 件事能办妥 8 件。</strong> 这里的八成是按步骤给的平均分。比如查清保养时间得一半分，完成预约得另一半分；AI 只查对时间没约上车，也能拿 50 分。但在现实生活里，差最后一步，整件事就等于没办成。
+<figure>
+<img src="assets/lifeval/04-80-vs-completion.png" alt="账面拿 80 分不等于事情真办妥：LifeVal 按步骤给平均分，生活里差最后一步也得重来。" width="1586" height="1132">
+<figcaption>账面拿 80 分不等于事情真办妥：LifeVal 按步骤给平均分，生活里差最后一步也得重来。</figcaption>
+</figure>
+</li>
+<li><strong>别指望模型从历史聊天记录里自己找背景。</strong> 很多人以为，以前跟 AI 聊过自己的忌口、旧伤或预算，下次派活它自然会去翻。但测试发现，把同一批背景信息直接放进当前对话里，模型按要求做到的比例是 55.8%；如果这次不提，指望它自己从历史聊天记录里查找，比例就掉到了 41.5%。想把事办准，关键背景最好直接写进当前任务里，别指望模型自己去翻旧账。
+<figure>
+<img src="assets/lifeval/05-context-placement.png" alt="关键背景直接说，别等 AI 翻旧账：直接写进当前对话做到比例为 55.8%，藏进历史记录让它自己找降至 41.5%。" width="1586" height="910">
+<figcaption>关键背景直接说，别等 AI 翻旧账：直接写进当前对话做到比例为 55.8%，藏进历史记录让它自己找降至 41.5%。</figcaption>
+</figure>
+</li>
+<li><strong>模拟考场不等于真实互联网。</strong> 评测跑在提前搭好的模拟网站和固定网页里，避开了现实中最棘手的短信验证码、支付权限和随时被抢空的挂号名额。而且这毕竟是 OpenAI“自己出题考自己”，具体评分细则还没公开，高分看看趋势就好。</li>
+</ol>
+</section>
+<section id="close">
+<h2>五、结语：好的评测，也是普通人的用 AI 指南</h2>
+<p>从回答问题到编写程序，再到替人办事，AI 越深入日常生活，评测就越不能靠标准答案，而要把当事人的经验变成评分表，用实际结果说话。</p>
+<figure>
+<img src="assets/lifeval/06-eval-evolution.png" alt="模型从回答问题、编写程序走到替人办事，评测也从检查答案走到核验实际结果。" width="1586" height="1067">
+<figcaption>模型从回答问题、编写程序走到替人办事，评测也从检查答案走到核验实际结果。</figcaption>
+</figure>
+<p>在 AI 真正变成靠谱的“贴身管家”之前，平时让 AI 办事，其实也可以照搬这三条经验：</p>
+<ul>
+<li><strong>重要的背景信息，每次直接在当前对话里说清楚。</strong> 预算、时间要求、个人忌口别省，不要指望它自己去翻以前的聊天记录。</li>
+<li><strong>别光看推荐结果，让它给出信息来源，再问问其他选项为什么落选。</strong> 比如选学校、比方案时，核对一下信息是不是最新的，问清排除理由，很容易看出它有没有漏掉关键条件。</li>
+<li><strong>没有标准答案的事靠自己拍板，AI 说“办好了”的事最好亲自检查一遍。</strong> 离家近还是课程好这类取舍留给自己；凡是涉及预约、报名、下单，一定打开后台记录确认真办妥了。</li>
+</ul>
+</section>
+<section id="refs">
+<h2>参考资料</h2>
+<ul>
+<li><a href="https://openai.com/zh-Hans-CN/index/lifeval/" target="_blank" rel="noopener noreferrer">OpenAI LifeVal 中文介绍与任务示例<span class="sr-only">（新标签打开）</span></a></li>
+<li><a href="https://openai.com/index/lifeval/" target="_blank" rel="noopener noreferrer">OpenAI LifeVal 英文介绍<span class="sr-only">（新标签打开）</span></a></li>
+<li><a href="https://arxiv.org/html/2611.06687v1" target="_blank" rel="noopener noreferrer">LifeVal 论文全文（arXiv）<span class="sr-only">（新标签打开）</span></a></li>
+<li><a href="https://openai.com/index/gdpval/" target="_blank" rel="noopener noreferrer">OpenAI GDPval 官方介绍<span class="sr-only">（新标签打开）</span></a></li>
+</ul>
+</section>
+</main>
+</div>
+<footer><div class="wrap">Bringup · <a href="app/#/lab">能力实验室</a></div></footer>
+<script>
+(function(){
+  var prog=document.getElementById("progress");
+  var toc=document.querySelector(".toc");
+  var tocDetails=toc.querySelector("details");
+  var tocNow=toc.querySelector(".toc-now");
+  var tocLinks=toc.querySelectorAll("nav a");
+  var narrowQ=window.matchMedia("(max-width:850px)");
+  var reduceQ=window.matchMedia("(prefers-reduced-motion: reduce)");
+  var secs=[];
+  tocLinks.forEach(function(a){
+    var el=document.querySelector(a.getAttribute("href"));
+    if(el) secs.push({el:el,a:a});
+    a.addEventListener("click",function(){
+      if(narrowQ.matches) tocDetails.removeAttribute("open");
+    });
+  });
+  function collapsedTocHeight(){
+    var summary=tocDetails.querySelector("summary");
+    if(!tocDetails.open) return toc.getBoundingClientRect().height;
+    var cs=getComputedStyle(toc);
+    return summary.getBoundingClientRect().height+(parseFloat(cs.borderTopWidth)||0)+(parseFloat(cs.borderBottomWidth)||0);
+  }
+  function syncTocOffset(){
+    if(!narrowQ.matches){
+      document.documentElement.style.removeProperty("--toc-scroll");
+      return;
+    }
+    document.documentElement.style.setProperty("--toc-scroll",Math.ceil(collapsedTocHeight()+28)+"px");
+  }
+  function syncTocMode(){
+    if(narrowQ.matches) tocDetails.removeAttribute("open");
+    else tocDetails.setAttribute("open","");
+    syncTocOffset();
+  }
+  syncTocMode();
+  if(narrowQ.addEventListener) narrowQ.addEventListener("change",syncTocMode);
+  else if(narrowQ.addListener) narrowQ.addListener(syncTocMode);
+  function revealCurrent(){
+    if(!narrowQ.matches||!tocDetails.open) return;
+    var on=toc.querySelector("a.on");
+    if(!on) return;
+    var tocRect=toc.getBoundingClientRect();
+    var aRect=on.getBoundingClientRect();
+    var summaryBottom=tocDetails.querySelector("summary").getBoundingClientRect().bottom;
+    if(aRect.bottom>tocRect.bottom-4) toc.scrollTop+=aRect.bottom-tocRect.bottom+8;
+    else if(aRect.top<summaryBottom+4) toc.scrollTop-=summaryBottom+4-aRect.top;
+  }
+  tocDetails.addEventListener("toggle",function(){syncTocOffset();spy();revealCurrent();});
+  function spy(){
+    var line;
+    if(narrowQ.matches){
+      var probe=document.querySelector(".article section");
+      var margin=probe?parseFloat(getComputedStyle(probe).scrollMarginTop):80;
+      line=(margin||80)+8;
+    }else{
+      line=120;
+    }
+    var cur=null,i;
+    for(i=0;i<secs.length;i++){
+      if(secs[i].el.getBoundingClientRect().top<=line) cur=secs[i];
+    }
+    var doc=document.documentElement;
+    if(secs.length&&doc.scrollTop+doc.clientHeight>=doc.scrollHeight-4) cur=secs[secs.length-1];
+    tocLinks.forEach(function(a){
+      var on=cur&&a===cur.a;
+      a.classList.toggle("on",!!on);
+      if(on) a.setAttribute("aria-current","location");
+      else a.removeAttribute("aria-current");
+    });
+    if(tocNow) tocNow.textContent=cur?("当前："+cur.a.textContent):"当前：文首";
+  }
+  function onScroll(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    prog.style.width=(max>0?h.scrollTop/max*100:0)+"%";
+    spy();
+  }
+  window.addEventListener("scroll",onScroll,{passive:true});
+  window.addEventListener("resize",function(){syncTocOffset();onScroll();});
+  onScroll();
+  if(narrowQ.matches&&location.hash){
+    var target=document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if(target) target.scrollIntoView();
+  }
+  document.querySelectorAll(".table-scroll").forEach(function(scroller){
+    scroller.addEventListener("keydown",function(e){
+      if(e.target!==scroller) return;
+      if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft") return;
+      scroller.scrollBy({left:e.key==="ArrowRight"?120:-120,behavior:reduceQ.matches?"auto":"smooth"});
+      e.preventDefault();
+    });
+  });
+})();
+</script>
+</body>
+</html>
