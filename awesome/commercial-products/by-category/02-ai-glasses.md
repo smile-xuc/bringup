@@ -103,15 +103,15 @@
 
 ### Rokid AI Glasses Style（Rokid）
 
-- **上市状态**：在售（官网/Amazon，查证 2026-09-30）
+- **上市状态**：在售（官网/Amazon，查证 2026-11-30）
 
 - **官网/渠道**：<https://global.rokid.com/>（以官网/Amazon 当前 listing 为准）
 - **形态**：**无显示** AI 音频/摄像眼镜；公开规格约 38.5g、约 12 小时续航、12MP 相机
 - **定价**：
   - 首发价：**US$299**（2026-01-19 全球开售）
-  - 现价：**US$299**
-  - MSRP：$399.00 USD（官方常规价）· [美区产品页](https://global.rokid.com/products/rokid-ai-glasses-style) · 查证 2026-10-03
-  - 划线价：官网划线价 **US$399**。查证 2026-09-30
+  - 现价：**US$150.00**（$150.00 USD，官页 Sale price；对照 Regular price US$399.00、62% OFF；不是日常价）· [美区产品页](https://global.rokid.com/products/rokid-ai-glasses-style) · 查证 2026-11-30
+  - MSRP：$399.00 USD（官方常规价）· [美区产品页](https://global.rokid.com/products/rokid-ai-glasses-style) · 查证 2026-11-30
+  - 划线价：官网划线价 **US$399**。查证 2026-11-30
 - **目标市场**：希望多模型可选、非 Meta 生态绑定的日常佩戴用户
 - **AI 能力**：
   - AI 功能：说「Hi Rokid」提问、查天气、设提醒；实时翻译对话；识别所见物体；会议记录生成可分享的摘要；来电时用头部动作接听或拒接。实现方式：12MP 第一人称相机 + 语音阵列，NXP RT600 与 Qualcomm AR1 双芯片；语音交互 12 种语言、翻译 89 种；可接入多种 AI 服务与模型，官方点名 ChatGPT、Qwen、DeepSeek，FAQ 称基础对话基于 GPT 与 Gemini（[美区产品页](https://global.rokid.com/products/rokid-ai-glasses-style) · [新闻稿（2026-01-19）](https://www.prnewswire.com/news-releases/rokid-ai-glasses-style-now-available-globally-302664994.html)，查证 2026-10-03）
