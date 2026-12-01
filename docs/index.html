@@ -75,7 +75,9 @@ img{display:block;max-width:100%}
 .status-dot{width:6px;height:6px;border-radius:50%;background:#648d6b;box-shadow:0 0 0 4px #648d6b12}
 .hero h1{font-size:clamp(42px,5.15vw,66px);font-weight:680;line-height:1.2;letter-spacing:-.065em;margin-bottom:27px;white-space:nowrap}
 .hero h1 span{color:var(--blue)}
-.hero-copy>p{color:#65705e;font-size:16px;line-height:1.95;max-width:470px;margin-bottom:30px}
+.hero-copy>p{color:#65705e;font-size:16px;line-height:1.95;max-width:470px;margin-bottom:18px}
+.rule-strip{list-style:none;margin:0 0 22px;padding:0;max-width:470px;display:grid;gap:8px}
+.rule-strip li{margin:0;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:#4f5b46;font-size:13px;line-height:1.65}
 .hero-copy .actions{margin-bottom:20px}
 .hero-footnote{font-size:11px;color:#65705e;display:flex;align-items:center;gap:8px}
 .hero-footnote .icon{width:13px;height:13px}
@@ -271,7 +273,9 @@ img{display:block;max-width:100%}
 .hero-grid{grid-template-columns:minmax(0,1fr);gap:30px;min-height:0}
 .hero .eyebrow{font-size:10px;margin-bottom:23px}
 .hero h1{font-size:clamp(39px,8.5vw,60px);letter-spacing:-.065em;margin-bottom:22px}
-.hero-copy>p{font-size:14px;line-height:1.95;max-width:440px;margin-bottom:25px}
+.hero-copy>p{font-size:14px;line-height:1.95;max-width:440px;margin-bottom:16px}
+.rule-strip{gap:6px}
+.rule-strip li{font-size:12px;padding:7px 10px}
 .hero-art{height:335px;width:420px;max-width:none;justify-self:center;scale:.8;transform-origin:top center;margin-left:0;margin-bottom:-60px}
 .meta-grid{grid-template-columns:repeat(2,1fr);padding-block:6px}
 .meta-item{justify-content:flex-start!important;padding-block:17px;border-right:0;gap:10px}
@@ -385,7 +389,7 @@ html{scroll-behavior:auto}
   <div class="wrap header-inner">
     <a class="brand" href="#top" aria-label="Bringup 首页"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#icon-chip"/></svg></span><span class="brand-name">Bringup<span class="brand-suffix">SQUARE</span></span></a>
     <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-nav" aria-label="打开导航"><svg class="icon menu-icon" aria-hidden="true"><use href="#icon-menu"/></svg><svg class="icon close-icon" aria-hidden="true"><use href="#icon-close"/></svg></button>
-    <nav class="site-nav" id="site-nav" aria-label="主要导航"><a href="#takeaway">选型速查</a><a href="#categories">探索品类</a><a href="#features">动手验证</a><a href="#awesome">生态追踪</a><a class="nav-github" href="https://github.com/smile-xuc/bringup">GitHub <span aria-hidden="true">↗</span></a></nav>
+    <nav class="site-nav" id="site-nav" aria-label="主要导航"><a href="hardware-cascade.html">大网</a><a href="#takeaway">选型速查</a><a href="#categories">探索品类</a><a href="#features">动手验证</a><a href="#awesome">生态追踪</a><a class="nav-github" href="https://github.com/smile-xuc/bringup">GitHub <span aria-hidden="true">↗</span></a></nav>
   </div>
 </header>
 
@@ -395,8 +399,13 @@ html{scroll-behavior:auto}
     <div class="hero-copy">
       <div class="eyebrow"><span class="status-dot" aria-hidden="true"></span> OPEN SOURCE · AI HARDWARE</div>
       <h1 id="hero-title">把想法点亮，<br><span>做成真实产品。</span></h1>
-      <p>一个持续生长的 AI 硬件开源广场。<br>从商业算账、技术选型到原型验证，<br>看清全局家底，找到动手的起点。</p>
-      <div class="actions"><a class="button button-primary" href="app/">打开体验中心 <span class="arrow" aria-hidden="true">↗</span></a><a class="button button-secondary" href="#categories">探索九个品类 <span class="arrow" aria-hidden="true">↓</span></a></div>
+      <p>所有 AI 硬件，都在同一张大网上。每件都可以单独用，也可以自己连云。联动起来更好。先看这张大网，再点进你关心的品类。</p>
+      <ul class="rule-strip">
+        <li>手机是常见通道，不是必经节点。</li>
+        <li>AgentBox 在场时是默认计算和记忆，但不是整张网成立的前提。</li>
+        <li>直连云端时，必须写清数据已离开本地。</li>
+      </ul>
+      <div class="actions"><a class="button button-primary" href="hardware-cascade.html">看清这张大网 <span class="arrow" aria-hidden="true">↗</span></a><a class="button button-secondary" href="#categories">探索九个品类 <span class="arrow" aria-hidden="true">↓</span></a><a class="button button-secondary" href="app/">打开体验中心 <span class="arrow" aria-hidden="true">↗</span></a></div>
       <div class="hero-footnote"><svg class="icon" aria-hidden="true"><use href="#icon-code"/></svg> 开源共建 · 免费浏览 · 样本体验无需 Key</div>
     </div>
     <figure class="hero-art" aria-label="AI 芯片、相机和录音设备的概念插画">
@@ -505,6 +514,7 @@ html{scroll-behavior:auto}
 <section class="section deep" id="deep" aria-labelledby="deep-title">
   <div class="wrap"><div class="section-head reveal"><div><p class="eyebrow">04 / GO A LITTLE DEEPER · 深度原理</p><h2 id="deep-title">把原理，也弄明白。</h2></div><p>不止于一个可跑的例子。<br>从架构与机制，理解能力背后的选择。</p></div>
     <div class="reading-grid reveal">
+      <a class="reading-card" href="hardware-cascade.html"><span class="reading-type">入口 · 大网</span><h3>所有 AI 硬件，都在同一张大网上</h3><p>每件都可以单独用，也可以自己连云。联动起来更好。</p><span class="text-link">看清这张大网 <span class="arrow" aria-hidden="true">↗</span></span></a>
       <a class="reading-card" href="lifeval.html"><span class="reading-type">NEW / LIFEVAL</span><h3>最强 AI 离靠谱的“贴身管家”还有多远？看懂OpenAI LifeVal 背后的评测逻辑</h3><p>169 件日常琐事；当事人写评分表；只认办成的证据。</p><span class="text-link">阅读完整原理 <span class="arrow" aria-hidden="true">↗</span></span></a>
       <a class="reading-card" href="personal-agent.html"><span class="reading-type">PERSONAL AGENT</span><h3>Personal Agent 设备，会是什么样？</h3><p>围绕闭环、审批与凭证五块积木，横向对照七家公开机制（含 OpenMausBot）。</p><span class="text-link">阅读完整原理 <span class="arrow" aria-hidden="true">↗</span></span></a>
       <a class="reading-card" href="voice-agent-runtime.html"><span class="reading-type">VOICE AGENT · L1 / L2 / L3</span><h3>同一句话，三种厚度：语音硬件后面到底差在哪</h3><p>同一句人话，听 L1、L2、L3 分别怎么接、后面跑了什么；改口与看屏收在文末。</p><span class="text-link">阅读完整原理与实践 <span class="arrow" aria-hidden="true">↗</span></span></a>
