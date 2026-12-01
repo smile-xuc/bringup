@@ -382,6 +382,32 @@
 
 > 来源：[MaixStation 产品页](https://sipeed.com/maixstation/) · [MaixStation 意向金条款](https://sipeed.com/maixstation/terms.html) · [爱芯元智 AX8860P 产品页](https://www.axera-tech.com/zh-hans/product/3295.html) · [爱芯元智 AX8860 发布新闻](https://axera-tech.com/zh-hans/news/3291.html)（均查证 2026-10-29）
 
+---
+
+### Truffle¹（Deepshard）
+
+- **上市状态**：在售（美区官方商店，分批发货，查证 2026-12-01）
+- **官网/渠道**：官网 <https://truffle.net/>（页标题 "Truffle¹ — A computer shaped by you"）；公司页 <https://itsalltruffles.com/>（页标题 "Deepshard"）；美区 Shopify 商店，vendor Deepshard，商品 handle "truffle-1"，店面 JSON <https://checkout.truffle.net/products/truffle-1.js>（三个变体 SKU 均为 "TRUFFLE-1 T1"）。页脚署 "Deepshard, Inc."
+- **形态**：官网小节标题 "A new kind of personal computer"。规格 Access 写 "Desktop and iOS apps"；FAQ 写 "You can connect to your Truffle through our desktop and iOS apps." 外出时 FAQ 写可以把机器留在家中并打开远程访问："No, you can keep using it while you’re away. Enable remote access in the desktop or iOS app settings, then leave your Truffle powered on and connected to the internet at home." 供电 "100W USB-C (20V / 5A). Power adapter included"，平均功耗 "60W average"；接口 "1× USB-C (power in)"。无线 "Wi-Fi 5 (802.11ac), dual-band 2.4 / 5 GHz. Bluetooth 5.0"。包装清单 "Truffle¹, 100W USB-C power adapter and USB-C cable, getting started guide"（[官网规格与 FAQ](https://truffle.net/)，查证 2026-12-01）
+- **定价**：
+  - 首发价：待核实 · 查证 2026-12-01
+  - 现价：美区官方商店分三批，价格与可售状态以店面 JSON 为准（price 单位为美分）。三档 compare_at_price 均为空。产品级 price 169900 是已不可售 Batch one 的标价，不能写成当前在售价。首页可见主价格 "$1,999 or $180.43/mo. for 12 mo." 对应在售的 Batch two；其中 "$180.43/mo. for 12 mo." 只是这一批的 12 期分期，不是另一档产品价格。US$1,999 未核实为促销价或 MSRP · [店面 JSON](https://checkout.truffle.net/products/truffle-1.js) · [官网](https://truffle.net/) · 查证 2026-12-01
+    - Batch one：US$1,699，已不可售（variant available 为 false）。CMS 发货文案 "Shipping January 31, 2027"
+    - Batch two：US$1,999，在售（variant available 为 true）。CMS 发货文案 "Shipping February 28, 2027"。12 期分期见上一行，不单列成售价
+    - Batch three：US$2,299，在售（variant available 为 true）。CMS 发货文案 "Shipping March 31, 2027"
+  - MSRP：待核实 · 查证 2026-12-01
+  - 另售：FAQ 写 "As of today, we also sell 64GB Nvidia truffles with an Orin SoC. While this has less ram, it is also a more expensive product." 价格与库存未公开。询价只见邮件 [shipping@deepshard.org](mailto:shipping@deepshard.org?subject=Request%20for%20purchasing%20Truffle%20with%20an%20Orin%20soc)，主题 "Request for purchasing Truffle with an Orin soc"。当前店面 JSON 只有上述三档 T1 · [官网 FAQ](https://truffle.net/) · [店面 JSON](https://checkout.truffle.net/products/truffle-1.js) · 查证 2026-12-01
+- **目标市场**：个人电脑。官网 meta 写 "a personal computer that runs your AI entirely on-device, connects to your apps, and learns your world." 页面未再划分更细的客群
+- **AI 能力**：
+  - AI 功能：在设备上运行个人 AI，并连接使用者的应用。官网 meta 写 "a personal computer that runs your AI entirely on-device, connects to your apps, and learns your world." 用语言整理数字内容的原文是 "Your digital world, organized by Truffle. Explore it all in one place using nothing but language." 全天主动提示的原文是 "Truffle is on 24/7, proactively surfacing messages about your priorities, interests, and ways it can help." Dream 对应在设备上直接更新模型权重，原文 "Truffle forms an intelligence unique to you by updating its model weights directly on your device." 数据按 FAQ："Truffle can be verifiably air gapped with no information leaving the device. All data is processed and stored locally unless you connect tools like other inference providers and internet enabled services." 同一则 FAQ 写 "All firmware and software to keep data private is developed in house by our team in Los Angeles, CA."（[官网](https://truffle.net/)，查证 2026-12-01）
+  - 端侧推理：推理位置按官网 "entirely on-device"，并保留 FAQ 的例外：数据在本地处理与存储，除非接入其他推理提供方和可联网服务。模型句按 FAQ 原文引用："Today, we run Qwen 180B next at full context length on device." 完整 checkpoint 未公开。FAQ 续写 "We evaluate the base model to use based on a number of factors such as intelligence and speed." 以及 "This may change in the future as new models are introduced." 规格行 "Up to 180B parameters on-device"。官网未公布 tok/s。FAQ 写编译器仍在变动，稍后会再说明 prefill & decode，并写 "We want to create a new type of measurement based on “useful speed” rather than raw token speed." 加速器 "Dual T1 accelerators built for quantized inference, linked for tensor parallelism." 以及 "320 INT8 TOPS of AI compute." 主机 "8-core Arm CPU with integrated GPU and NPU"；这颗集成 NPU 与 Dual T1 在规格里分成两行。内存 "128 GB total. 96 GB LPDDR5 dedicated to the AI accelerators, 32 GB system memory"；存储 "512 GB NVMe SSD"。T1 合作按 FAQ："The T1 is the product of a close partnership between us and a fabless CIM NPU vendor in China who tapes out at TSMC." 合作方公司名未公开。64GB Orin SoC 版本见定价「另售」，规格不并入本档 Dual T1（[官网规格与 FAQ](https://truffle.net/)，查证 2026-12-01）
+- **大模型方案**：当前默认基座按 FAQ 原文 "Today, we run Qwen 180B next at full context length on device." 完整 checkpoint 未公开；官网写 "This may change in the future as new models are introduced." 不是未写明型号的「千问默认绑定」
+- **公开数据**：未见公开销量
+- **关键差异化**：① 双 T1 做量化推理与张量并行，规格写 "320 INT8 TOPS of AI compute."，主机集成 NPU 与 Dual T1 分列；② 内存合计 128 GB（加速器 96 GB LPDDR5，系统 32 GB），规格 "Up to 180B parameters on-device"，FAQ 当前模型为 "Qwen 180B next"；③ 默认在设备上处理，FAQ 写明接入其他推理提供方时数据可以离开设备，桌面与 iOS 应用可远程使用留在家中的机器
+- **商业模式**：硬件按批次在美区官方商店出售（Batch one 已不可售，Batch two 与 Batch three 在售）。Batch two 的 "$180.43/mo. for 12 mo." 是 12 期分期，不是第二售价。软件订阅价未见公开
+
+> 来源：[Truffle¹ 官网](https://truffle.net/) · [Deepshard 公司页](https://itsalltruffles.com/) · [Truffle¹ 店面 JSON](https://checkout.truffle.net/products/truffle-1.js)（均查证 2026-12-01）
+
 ## 待补充清单
 
 - [ ] DFRobot AI 智能体盒子正式定价后补卡
