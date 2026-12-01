@@ -92,12 +92,12 @@
 
 ### Wyze Duo Cam Doorbell（Wyze）
 
-- **上市状态**：在售（美国官方商店，查证 2026-09-30）
+- **上市状态**：在售（美国官方商店，查证 2026-12-01）
 - **官网/渠道**：<https://www.wyze.com/products/wyze-duo-cam-doorbell>；订阅 <https://www.wyze.com/products/cam-unlimited-pro>
 - **形态**：电池供电双摄可视门铃。商品描述写人和包裹两个画面、2K、本地存储、双向对讲。规格写 microSD 最大 256 GB（exFAT）
 - **定价**：
   - 首发价：待核实
-  - 现价：$119.98 USD · 美国 · [官方商店](https://www.wyze.com/products/wyze-duo-cam-doorbell) · 查证 2026-09-30。加电池款 $138.98 USD（同页划线 $142.97 USD）
+  - 现价：可售 Black 单机 `WVDB-DUO-BL` **US$99.98**（$99.98 USD），对照 Regular US$119.98（$119.98 USD）；Black 加电池 `PVB-DCDBBL-BAT` US$119.98（$119.98 USD），对照 Regular US$138.98（$138.98 USD）· 美国 · [商品页](https://www.wyze.com/products/wyze-duo-cam-doorbell) · [店面 JSON](https://www.wyze.com/products/wyze-duo-cam-doorbell.js) · 查证 2026-12-01。店面 JSON sha256 `666d455715d5702a374fca2e372a00806c48aedce0f575625b20555bb6856795`：`WVDB-DUO-BL` price 9998、compare_at_price 11998、available true；`PVB-DCDBBL-BAT` price 11998、compare_at_price 13898、available true。这是促销价，不是日常价；Regular 取 compare_at_price，不是已核 MSRP。Silver 单机 `WVDB-DUO-SV2`（US$89.98 / Regular US$119.98）与 Silver 加电池 `PVB-DCDBAG-BAT`（US$109.98 / Regular US$138.98）available 均为 false，只标缺货，不写成可售现价
   - MSRP：待核实
   - 订阅：Cam Unlimited Pro $19.99 USD/月或 $199.99 USD/年，覆盖全部摄像头；含最多 60 天云录像、Descriptive Alerts、AI Video Search · [订阅页](https://www.wyze.com/products/cam-unlimited-pro) · 查证 2026-09-30
 - **目标市场**：家用门铃与包裹看护
@@ -108,7 +108,7 @@
 - **商业模式**：硬件销售 + Cam Unlimited Pro 订阅
 - **另见**：[公开案例](../../../solutions/by-category/01-ipc/04-cases.md)
 
-> 来源：[Wyze Duo Cam Doorbell 商品页](https://www.wyze.com/products/wyze-duo-cam-doorbell) · [Cam Unlimited Pro](https://www.wyze.com/products/cam-unlimited-pro)（均查证 2026-09-30）
+> 来源：[Wyze Duo Cam Doorbell 商品页](https://www.wyze.com/products/wyze-duo-cam-doorbell) · [店面 JSON](https://www.wyze.com/products/wyze-duo-cam-doorbell.js)（查证 2026-12-01）· [Cam Unlimited Pro](https://www.wyze.com/products/cam-unlimited-pro)（查证 2026-09-30）
 
 ---
 

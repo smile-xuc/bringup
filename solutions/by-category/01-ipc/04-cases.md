@@ -72,7 +72,7 @@
 - **形态**：电池双摄门铃。商品描述写人和包裹两个画面、2K，规格写 microSD 最大 256 GB
 - **技术路线**：描述式提醒和 AI 视频搜索写在 Cam Unlimited Pro 里。订阅页写该档兼容除 Wyze Cam v1、Wyze Video Doorbell v1、Wyze Cam Outdoor v1/v2 以外的机型。基座模型未公开
 - **亮点**：订阅页 Descriptive Alerts 举例原文 "Black bear in trash bin detected at 9:12 PM."
-- **公开数据**：现价 $119.98 USD。Cam Unlimited Pro $19.99 USD/月或 $199.99 USD/年，覆盖全部摄像头，最多 60 天云录像（查证 2026-09-30）
+- **公开数据**：Black 单机 `WVDB-DUO-BL` 现价 US$99.98（Regular US$119.98，促销价、非日常价，查证 2026-12-01）。Cam Unlimited Pro $19.99 USD/月或 $199.99 USD/年，覆盖全部摄像头，最多 60 天云录像（查证 2026-09-30）
 - **可借鉴点**：门铃硬件价和描述式提醒订阅价分开标
 - **另见**：[Wyze Duo Cam Doorbell 商业产品卡][ipc]
 
