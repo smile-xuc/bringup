@@ -33,7 +33,7 @@
 | **Plaud Note** | Plaud | 超薄卡片录音 | 多模型摘要（官网列 GPT / Gemini / Claude 等） | 双模式录音 + 转写 + 模板摘要 | [$159](https://www.plaud.ai/products/plaud-note-ai-voice-recorder)（含 300 min/mo） |
 | **Plaud Note Pro** | Plaud | 卡片旗舰 | 同上 + 更强硬件规格（以官网为准） | 同生态，更高硬件档 | 首发价 US$179（2025-08）→ 现价 [US$189](https://www.plaud.ai/products/plaud-note-pro)（查证 2026-09-30） |
 | **Plaud NotePin** | Plaud | 别针可穿戴（盒内磁吸别针 + 夹子；变体 S 另含项链与腕带） | Plaud Intelligence；套餐 FAQ 列 GPT-5、Gemini 3 Pro、Claude Sonnet 等 | 现场录音 + 112 语转写 + 模板摘要 + Ask Plaud；不支持通话录音 | [$159](https://www.plaud.ai/products/plaud-notepin)（含 300 min/mo；查证 2026-10-28）。变体 NotePin S [$179](https://www.plaud.ai/products/plaud-notepin-s) |
-| **Notta Memo** | Notta | 口袋卡片 + 磁吸 | Notta App AI 转写 / 摘要 / 翻译 | 4 MEMS + 骨传导，58 语种 | 套装 [$152.39](https://shop.notta.ai/en-us/products/notta-memo)（查证 2026-09-30） |
+| **Notta Memo** | Notta | 口袋卡片 + 磁吸 | Notta App AI 转写 / 摘要 / 翻译 | 4 MEMS + 骨传导，58 语种 | 套装 [US$149.00](https://shop.notta.ai/en-us/products/notta-memo)（查证 2026-12-02） |
 | **讯飞 SR502 星火版** | 科大讯飞 | 带屏录音笔 | 讯飞星火 / 听见转写 | 离线转写、OCR、会议向 | [¥2499 官网标价](https://www.iflytekrecord.com/Goods_parms/1/511.html) |
 | **科大讯飞 AI 录音环** | 科大讯飞 | MagSafe 圆环（磁吸手机背，可展开作支架） | 讯飞语音识别大模型（子型号未公开）；配套 App 转写与纪要（推理位置官方未写） | 转写 + AI 纪要/待办；听见会员版另有洞察 / Chat / Skill+Agent（不写成整机标配） | 标准版 **¥1,299.00**（[单品页 goodsId=2454](https://www.xunfei.cn/goods?goodsId=2454)，查证随商业卡 2026-11-09）；听见会员版媒体口径 ¥1,099，官方商城未见独立 SKU。[商业产品卡](../../../awesome/commercial-products/by-category/07-recorder.md#科大讯飞-ai-录音环科大讯飞) |
 | **HiDock H1 Lite** | HiDock | USB-C 桌面扬声器电话 | HiNotes；产品页列 GPT-5.4 / Claude 4.6 / Gemini 3.1 Pro | BlueCatch 双端录音，无会议 bot；Call / Room | [官网 $189](https://www.hidock.com/products/hidock-h1-lite)；[Amazon $189.99](https://www.amazon.com/HiDock-Conference-Speakerphone-Noise-Canceling-Transcription/dp/B0GZ3GZ3DT) |
@@ -75,7 +75,7 @@
 
 ### 案例：Notta Memo（Notta）— 同形态竞争者
 
-- **公开信息源**：[Notta Memo](https://www.notta.ai/en/hardware/memo) · [商店套装 $152.39](https://shop.notta.ai/en-us/products/notta-memo)（查证 2026-09-30）
+- **公开信息源**：[Notta Memo](https://www.notta.ai/en/hardware/memo) · [商店套装 US$149.00](https://shop.notta.ai/en-us/products/notta-memo)（查证 2026-12-02）
 - **亮点**：4 MEMS + 骨传导、通话/现场双模式、App 侧转写摘要翻译
 - **可借鉴点**：麦阵列与通话模式是卡片机硬件差异化；软件侧仍靠转写分钟订阅
 - **另见**：[Notta 商业产品卡][rec]
