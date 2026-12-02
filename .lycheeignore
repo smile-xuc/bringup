@@ -59,3 +59,5 @@
 ^https://www\.prnewswire\.co\.uk/news-releases/ubtech-humanoid-robot-walker-s2-begins-mass-production-and-delivery-with-orders-exceeding-800-million-yuan-302616978\.html$
 ^https://www\.ithome\.com/1/014/953\.htm$
 ^https://findit\.sme\.gov\.tw/tw/Res/2459$
+# 用户批准（2026-12-02，经 Bruce 转达）：Omi LICENSE 的 GitHub blob 页。CI（GitHub Actions）对该 URL 报 503；精确 URL，不排除整个 github.com / BasedHardware 域名。正文引用保留。
+^https://github\.com/BasedHardware/omi/blob/main/LICENSE$
