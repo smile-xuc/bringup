@@ -215,7 +215,7 @@
 ### Limitless Pendant（Limitless → Meta）〔已停售〕
 
 - **上市状态**：停售新客（2025-12 Meta 收购后停售新客，存量免费 Unlimited；[TechCrunch](https://techcrunch.com/2025/12/05/meta-acquires-ai-device-startup-limitless/)，查证日期待核实）
-- **官网/渠道**：<https://www.limitless.ai/>
+- **官网/渠道**：原官网已失效（已被 Meta 收购）
 - **形态**：记忆挂件（常开麦）
 - **定价**：
   - 首发价：待核实
@@ -486,7 +486,7 @@
 
 > 桌面扬声器电话 HiDock H1 Lite、可穿戴 Bee Frontier（前代 Pioneer 已换代）、Omi、Plaud NotePin 已收入上方卡片，不属于下面的待办。
 
-- [x] **Limitless Pendant**：历史公开约 $99；Meta 收购后官网称停止向新客户销售——可作隐私与停售案例，已收入上方卡片。补卡片时请附 [limitless.ai](https://www.limitless.ai/) 说明
+- [x] **Limitless Pendant**：历史公开约 $99；已被 Meta 收购、原官网已失效——可作隐私与停售案例，已收入上方卡片。
 - [x] ~~**Bee**~~：Bee Frontier 已收入上方卡片（官网 $74.99，查证 2026-10-21）；前代 Pioneer 已换代
 - [x] ~~**Memoket Gem**~~：已收入上方卡片（官网 $199.00 USD，查证 2026-10-26）；其它可穿戴笔记设备仍须附官网定价
 - [x] ~~**Omi**~~：已收入上方卡片（目录价 $229 USD，结账价 $169 USD，查证 2026-10-28）

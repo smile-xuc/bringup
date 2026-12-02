@@ -37,7 +37,7 @@
 | **讯飞 SR502 星火版** | 科大讯飞 | 带屏录音笔 | 讯飞星火 / 听见转写 | 离线转写、OCR、会议向 | [¥2499 官网标价](https://www.iflytekrecord.com/Goods_parms/1/511.html) |
 | **科大讯飞 AI 录音环** | 科大讯飞 | MagSafe 圆环（磁吸手机背，可展开作支架） | 讯飞语音识别大模型（子型号未公开）；配套 App 转写与纪要（推理位置官方未写） | 转写 + AI 纪要/待办；听见会员版另有洞察 / Chat / Skill+Agent（不写成整机标配） | 标准版 **¥1,299.00**（[单品页 goodsId=2454](https://www.xunfei.cn/goods?goodsId=2454)，查证随商业卡 2026-11-09）；听见会员版媒体口径 ¥1,099，官方商城未见独立 SKU。[商业产品卡](../../../awesome/commercial-products/by-category/07-recorder.md#科大讯飞-ai-录音环科大讯飞) |
 | **HiDock H1 Lite** | HiDock | USB-C 桌面扬声器电话 | HiNotes；产品页列 GPT-5.4 / Claude 4.6 / Gemini 3.1 Pro | BlueCatch 双端录音，无会议 bot；Call / Room | [官网 $189](https://www.hidock.com/products/hidock-h1-lite)；[Amazon $189.99](https://www.amazon.com/HiDock-Conference-Speakerphone-Noise-Canceling-Transcription/dp/B0GZ3GZ3DT) |
-| **Limitless Pendant** | Limitless（Meta 收购后公开停售） | 挂件可穿戴 | 云端转写 + 日记式检索 | 持续录音、隐私声明 | 历史公开约 $99；[官网说明停售](https://www.limitless.ai/) |
+| **Limitless Pendant** | Limitless（Meta 收购后公开停售） | 挂件可穿戴 | 云端转写 + 日记式检索 | 持续录音、隐私声明 | 历史公开约 $99；原官网已失效（已被 Meta 收购） |
 | **Bee Frontier**（前代 Pioneer 已换代） | Bee（已加入 Amazon） | 腕带 / 夹扣可穿戴 | 未公开具体基座模型；音频处理后即删 | 摘要、要点、建议待办、对话搜索、语音笔记；Bee Pro 集成邮件 / 日历 | [官网 $74.99](https://bee.computer/products/frontier)；[Bee Pro](https://bee.computer/bee-pro) $11.99/月 |
 | **Omi** | Based Hardware Inc. | 项链挂坠（双麦） | 开源常量 `gpt-6-luna`；托管默认 STT 为 modulate-velma-2 / soniox / parakeet | 转写、摘要、行动项、记忆与提问 | [结账 $169](https://www.omi.me/pages/pricing)（目录价 [$229](https://www.omi.me/products/omi)，查证 2026-10-28） |
 | **极米记得 G1+L1** | 极米 | 无摄像头记忆眼镜 + 无屏手环 | 云端转写 + 云端 AI 问答（模型未公开） | 全天候录音 → 转写 / 纪要 / 记忆问答 | G1 ¥1,299 起 / L1 ¥599 起（官方商城现价，查证 2026-11-05；[商业产品卡](../../../awesome/commercial-products/by-category/07-recorder.md#极米记得-ai-记忆眼镜-g1--ai-记忆手环-l1极米-xgimi)） |
@@ -101,7 +101,7 @@
 
 ### 案例：Limitless Pendant（Limitless → Meta）— 可穿戴探索与停售启示〔已停售〕
 
-- **公开信息源**：[Limitless](https://www.limitless.ai/)
+- **公开信息源**：原官网已失效（已被 Meta 收购）；[TechCrunch 收购报道](https://techcrunch.com/2025/12/05/meta-acquires-ai-device-startup-limitless/)
 - **亮点**：挂件持续录音、日记式检索；公开信息称 Meta 收购后停止向新客户销售 Pendant
 - **可借鉴点**：全天候录音的产品想象力强，但隐私、区域合规与告知义务成本高——创业团队需谨慎
 - **另见**：[Limitless 商业产品卡][rec]
