@@ -80,13 +80,13 @@
 
 ### Notta Memo（Notta）
 
-- **上市状态**：在售（商店套装有标价，查证 2026-09-30）
+- **上市状态**：缺货 / 售罄（美区官方商店套装，查证 2026-12-02）。两色均为 `available: false`：Spack Black SKU `US-MEMO-PRO-2026-BLK`，variant `46182464258238`；Silver Gray SKU `US202511085`，variant `46545346724030`。JSON-LD Offer 两色均为 price 149.0 USD、`http://schema.org/OutOfStock`。页上「Spack Black - $149.00 - Sold Out」「Silver Gray - $149.00 - Sold Out」。页上「Typically ships within 1-2 business days」在两色均售罄时不当成可售在途。`US-MEMO-PRO-2026-BLK` 是初代黑款，不是 Memo Pro（[Notta 商店](https://shop.notta.ai/en-us/products/notta-memo) · [店面 JS](https://shop.notta.ai/en-us/products/notta-memo.js)，查证 2026-12-02）
 
 - **官网/渠道**：<https://www.notta.ai/en/hardware/memo>；商店 <https://shop.notta.ai/en-us/products/notta-memo>
 - **形态**：口袋卡片录音机 + 磁吸保护壳；4 MEMS + 1 骨传导麦；通话 / 现场拨杆切换
 - **定价**：
   - 首发价：待核实
-  - 现价：$152.39 USD（商店当前为 Memo + 磁吸皮套套装）· [Notta 商店](https://shop.notta.ai/en-us/products/notta-memo) · 查证 2026-09-30
+  - 现价：**US$149.00**（商店当前为 Memo + 磁吸皮套套装，标题仍是 “Notta Memo & Magnetic Leather Protective Case”）· [Notta 商店](https://shop.notta.ai/en-us/products/notta-memo) · 查证 2026-12-02。`compare_at_price` 为空，页面 Regular price $149.00 与 Sale price $149.00 相同，不是促销价，也不把 $149 写成已核 MSRP
   - MSRP：待核实
   - 订阅：产品页写 Starter 300 分钟 · [Notta Memo](https://www.notta.ai/en/hardware/memo) · 查证 2026-09-30
 - **目标市场**：会议、通话、访谈、课堂；强调「一键录 → App 转写摘要」
@@ -96,7 +96,30 @@
 - **关键差异化**：① 五麦阵列强调通话与现场音质；② 与 Notta SaaS 账号体系打通；③ 价位带直接对标 Plaud 卡片机
 - **商业模式**：硬件 + Notta 订阅时长 / 会员
 
-> 来源：[Notta Memo](https://www.notta.ai/en/hardware/memo) · [Notta 商店](https://shop.notta.ai/en-us/products/notta-memo)（查证 2026-09-30） · [TechRadar 评测价](https://www.techradar.com/pro/notta-memo-ai-voice-recorder-review)
+> 来源：[Notta Memo](https://www.notta.ai/en/hardware/memo) · [Notta 商店](https://shop.notta.ai/en-us/products/notta-memo)（查证 2026-12-02） · [TechRadar 评测价](https://www.techradar.com/pro/notta-memo-ai-voice-recorder-review)
+
+---
+
+### Notta Memo Pro（Notta）
+
+- **上市状态**：预售（美区官方商店可下单，查证 2026-12-02）。两色 `available` 均为 true。商品页预售脚本：Space Black `quantity: -53`、Silver Gray `quantity: -9`，均为 `tracked: true`、`policy: "continue"`；页面据此显示 Pre-order，发货句为 “Pre-orders will ship in early December.” FAQ：“Memo Pro is available to preorder now, and deliveries are expected to start in early December.” JSON-LD Offer 两色均为 `http://schema.org/InStock`、price 189.0 USD。可下单或 InStock 不能压过预售脚本与 FAQ。页上「Typically ships within 1-2 business days」套话，预售成立时不当成现货发货承诺。未水合的「Sold Out」模板字不能用来否定 `available: true`。页上 Sold Out 卡片是相关商品初代 Memo 套装，不写入本卡价格（[美区商店](https://shop.notta.ai/en-us/products/notta-memo-pro-ai-voice-recorder) · [店面 JS](https://shop.notta.ai/en-us/products/notta-memo-pro-ai-voice-recorder.js) · [营销页](https://www.notta.ai/en/hardware/memo-pro)，查证 2026-12-02）
+
+- **官网/渠道**：<https://shop.notta.ai/en-us/products/notta-memo-pro-ai-voice-recorder>；店面 JS <https://shop.notta.ai/en-us/products/notta-memo-pro-ai-voice-recorder.js>；营销页 <https://www.notta.ai/en/hardware/memo-pro>
+- **形态**：口袋卡片机，77.2 × 56 × 3.9 mm，30 g；0.95 英寸 AMOLED 彩屏；64 GB eMMC；电池 600 mAh，满电录音约 45 小时（蓝牙连接）/ 50 小时（断开，单段最长 5 小时），待机约 30 天（蓝牙连接）/ 45 天（断开）；蓝牙 5.4 / Wi-Fi / WebUSB；内置 USB-C。官方写自动识别电话与面对面场景，无需手动拨杆
+- **定价**：
+  - 首发价：待核实。日区官方新闻的 29,700円（税込）与美国 PR「starting at $189」都不是美区店面 JS 的首发价字段，不写成已核首发价
+  - 现价：**US$189.00** · 美国 · [美区商店](https://shop.notta.ai/en-us/products/notta-memo-pro-ai-voice-recorder) · [店面 JS](https://shop.notta.ai/en-us/products/notta-memo-pro-ai-voice-recorder.js) · 查证 2026-12-02。Space Black SKU `nmp-sb`，variant `49315685302462`；Silver Gray SKU `nmp-sg`，variant `49315685335230`。产品级 `price` / `price_min` / `price_max` 均为 18900，`compare_at_price` 为空。页面 Regular price $189.00 与 Sale price $189.00 相同，不是促销价。营销页「Price $189.00」与店面一致（[营销页](https://www.notta.ai/en/hardware/memo-pro)）
+  - MSRP：待核实（无 compare_at，不能把 $189 写成划线价或已核 MSRP）
+  - 订阅：注册设备后附赠 Hardware plan（每月 600 转写分钟、100 份 AI 摘要、100 次文件导入、1,000 Notta Brain credits）。官方写这些额度 “ready to use from the day it arrives”，不写成下单当日即可用。页面提到可与 Notta Pro / Business 捆绑以增加分钟，但店面 JS `selling_plan_groups` 为空、仅两色 18900，不把未入 JS 的套餐价写成整机现价 · [美区商店](https://shop.notta.ai/en-us/products/notta-memo-pro-ai-voice-recorder) · [营销页](https://www.notta.ai/en/hardware/memo-pro) · 查证 2026-12-02
+- **目标市场**：美区官方商店可预售下单（查证 2026-12-02）。用途按官方：现场或通话录音；官方写自动识别电话与面对面场景，无需手动拨杆
+- **AI 能力**：
+  - AI 功能：把现场或通话录音变成转写、摘要、要点、待办，并可在 Notta 里搜索、分享、向 Notta Brain 提问。实现方式：录音与原音频在设备上保存；转写与摘要在录音到达 Notta 之后生成。营销页原文 “When Memo Pro reconnects to a trusted network, recordings sync to Notta in the background. Transcripts, summaries, and action items are created automatically.” 商店 FAQ：“Your transcripts and summaries are ready once the recordings reach Notta.” 自动云同步需预先设置可信 Wi-Fi、互联网和已登录的 Notta 账号。实时转写与对照翻译需连接 Notta App，不写成设备离线转写。不写成端侧 ASR 或端侧 LLM。商店有 “On-device encryption for every recording”、“encrypted by the device’s chip before they leave the device”；营销页：“The decryption key is managed in the Notta cloud, so the device alone cannot unlock them.” 这只是加密与密钥托管，不是端侧推理。模型名未公布。Notta Brain 是产品功能名，不是已公布基座（[美区商店](https://shop.notta.ai/en-us/products/notta-memo-pro-ai-voice-recorder) · [营销页](https://www.notta.ai/en/hardware/memo-pro)，查证 2026-12-02）
+- **大模型方案**：官方未公布。官网未公开具体基座模型（非千问默认绑定）。Notta Brain 是产品功能名，不是已公布基座
+- **公开数据**：未见公开销量
+- **关键差异化**：① 初代 Memo 的下一代，不是同一商品；官方 SKU 只有 `nmp-sb` / `nmp-sg`；② 官方写自动识别电话与面对面场景，无需手动拨杆；③ 录音与原音频保存在设备上，转写、摘要与待办在录音到达 Notta 之后生成
+- **商业模式**：硬件现价 US$189.00 + 注册设备后附赠 Hardware plan（每月 600 转写分钟、100 份 AI 摘要、100 次文件导入、1,000 Notta Brain credits，官方写 “ready to use from the day it arrives”）。页面提到可与 Notta Pro / Business 捆绑以增加分钟；店面 JS `selling_plan_groups` 为空，未入 JS 的套餐价不写成整机现价
+
+> 来源：[美区商店](https://shop.notta.ai/en-us/products/notta-memo-pro-ai-voice-recorder) · [店面 JS](https://shop.notta.ai/en-us/products/notta-memo-pro-ai-voice-recorder.js) · [营销页](https://www.notta.ai/en/hardware/memo-pro)（均查证 2026-12-02）
 
 ---
 
@@ -192,7 +215,7 @@
 ### Limitless Pendant（Limitless → Meta）〔已停售〕
 
 - **上市状态**：停售新客（2025-12 Meta 收购后停售新客，存量免费 Unlimited；[TechCrunch](https://techcrunch.com/2025/12/05/meta-acquires-ai-device-startup-limitless/)，查证日期待核实）
-- **官网/渠道**：<https://www.limitless.ai/>
+- **官网/渠道**：原官网已失效（已被 Meta 收购）
 - **形态**：记忆挂件（常开麦）
 - **定价**：
   - 首发价：待核实
@@ -463,7 +486,7 @@
 
 > 桌面扬声器电话 HiDock H1 Lite、可穿戴 Bee Frontier（前代 Pioneer 已换代）、Omi、Plaud NotePin 已收入上方卡片，不属于下面的待办。
 
-- [x] **Limitless Pendant**：历史公开约 $99；Meta 收购后官网称停止向新客户销售——可作隐私与停售案例，已收入上方卡片。补卡片时请附 [limitless.ai](https://www.limitless.ai/) 说明
+- [x] **Limitless Pendant**：历史公开约 $99；已被 Meta 收购、原官网已失效——可作隐私与停售案例，已收入上方卡片。
 - [x] ~~**Bee**~~：Bee Frontier 已收入上方卡片（官网 $74.99，查证 2026-10-21）；前代 Pioneer 已换代
 - [x] ~~**Memoket Gem**~~：已收入上方卡片（官网 $199.00 USD，查证 2026-10-26）；其它可穿戴笔记设备仍须附官网定价
 - [x] ~~**Omi**~~：已收入上方卡片（目录价 $229 USD，结账价 $169 USD，查证 2026-10-28）
