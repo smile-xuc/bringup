@@ -40,7 +40,8 @@ solutions/
 │   ├── 09-bailian-cli.md  ← 百炼 CLI（开发者工具）
 │   ├── 10-qwen-mm-plugins.md ← Qwen-MM-Plugins（开源多模态插件）
 │   ├── 11-qwen-live-harness.md ← Qwen-Live-Harness（开源 harness，仅 macOS）
-│   └── 12-agent-capabilities.md ← 跨能力实验室与固定源码开发路径
+│   ├── 12-agent-capabilities.md ← 跨能力实验室与固定源码开发路径
+│   └── 13-enabling-platforms.md ← 造 AI 硬件的土壤（开发板 + Agent 平台）
 └── demo-standard/         ← 参考 demo 统一标准（品类 × 栈）、模板、CI 自检（延迟横评已提至顶层 ../benchmark/）
 ```
 

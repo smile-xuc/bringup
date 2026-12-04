@@ -23,6 +23,7 @@
 | 11 | [🖥️ Qwen-Live-Harness（Mac 实时音视频 harness）](./11-qwen-live-harness.md) | 🧩 开源 harness · 仅 macOS | Omni Realtime 看屏 / 看摄像头语音对话 + 后台 Harness 委托 + 主动提醒 + 长期记忆 | 仅 macOS 附录案例（Demo E 看屏解说），不进默认试用入口 |
 
 | 12 | [🧪 跨能力实验室与开发路线](./12-agent-capabilities.md) | 🛠️ 交互样本 / 本地工具 | CLI 校验、媒体证据、纯语音任务控制与视觉上下文；各能力另附固定源码路径 | 浏览器无 Key 状态演练；MM core 实际媒体处理无模型调用，与 08–11 的专题 Demo 互补 |
+| 13 | [🌱 造 AI 硬件的土壤：开发板 + Agent 平台](./13-enabling-platforms.md) | 📖 导读 | 开发板 + Agent 平台把上云、配网、对话、设备控制、OTA 做成现成能力；工作示例：灵机一动 Agent 平台 2.0 + LJWB130 | 跨品类（台灯、玩具、桌宠、家居面板等原型） |
 
 > 千问方案的子形态：[Omni 实时端到端 · Runtime Host 中间层](./01-qwen/omni-realtime/) — Qwen-Omni-Realtime 端到端实时语音 + 自建宿主，适合桌面 / 伴随机器人等对首字延迟和拟人度要求高的高价值单品。可视化架构页：<https://smile-xuc.github.io/bringup/omni-runtime-host.html>
 

@@ -37,7 +37,7 @@
 | 广场模块 | 当前规模 | 维度 | 你能拿到什么 | 直达入口 |
 |---|---|:-:|---|---|
 | **九大品类商业与工程全案** | **9** 品类 × **6** 篇 = **54 篇** | 选型速查 | 市场规模、付费锚点、推荐架构、BOM 与云端算账、案例与合规 FAQ | [`solutions/by-category/`](./solutions/by-category/) |
-| **跨品类技术栈与延迟实测** | **12 套**方案 + **5 路**实测 | 选型速查 | 千问 / 小智 / 主流模型对照 / 端云协同 / Harness，附毫秒级首字延迟横评 | [`solutions/by-solution/`](./solutions/by-solution/) · [`benchmark/`](./benchmark/) |
+| **跨品类技术栈与延迟实测** | **13 套**方案 + **5 路**实测 | 选型速查 | 千问 / 小智 / 主流模型对照 / 端云协同 / Harness，附毫秒级首字延迟横评 | [`solutions/by-solution/`](./solutions/by-solution/) · [`benchmark/`](./benchmark/) |
 | **硬件人必读 AI 通识** | **7 篇**专题 | 选型速查 | 开放权重授权、芯片带宽与参数量、KV Cache 量化、Token 计费、蒸馏、端云切分、记忆 | [`primer/`](./primer/) |
 | **在线体验与成本核账中心** | **9 路**回放 + 真跑 + 实验室 | 动手验证 | 免安装看样本回放；填自有 Key 网页真跑、实时看说对话、核对账单差额 | [打开体验中心 ↗](https://smile-xuc.github.io/bringup/app/) |
 | **标准参考 Demo 与硬件路线** | **9 个** Python Demo + **3 条** ESP32 | 动手验证 | `python3 run.py` 无 Key 自动离线 mock；附 3 条 ESP32 原型 BOM 与研发预算 | [百炼参考 demo](#百炼参考-demo) · [硬件路线 ↗](https://smile-xuc.github.io/bringup/app/#/hardware) |
@@ -231,7 +231,7 @@ bringup/
 ├── solutions/
 │   ├── README.md              # 双维度入口说明（品类 × 方案）
 │   ├── by-category/           # 九大商业化品类全案（01-ipc ～ 09-embodied）
-│   ├── by-solution/           # 12 套跨品类技术方案导读（千问 / 小智 / 端云 / 视频配音 / Harness …）
+│   ├── by-solution/           # 13 套跨品类技术方案导读（千问 / 小智 / 端云 / 视频配音 / Harness …）
 │   └── demo-standard/         # 参考 demo 统一标准、模板与 CI 自检；生成网页 APP 注册表与回放
 ├── benchmark/                 # 五种语音交互架构体感延迟实测脚本与音频样本
 ├── awesome/
