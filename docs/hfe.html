@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fafaf8">
+<meta name="description" content="用 HFE 说明可靠性下限评测怎样选题、成套变体和按 family pass⁴ 计分。">
+<title>专考普通人 1 分钟就能做对的小事：看懂 Google DeepMind 的《人类第一次考试》（HFE） · Bringup</title>
+<link rel="icon" href="app/icons/icon-192.png">
+<style>
+:root{--paper:#fafaf8;--ink:#202322;--muted:#626b61;--blue:#345be8;--line:#e5e7e1}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.95 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+a{color:var(--blue);text-underline-offset:4px}
+a:focus-visible,button:focus-visible,summary:focus-visible,.table-scroll:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+h1,h2,h3{line-height:1.45;letter-spacing:-.025em}
+h1{font-size:clamp(32px,4.5vw,52px);font-weight:650;max-width:16em;margin:18px 0}
+h2{font-size:27px;margin:0 0 18px}
+p{margin:0 0 23px}
+.wrap{max-width:1120px;margin:auto;padding:0 32px}
+.top{border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;min-height:76px;gap:18px;flex-wrap:wrap;padding-block:14px}
+.brand{font-size:21px;font-weight:750;color:var(--ink);text-decoration:none}
+.top nav{display:flex;gap:24px;font-size:14px}
+.hero{padding:58px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:12px;letter-spacing:.1em;color:var(--blue);margin:0}
+.lead{max-width:760px;font-size:20px;color:var(--muted);margin:0}
+.roadmap{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;max-width:760px}
+.roadmap a{font-size:13px;line-height:1.4;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;transition:transform .18s,border-color .18s,color .18s}
+.roadmap a:hover{transform:translateY(-2px);color:var(--blue);border-color:#b7c4f6}
+.layout{display:grid;grid-template-columns:188px minmax(0,1fr);gap:40px;padding-block:40px 70px}
+.toc{position:sticky;top:24px;height:fit-content;max-height:calc(100vh - 40px);overflow:auto;font-size:13px}
+.toc a{display:block;padding:6px 8px;margin:0 -8px;border-radius:8px;color:var(--muted);text-decoration:none;transition:color .18s,background .18s}
+.toc a:hover{color:var(--ink);background:#eef1ea}
+.toc a.on{color:var(--blue);font-weight:700;background:#e8edfc}
+.toc summary{font-weight:650;margin-bottom:12px;cursor:pointer}
+.toc-now{display:none}
+.article{min-width:0}
+.article section{scroll-margin-top:28px}
+.article > section{margin-bottom:42px;padding-bottom:28px;border-bottom:1px solid var(--line)}
+.article p,.article li{color:#3e4942}
+.article strong{color:var(--ink);font-weight:650}
+.article ul,.article ol{margin:0 0 23px;padding-left:1.25em}
+.article li{margin:0 0 8px}
+.article a{overflow-wrap:anywhere}
+.key-points{margin:0 0 23px;padding:16px 18px 4px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.key-points > p{margin-bottom:10px;color:var(--ink)}
+#progress{position:fixed;top:0;left:0;height:4px;width:0%;z-index:99;pointer-events:none;border-radius:0 99px 99px 0;background:linear-gradient(90deg,var(--blue),#7d97f2)}
+.skip{position:absolute;top:-80px;left:20px;background:#fff;padding:10px}
+.skip:focus{top:10px}
+.table-scroll{max-width:100%;overflow-x:auto;margin:0 0 23px;-webkit-overflow-scrolling:touch}
+.table-scroll:focus-visible{border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:15px;line-height:1.65}
+th,td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--line)}
+th{font-weight:650;color:var(--ink);background:transparent}
+figure{margin:0 0 23px;max-width:1180px}
+figure img{display:block;width:100%;max-width:1180px;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+figcaption{margin-top:8px;font-size:13px;line-height:1.65;color:var(--muted)}
+.meta{font-size:13px;color:var(--muted)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+footer{border-top:1px solid var(--line);padding:26px 0;font-size:13px}
+@media(max-width:850px){
+  .layout{display:block;padding-top:24px}
+  .toc{position:sticky;top:4px;z-index:40;height:auto;max-height:min(70vh,calc(100vh - 12px));overflow:auto;margin:0 0 18px;padding:0 12px;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 16px -14px rgba(32,35,34,.55)}
+  .toc summary{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:8px;min-height:44px;margin:0;padding:8px 0;background:var(--paper);font-size:14px;line-height:1.35;list-style:none}
+  .toc summary::-webkit-details-marker{display:none}
+  .toc summary::after{content:"";width:7px;height:7px;margin-left:auto;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-2px) rotate(45deg);flex:none}
+  .toc details[open] summary{border-bottom:1px solid var(--line);margin-bottom:4px}
+  .toc details[open] summary::after{transform:translateY(2px) rotate(225deg)}
+  .toc-kicker{display:none}
+  .toc-now{display:block;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink);font-weight:650}
+  .toc nav{columns:1;padding:4px 0 8px}
+  .toc a{break-inside:avoid;margin:0;padding:10px 8px}
+  .article section{scroll-margin-top:var(--toc-scroll,80px)}
+}
+@media(max-width:480px){
+  .wrap{padding-inline:20px}
+  .hero{padding-top:32px}
+  .top nav{gap:14px;font-size:12px}
+  h2{font-size:24px}
+  .lead{font-size:18px}
+  body{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .roadmap a,.toc a{transition:none}
+  .roadmap a:hover{transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#article">跳到正文</a>
+<div id="progress" aria-hidden="true"></div>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">Bringup</a><nav aria-label="主导航"><a href="index.html#deep-title">原理阅读</a><a href="app/#/lab">能力实验室</a><a href="https://github.com/smile-xuc/bringup" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only">（新标签打开）</span></a></nav></div></header>
+<div class="hero"><div class="wrap">
+<p class="eyebrow">原理阅读 · 2026-12-04</p>
+<h1>专考普通人 1 分钟就能做对的小事：看懂 Google DeepMind 的《人类第一次考试》（HFE）</h1>
+<p class="lead">2026 年 11 月 24 日，Google DeepMind 发布了一套新的 AI 评测基准《人类第一次考试》（Humanity’s First Exam，简称 HFE），并同步在 Kaggle 公开了榜单。它考的是普通人不用专门训练就能做对的基础题，看模型能不能稳定做对，而不只是做对一次。</p>
+<nav class="roadmap" aria-label="章节跳转"><a href="#what">考什么</a><a href="#diff">3 处区别</a><a href="#scores">成绩与发现</a><a href="#assist">启示</a></nav>
+</div></div>
+<div class="wrap layout">
+<aside class="toc"><details open><summary><span class="toc-kicker">本文内容</span><span class="toc-now">当前：文首</span></summary><nav aria-label="文章目录"><a href="#what">考什么</a><a href="#diff">3 处区别</a><a href="#scores">成绩与发现</a><a href="#assist">启示</a><a href="#refs">参考资料</a></nav></details></aside>
+<main class="article" id="article">
+<p>《人类最后一次考试》（Humanity’s Last Exam，HLE）是约 2,700 道专家级闭卷题，测的是能力上限。HFE 的 544 道题都是基础题，测的是可靠性下限。HFE 技术报告只在相关工作里把 HLE 列为测能力上限的评测之一，没有另外解释两个名字的关系。两者的题量、难度和评分目标都不同，分数不能放在一起比。</p>
+<div class="key-points">
+<p><strong>先看 3 个核心要点</strong></p>
+<ol>
+<li><strong>考察内容：</strong> 考普通人容易做对的基础小事，例如数咖啡杯、认字母颜色、按规则写字符、判断空间位置、识破改了条件的熟悉题，一共 544 道题。最终保留的 136 道种子题上，人类单人正确率 90.8%，中位用时 1.0 分钟。</li>
+<li><strong>评测机制：</strong> 每道原题配 3 道换壳变体，组成一个题族。公开 112 题（28 族），其余 432 题（108 族）保密。主指标 family pass⁴ 估计的是同一族 4 道题、每道 4 次，一共 16 次全部正确的概率。</li>
+<li><strong>实测结论：</strong> 技术报告 Table 4 中，前五名模型的单次正确率（pass@1）在 95.6% 到 97.8% 之间，按 family pass⁴ 计分时最高是 92.4%。错误答案里约 73% 被归为视觉感知错误（近似标签）。Gemini 4 Carbon 把思考预算从低档提到高档，数学与算法类的 family pass⁴ 提高 42.4 个百分点，视觉类提高 3.1 个百分点。</li>
+</ol>
+</div>
+<section id="what">
+<h2>01 HFE 考什么：先看 3 道官方公开真题</h2>
+<p>Google DeepMind 在技术报告和 Kaggle 公开集里放出了部分真实样题。下面挑出 3 道代表题（2 道带图、1 道纯文字），可以直观感受这套题的难度。</p>
+<ul>
+<li><strong>真题 ①（看图数数）：</strong> 给 AI 看一张木架子上摆着一排咖啡杯的照片，提问：“照片最前面一排的咖啡杯里，有几个没有冒热气？”（正确答案：4）
+<figure>
+<img src="assets/hfe/01-sample-coffee-mugs.webp" alt="官方公开真题 ① 原图与题目（来源：DeepMind HFE 技术报告 Figure 2；Kaggle 公开数据集，CC-BY-4.0）。" width="1180" height="929">
+<figcaption>官方公开真题 ① 原图与题目（来源：DeepMind HFE 技术报告 Figure 2；Kaggle 公开数据集，CC-BY-4.0）。</figcaption>
+</figure></li>
+<li><strong>真题 ②（认颜色 + 按格式输出）：</strong> 给 AI 看一张彩色霓虹灯招牌的照片，上面亮着五个词 “DANCE WHILE THE MUSIC PLAYS”，提问：“请按顺序写出霓虹灯招牌上每个单词第 3 个字母的颜色，用分号隔开。”（正确答案：green; yellow; white; blue; blue）
+<figure>
+<img src="assets/hfe/02-sample-neon-sign.webp" alt="官方公开真题 ② 原图与题目（来源：DeepMind 技术报告 Figure 2 / 官方博客；Kaggle 公开数据集，CC-BY-4.0）。" width="1180" height="945">
+<figcaption>官方公开真题 ② 原图与题目（来源：DeepMind 技术报告 Figure 2 / 官方博客；Kaggle 公开数据集，CC-BY-4.0）。</figcaption>
+</figure></li>
+<li><strong>真题 ③（纯文字按规则办事）：</strong> 不配图，直接给 AI 一段风向标转向记录：“北、东、南、西、北、西、南”，要求：“每顺时针转 90° 写 C，每逆时针转 90° 写 A，忽略非 90° 的转动，只输出最终字母串。”（正确答案：CCCCAA）
+<figure>
+<img src="assets/hfe/03-sample-weather-vane.webp" alt="官方公开真题 ③ 题目与拆解（来源：Kaggle HFE 公开数据集 hfe-9b19d78d37b2cb55，CC-BY-4.0，参考答案 CCCCAA）。" width="1180" height="564">
+<figcaption>官方公开真题 ③ 题目与拆解（来源：Kaggle HFE 公开数据集 hfe-9b19d78d37b2cb55，CC-BY-4.0，参考答案 CCCCAA）。</figcaption>
+</figure></li>
+</ul>
+<p>这三道题不考高深专业知识，也没有脑筋急转弯，考的都是普通人扫一眼、稍微留神就能做对的基础小事。</p>
+<p>为了保证题目足够简单、没有歧义，DeepMind 给种子题设了真人门槛。每道候选种子题由 4 名独立评阅人在不用语言模型、搜索、计算器等工具的情况下作答，至少 3 人答对才保留。最终保留下来的 136 道种子题，单人正确率是 90.8%，中位用时 1.0 分钟。技术报告没有公布人类在变体题上的成绩，也没有按 family pass⁴ 给人类打分。</p>
+<p>整套题一共 544 道，分成 136 个题族。按输入分，带图题 316 道（58.1%），纯文字题 228 道（41.9%）。题目覆盖 20 个细分项，可归成 4 大类：</p>
+<ol>
+<li><strong>视觉（204 题，51 族，占 37.5%）：</strong> 数图里符合条件的物体（比如不冒热气的杯子）、辨认颜色和符号、读出图上的文字、看懂简单图表和箭头指向。</li>
+<li><strong>数学与算法（160 题，40 族，占 29.4%）：</strong> 简单加减计算、给列表排序、按一步步的规则改写内容（比如上面的风向标题），以及严格遵守格式要求（比如指定分隔符、不多写废话）。</li>
+<li><strong>空间与位置（108 题，27 族，占 19.9%）：</strong> 判断物体在左在右、追踪物体移动后的新位置、看懂平面和立体的位置关系、顺着路线找终点。</li>
+<li><strong>推理与语言（72 题，18 族，占 13.2%）：</strong> 基础物理常识、因果判断，以及检验模型会不会按改过条件的熟悉题给出老答案，或者顺着题干里的错误前提往下编。公开集里有一道题给一张水果碗照片，问“装有正好 5 个橙子的碗是什么颜色”，图里没有装 5 个橙子的碗，模型要如实指出，而不是硬给一个颜色。</li>
+</ol>
+<figure>
+<img src="assets/hfe/04-infographic-dataset.webp" alt="信息图 01：HFE 544 题的 4 大类分布与真人筛选门槛。图中“1 分钟”是最终保留的 136 道种子题上人类的中位用时；这些种子题的人类单人正确率是 90.8%。" width="1180" height="932">
+<figcaption>信息图 01：HFE 544 题的 4 大类分布与真人筛选门槛。图中“1 分钟”是最终保留的 136 道种子题上人类的中位用时；这些种子题的人类单人正确率是 90.8%。</figcaption>
+</figure>
+</section>
+<section id="diff">
+<h2>02 与以往 AI 评测的 3 处核心区别</h2>
+<p>过去的大模型榜单大多在比谁能解开更难的题。HFE 从考题难度、防刷题设计到计分方式，把重心转向日常稳定性。</p>
+<p><strong>第一，不测能力上限，专测靠谱下限。</strong></p>
+<p>HLE、奥数竞赛题、高难编程题这类评测，比的是模型最高能解多难的题，测的是能力上限。</p>
+<p>日常工作里，一件事往往由多个简单步骤串起来，任何一步出错都可能让整件事失败。举个算术示意：如果每一步独立地有 90% 的概率不出错，连走 10 步全程不出错的概率是 0.9 的 10 次方，约 35%。HFE 关注的正是最基础的小步骤能不能稳定做对。</p>
+<p><strong>第二，“1 原题 + 3 变体”成套出题，且大部分题保密。</strong></p>
+<p>一道道孤立的固定题一旦公开，可能被收进训练数据，变成考前背题。HFE 做了两重防护：</p>
+<ul>
+<li><strong>成套变体：</strong> 544 道题编成 136 个题族。每族包含 1 道种子题和 3 道保持题意的变体。变体只改名称、语序或画面细节，不一定保留同一个答案，用来检验模型是不是靠记住某一道题过关。</li>
+<li><strong>大部分题保密：</strong> 全部 544 道题里，只有 112 题（28 族）以 CC-BY-4.0 公开在 Kaggle 上，其余 432 题（108 族）作为私有保留集，用于官方评测。</li>
+</ul>
+<p>下面这张是技术报告附录公开的完整一组颜色识别题族。4 道题考法同类，图片、问法和答案都换了。</p>
+<figure>
+<img src="assets/hfe/05-color-family-4-prompts.webp" alt="官方“1 原题 + 3 变体”完整题族（来源：DeepMind 技术报告附录 Figure A1 与 Table A4，公开子集，CC-BY-4.0）。" width="1180" height="1228">
+<figcaption>官方“1 原题 + 3 变体”完整题族（来源：DeepMind 技术报告附录 Figure A1 与 Table A4，公开子集，CC-BY-4.0）。</figcaption>
+</figure>
+<p><strong>第三，计分标准收严：不看“答对一次”，看“16 次全对”。</strong></p>
+<p>常见的跑分规则是每题问一遍算正确率，或者允许模型多试几遍、对一次就算会。技术报告 Table 4 中，前五名模型按单次正确率（pass@1）是 95.6% 到 97.8%。</p>
+<p>HFE 的主指标 family pass⁴ 严格得多。它估计的是：同一族的 4 道题、每道题各抽 4 次，一共 16 次全部正确的概率。</p>
+<ul>
+<li>宽松的家族指标 family pass@4 是这 16 次里至少对 1 次的概率。18 个模型都在 98.5% 到 100% 之间，说明它们并非不会做这些题。</li>
+<li>按 family pass⁴ 计分，只要换个问法卡壳，或者同一道题再问一遍答错，这族的分数就会掉下来。18 个模型在 18.6% 到 92.4% 之间，最高是 GPT-6.2 Astra 的 92.4%。</li>
+</ul>
+<figure>
+<img src="assets/hfe/06-infographic-3-differences.webp" alt="信息图 02：HFE 与传统 AI 评测的 3 处核心区别。图中“90% → 35%”是多步任务的算术示意（0.9 的 10 次方），不是 HFE 实测数据。" width="1180" height="892">
+<figcaption>信息图 02：HFE 与传统 AI 评测的 3 处核心区别。图中“90% → 35%”是多步任务的算术示意（0.9 的 10 次方），不是 HFE 实测数据。</figcaption>
+</figure>
+</section>
+<section id="scores">
+<h2>03 18 款大模型实测成绩与两项核心发现</h2>
+<p>技术报告 Table 4 评了 18 个前沿和快速档模型，取各模型最高评测思考档。按 family pass⁴ 计分，18 个模型从 18.6% 到 92.4%，最高是 GPT-6.2 Astra，最低是 Gemini 3.5 Flash-Lite。</p>
+<p>下表列出信息图 03 里的 9 个模型，数字全部取自技术报告 Table 4。</p>
+<div class="table-scroll" role="region" aria-label="技术报告 Table 4 中 9 个模型的成绩，可横向滚动" tabindex="0">
+<table>
+<thead><tr>
+<th scope="col">论文排名</th><th scope="col">模型</th><th scope="col">思考档</th><th scope="col">pass@1</th><th scope="col">family pass@4</th><th scope="col">family pass⁴</th>
+</tr></thead>
+<tbody>
+<tr><td>1</td><td>GPT-6.2 Astra</td><td>xhigh</td><td>97.8%</td><td>100.0%</td><td>92.4%</td></tr>
+<tr><td>2</td><td>GPT-6.2 Sol</td><td>xhigh</td><td>97.3%</td><td>100.0%</td><td>86.9%</td></tr>
+<tr><td>3</td><td>Gemini 4 Neon</td><td>xhigh</td><td>96.8%</td><td>100.0%</td><td>85.8%</td></tr>
+<tr><td>5</td><td>Gemini 4 Carbon</td><td>high</td><td>95.6%</td><td>100.0%</td><td>80.5%</td></tr>
+<tr><td>8</td><td>GPT-6.1 Terra</td><td>xhigh</td><td>94.7%</td><td>100.0%</td><td>76.4%</td></tr>
+<tr><td>9</td><td>Claude Fable 5.2</td><td>max</td><td>93.4%</td><td>100.0%</td><td>73.7%</td></tr>
+<tr><td>12</td><td>Claude Opus 5.5</td><td>max</td><td>91.2%</td><td>99.3%</td><td>63.0%</td></tr>
+<tr><td>13</td><td>Gemini 3.8 Flash</td><td>high</td><td>87.1%</td><td>100.0%</td><td>56.8%</td></tr>
+<tr><td>16</td><td>Claude Haiku 5.5</td><td>max</td><td>83.6%</td><td>99.8%</td><td>41.6%</td></tr>
+</tbody>
+</table>
+</div>
+<figure>
+<img src="assets/hfe/07-infographic-scores.webp" alt="信息图 03：9 个代表模型的 family pass⁴。图中带星号的 3 行（Claude Opus 5.5 70.0%、Gemini 3.8 Flash 56.1%、Claude Haiku 5.5 42.5%）来自 Kaggle 实时榜，和论文不是同一趟评测。论文 Table 4 中这 3 个模型分别是 63.0%、56.8% 和 41.6%，以上表为准。" width="1180" height="1218">
+<figcaption>信息图 03：9 个代表模型的 family pass⁴。图中带星号的 3 行（Claude Opus 5.5 70.0%、Gemini 3.8 Flash 56.1%、Claude Haiku 5.5 42.5%）来自 Kaggle 实时榜，和论文不是同一趟评测。论文 Table 4 中这 3 个模型分别是 63.0%、56.8% 和 41.6%，以上表为准。</figcaption>
+</figure>
+<p>Kaggle 实时榜和论文评测的模型集合、思考档不完全相同。例如 Gemini 4 Neon 在论文里是 xhigh 档 85.8%，在 2026 年 11 月 26 日查询的 Kaggle 榜上是 high 档 85.6%。两套数字不能互相校正。</p>
+<p>比起排名本身，技术报告对失败作答的分析更有参考价值。18 个模型每题各抽 6 次，共 58,752 次作答。其中失败的作答里，95% 是答错，其余是拒答、输出截断和评测程序错误。报告对答错的作答做了原因归类，指向两个发现。</p>
+<p><strong>发现一：错误集中在视觉感知。</strong></p>
+<p>前九名模型在纯文字题族上的 family pass⁴ 是 83% 到 97%，在图文题族上落到 64% 到 89%。</p>
+<p>在答错的作答里，约 73% 被归为视觉感知错误。最大的两类是看错图中的位置、方向或路线（31%），以及数错物体个数（23%）。这些标签由模型辅助归类，经第二个评判模型核对，作者写明它们是近似结果。</p>
+<p><strong>发现二：延长思考对数学和规则题帮助明显，对看图题帮助有限。</strong></p>
+<p>DeepMind 把自家的 Gemini 4 Carbon 的思考预算从低档提到高档：</p>
+<ul>
+<li>数学与算法类的 family pass⁴ 从 55.1% 升到 97.5%，提高 42.4 个百分点。</li>
+<li>视觉类从 66.8% 升到 69.9%，提高 3.1 个百分点。</li>
+</ul>
+<figure>
+<img src="assets/hfe/08-infographic-findings.webp" alt="信息图 04：错题分布与思考预算增益。图中“+42.4%”“+3.1%”是百分点（pp）变化；“58,752 次作答”是 18 个模型的全部作答数，错因归类只针对其中答错的作答。" width="1180" height="1022">
+<figcaption>信息图 04：错题分布与思考预算增益。图中“+42.4%”“+3.1%”是百分点（pp）变化；“58,752 次作答”是 18 个模型的全部作答数，错因归类只针对其中答错的作答。</figcaption>
+</figure>
+<p>报告的解释是，更多思考能抓住计算和规则执行上的疏漏，但很难弥补第一眼看错图的问题。</p>
+<p>这些分数不能直接当成日常助手的出错率。题目是为暴露模型盲点而筛选的，不是日常提问的均匀样本。多数图文题配的是生成图像。评分只用了一个 Gemini 评判模型。评测是单轮、不许用工具的，面向云端 API 模型，报告没有给出端侧或手机上的成绩。</p>
+</section>
+<section id="assist">
+<h2>04 对日常使用与个人 AI 助理的启示</h2>
+<p>下面两条是根据评测结果做的产品推论，不是技术报告的结论。</p>
+<ol>
+<li><strong>容错率低的任务，不要只看单次答题的表现。</strong> 技术报告 Table 4 中，快速档的 Gemini 3.8 Flash（high）pass@1 为 87.1%，family pass⁴ 为 56.8%；Claude Haiku 5.5（max）pass@1 为 83.6%，family pass⁴ 为 41.6%。同表最高的 GPT-6.2 Astra（xhigh）分别是 97.8% 和 92.4%。单次正确率的差距，小于要求一族题全部做对时的差距。</li>
+<li><strong>让 AI 看图数数、认位置或核对细节时，最好自己复核一眼。</strong> 看图是目前前沿模型失败最集中的地方，延长思考对这类错误的帮助有限。</li>
+</ol>
+<p>为了持续补充新题，Google DeepMind 在 Kaggle 上发起了公开出题活动，截止时间是 2026 年 12 月 15 日 23:59（UTC，对应上海时间 2026 年 12 月 16 日 07:59）。活动向社区征集今天的模型仍会做错的日常问题。竞赛说明里的奖励是价值 5 万美元的周边，入选题目可能进入后续数据集。这和已经发布的 544 题基准不是一回事：基准测现有模型，出题活动在补充新题。</p>
+<p>往更深一层看，HFE 量的是个人 AI 助理的信任门槛。攻克难题体现模型有多聪明，日常生活里，人们愿意把琐事交给贴身助理，靠的是它能把每件小事稳定做对。《人类最后一次考试》测的是模型能解多难的题，《人类第一次考试》测的是基础小事能不能次次做对。个人助理要先过这道底线。</p>
+</section>
+<section id="refs">
+<h2>参考资料</h2>
+<ul>
+<li>Google DeepMind 官方博客：Humanity’s First Exam，<a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/humanitys-first-exam/" target="_blank" rel="noopener noreferrer">https://blog.google/innovation-and-ai/models-and-research/google-deepmind/humanitys-first-exam/<span class="sr-only">（新标签打开）</span></a></li>
+<li>技术报告：Humanity’s First Exam: Measuring the Reliability Floor of LLMs，<a href="https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf" target="_blank" rel="noopener noreferrer">https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf<span class="sr-only">（新标签打开）</span></a></li>
+<li>Kaggle 排行榜：<a href="https://www.kaggle.com/benchmarks/deepmind/hfe/leaderboard" target="_blank" rel="noopener noreferrer">https://www.kaggle.com/benchmarks/deepmind/hfe/leaderboard<span class="sr-only">（新标签打开）</span></a></li>
+<li>Kaggle 公开数据集（112 题，CC-BY-4.0）：<a href="https://www.kaggle.com/datasets/deepmind/hfe-public" target="_blank" rel="noopener noreferrer">https://www.kaggle.com/datasets/deepmind/hfe-public<span class="sr-only">（新标签打开）</span></a></li>
+<li>Kaggle 出题活动：<a href="https://www.kaggle.com/competitions/hfe-competition" target="_blank" rel="noopener noreferrer">https://www.kaggle.com/competitions/hfe-competition<span class="sr-only">（新标签打开）</span></a></li>
+<li>Humanity’s Last Exam 论文（Phan et al., 2025）：<a href="https://arxiv.org/abs/2501.14249" target="_blank" rel="noopener noreferrer">https://arxiv.org/abs/2501.14249<span class="sr-only">（新标签打开）</span></a></li>
+</ul>
+</section>
+<p class="meta"><a href="index.html#deep-title">返回原理阅读</a></p>
+</main>
+</div>
+<footer><div class="wrap">Bringup · <a href="app/#/lab">能力实验室</a></div></footer>
+<script>
+(function(){
+  var prog=document.getElementById("progress");
+  var toc=document.querySelector(".toc");
+  var tocDetails=toc.querySelector("details");
+  var tocNow=toc.querySelector(".toc-now");
+  var tocLinks=toc.querySelectorAll("nav a");
+  var narrowQ=window.matchMedia("(max-width:850px)");
+  var reduceQ=window.matchMedia("(prefers-reduced-motion: reduce)");
+  var secs=[];
+  tocLinks.forEach(function(a){
+    var el=document.querySelector(a.getAttribute("href"));
+    if(el) secs.push({el:el,a:a});
+    a.addEventListener("click",function(){
+      if(narrowQ.matches) tocDetails.removeAttribute("open");
+    });
+  });
+  function collapsedTocHeight(){
+    var summary=tocDetails.querySelector("summary");
+    if(!tocDetails.open) return toc.getBoundingClientRect().height;
+    var cs=getComputedStyle(toc);
+    return summary.getBoundingClientRect().height+(parseFloat(cs.borderTopWidth)||0)+(parseFloat(cs.borderBottomWidth)||0);
+  }
+  function syncTocOffset(){
+    if(!narrowQ.matches){
+      document.documentElement.style.removeProperty("--toc-scroll");
+      return;
+    }
+    document.documentElement.style.setProperty("--toc-scroll",Math.ceil(collapsedTocHeight()+28)+"px");
+  }
+  function syncTocMode(){
+    if(narrowQ.matches) tocDetails.removeAttribute("open");
+    else tocDetails.setAttribute("open","");
+    syncTocOffset();
+  }
+  syncTocMode();
+  if(narrowQ.addEventListener) narrowQ.addEventListener("change",syncTocMode);
+  else if(narrowQ.addListener) narrowQ.addListener(syncTocMode);
+  function revealCurrent(){
+    if(!narrowQ.matches||!tocDetails.open) return;
+    var on=toc.querySelector("a.on");
+    if(!on) return;
+    var tocRect=toc.getBoundingClientRect();
+    var aRect=on.getBoundingClientRect();
+    var summaryBottom=tocDetails.querySelector("summary").getBoundingClientRect().bottom;
+    if(aRect.bottom>tocRect.bottom-4) toc.scrollTop+=aRect.bottom-tocRect.bottom+8;
+    else if(aRect.top<summaryBottom+4) toc.scrollTop-=summaryBottom+4-aRect.top;
+  }
+  tocDetails.addEventListener("toggle",function(){syncTocOffset();spy();revealCurrent();});
+  function spy(){
+    var line;
+    if(narrowQ.matches){
+      var probe=document.querySelector(".article section");
+      var margin=probe?parseFloat(getComputedStyle(probe).scrollMarginTop):80;
+      line=(margin||80)+8;
+    }else{
+      line=120;
+    }
+    var cur=null,i;
+    for(i=0;i<secs.length;i++){
+      if(secs[i].el.getBoundingClientRect().top<=line) cur=secs[i];
+    }
+    var doc=document.documentElement;
+    if(secs.length&&doc.scrollTop+doc.clientHeight>=doc.scrollHeight-4) cur=secs[secs.length-1];
+    tocLinks.forEach(function(a){
+      var on=cur&&a===cur.a;
+      a.classList.toggle("on",!!on);
+      if(on) a.setAttribute("aria-current","location");
+      else a.removeAttribute("aria-current");
+    });
+    if(tocNow) tocNow.textContent=cur?("当前："+cur.a.textContent):"当前：文首";
+  }
+  function onScroll(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    prog.style.width=(max>0?h.scrollTop/max*100:0)+"%";
+    spy();
+  }
+  window.addEventListener("scroll",onScroll,{passive:true});
+  window.addEventListener("resize",function(){syncTocOffset();onScroll();});
+  onScroll();
+  if(narrowQ.matches&&location.hash){
+    var target=document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if(target) target.scrollIntoView();
+  }
+  document.querySelectorAll(".table-scroll").forEach(function(scroller){
+    scroller.addEventListener("keydown",function(e){
+      if(e.target!==scroller) return;
+      if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft") return;
+      scroller.scrollBy({left:e.key==="ArrowRight"?120:-120,behavior:reduceQ.matches?"auto":"smooth"});
+      e.preventDefault();
+    });
+  });
+})();
+</script>
+</body>
+</html>
