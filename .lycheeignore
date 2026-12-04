@@ -61,3 +61,5 @@
 ^https://findit\.sme\.gov\.tw/tw/Res/2459$
 # 用户批准（2026-12-02，经 Bruce 转达）：Omi LICENSE 的 GitHub blob 页。CI（GitHub Actions）对该 URL 报 503；精确 URL，不排除整个 github.com / BasedHardware 域名。正文引用保留。
 ^https://github\.com/BasedHardware/omi/blob/main/LICENSE$
+# 用户批准（2026-12-04，经 Bruce 转达）：Samsung Intelligent Eyewear 新闻稿。CI（GitHub Actions）对该 URL 报 403；本网 lychee/0.24.2 与 Chrome UA 为 200 且标题正确。精确 URL，不排除整个 news.samsung.com 域名。正文引用保留。
+^https://news\.samsung\.com/global/samsung-announces-december-release-for-intelligent-eyewear-bringing-a-smarter-way-to-see-the-world$
