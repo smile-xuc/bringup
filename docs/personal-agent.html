@@ -129,13 +129,14 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:13px}
 <p class="eyebrow">原理阅读 · 2026-11-01</p>
 <h1>Personal Agent 设备，会是什么样？</h1>
 <p class="lead">个人助手正在从「能聊天」过渡到「能办事」：读邮件、改日程、整理纪要、在浏览器里跑腿、在支付环节下单。公开产品在这一阶段给出的差异，主要不在对话文案，而在三处工程选择——<strong>任务闭环跑在谁的机器上、外向动作由谁批准、真实凭证是否进入模型上下文</strong>。</p>
-<nav class="roadmap" aria-label="章节跳转"><a href="#context"><b>个人上下文</b></a><a href="#scene"><b>场景</b></a><a href="#blocks"><b>五块积木</b></a><a href="#compare"><b>七列对照</b></a><a href="#story"><b>串景</b></a><a href="#criteria"><b>三条标准</b></a></nav>
+<nav class="roadmap" aria-label="章节跳转"><a href="#context"><b>个人上下文</b></a><a href="#scene"><b>场景</b></a><a href="#blocks"><b>五块积木</b></a><a href="#compare"><b>七列对照</b></a><a href="#story"><b>串景</b></a><a href="#criteria"><b>三条标准</b></a><a href="#capability-bar"><b>能力门槛</b></a></nav>
 </div></div>
 <div class="wrap layout">
-<aside class="toc"><details open><summary><span class="toc-kicker">本文内容</span><span class="toc-now">当前：文首</span></summary><nav aria-label="文章目录"><a href="#context">个人上下文：端设备真正多出来的能力</a><a href="#scene">场景：四类事</a><a href="#mail">邮件与日程</a><a href="#minutes">会议纪要</a><a href="#browser">浏览器跑腿</a><a href="#pay">支付与下单</a><a href="#blocks">五块积木</a><a href="#entry">入口与调度</a><a href="#memory">记忆</a><a href="#spectrum">任务闭环光谱</a><a href="#approval">审批门</a><a href="#credentials">凭证与外联</a><a href="#compare">七列对照</a><a href="#pots">表后补记：Pots</a><a href="#story">串景</a><a href="#criteria">三条标准</a></nav></details></aside>
+<aside class="toc"><details open><summary><span class="toc-kicker">本文内容</span><span class="toc-now">当前：文首</span></summary><nav aria-label="文章目录"><a href="#context">个人上下文：端设备真正多出来的能力</a><a href="#scene">场景：四类事</a><a href="#mail">邮件与日程</a><a href="#minutes">会议纪要</a><a href="#browser">浏览器跑腿</a><a href="#pay">支付与下单</a><a href="#blocks">五块积木</a><a href="#entry">入口与调度</a><a href="#memory">记忆</a><a href="#spectrum">任务闭环光谱</a><a href="#approval">审批门</a><a href="#credentials">凭证与外联</a><a href="#compare">七列对照</a><a href="#pots">表后补记：Pots</a><a href="#story">串景</a><a href="#criteria">三条标准</a><a href="#capability-bar">能力门槛</a></nav></details></aside>
 <main class="article" id="article">
 <p>下面按场景与技术架构，对照七份公开材料里已经写进文档与仓库说明的机制。七份材料分别是：<a href="https://github.com/QwenLM/Qwen-Live-Harness" target="_blank" rel="noopener noreferrer">Qwen-Live-Harness</a>（采集面与调度面拆分、Realtime 主会话加本机后台委托）、<a href="https://github.com/2049lab/personos" target="_blank" rel="noopener noreferrer">PersonOS</a>（证据层长期记忆框架，不做任务闭环）、<a href="https://underdog.ai/" target="_blank" rel="noopener noreferrer">Underdog</a>（Conway Research；本机推理与本机记忆，支付前需人批）、<a href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/" target="_blank" rel="noopener noreferrer">Meta Muse</a>（每人一台 Muse Secure VM，Sentinel 管外联；消费端界面与主动环见 <a href="https://youtu.be/1ruyEeWvEbY" target="_blank" rel="noopener noreferrer">Lightning Demo 走查</a>）、<a href="https://openai.com/index/introducing-dots/" target="_blank" rel="noopener noreferrer">OpenAI dots</a>（产品名 dots，单实例称 dot；默认在云电脑上执行）、<a href="https://cursor.com/docs/grok-bot" target="_blank" rel="noopener noreferrer">Cursor Grok Bot</a>（Cursor 托管的常驻 Bot；主工作面在账户级云电脑，可再挂注册本机，并不是「推理权重全在用户电脑」）、<a href="https://github.com/milind-soni/OpenMausBot" target="_blank" rel="noopener noreferrer">OpenMausBot</a>（亦称 MausBot；本机 harness 上跑 BYO 的 <code>claude</code>/<code>codex</code>/<code>grok</code> CLI，可选 Boat 云桌面、Local VM 或显式 opt-in 的本机控制，权限经 permission broker 出审批卡）。</p>
 <p>另有一份同题开源材料 <a href="#pots">Pots（pi-durable-bot）</a>，对照点见第 4 节表后补记，未扩为第八列。</p>
+<p>「能办事」现在有两道可对照的门槛。一道是：按当事人的条件把生活任务办成，凭证是文件和后台记录，而不是最后一段回复；<a href="https://openai.com/index/lifeval/" target="_blank" rel="noopener noreferrer">OpenAI LifeVal</a> 按这一标准考 169 道题。另一道是：人不用专门训练就能高准确率做对的基础题，换问法、再问一次仍要稳；<a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/humanitys-first-exam/" target="_blank" rel="noopener noreferrer">Google DeepMind 的 Humanity's First Exam</a> 按这一标准考可靠性下限。细节见<a href="#capability-bar">第 7 节</a>。</p>
 <div class="filters-bar">
 <p class="filters-label" id="filters-label">按产品高亮</p>
 <div class="filters" role="group" aria-labelledby="filters-label">
@@ -155,6 +156,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:13px}
 <p>前面说的三处差别，都发生在「已经要办事」之后。在那之前还有一层：系统怎样持续获得这个人的上下文。</p>
 <p>云端助手也可以很会推理、很会调用工具，也能通过邮箱、日历和聊天软件拿到一部分数字上下文。但「这个人此刻在哪、在和谁、刚结束了什么、眼前正在看什么」这类连续的个人上下文，只有跟着人走的端设备才有机会稳定获取。这是端设备相对纯云助手最大的优势，不是把同一套办事闭环搬到一块更小的芯片上，也不是在端上把模型变得更聪明。</p>
 <p>连续获取可以落成几种形态，不必先裁定哪一种一定更好。胸前或其他第一视角可穿戴是一种；<a href="https://mp.weixin.qq.com/s/jb3E2RNjKh3v2xRivU1Bxw" target="_blank" rel="noopener noreferrer">Looki</a> 走的就是这条路——把全天感知收成场景、变化和事件，再决定要不要开口，或把上下文交给别的 Agent 去办事。它是比较可能成立的一种形态，不是唯一解。AI 眼镜是相近的另一条，采集面在眼前而不是胸前，同样取决于人是否一直戴着。手机、电脑或小型主机如果持续能听、能看到当前屏幕或身边的声音，也是在采集个人上下文，只是视野、连续性和社交接受度不同。后文对照的 Qwen-Live-Harness，已经把采集面和办事用的执行器拆开，说明采集不必塞满执行器。</p>
+<p>2026 年 12 月 3 日，Meta 发布 <a href="https://about.fb.com/news/2026/12/meet-muse-charm-the-on-the-go-device-made-just-for-your-muse/" target="_blank" rel="noopener noreferrer">Muse Charm</a>，并称其为首款专为 Muse 做的设备：2 英寸 OLED、指纹解锁、5G / Wi-Fi，美国售价 299 美元，说明电池最长可达 24 小时（受设置、用法和网络条件影响）。它的用法是按下按钮，说出或出示要办的事，交给同一个 Muse 去办。官方写明，前后摄像头只在用户要求拍照或点击屏幕时才捕捉画面。这是一种口袋里的交付面，不是胸前设备那种连续采集。它不改变后文对照的 Muse Secure VM 与 Sentinel，也不能替代「是否能连续获取个人上下文」这一层核对。</p>
 <p>对这一层，真正要核对的不是外壳像不像「个人助手」，而是：它能不能连续获取个人上下文；原始流会不会先变成可检查的场景、变化和事件，而不是直接灌进大模型；以及它何时选择沉默。主动服务一旦判错意图，就会从体贴变成冒犯；存得更多也不等于更理解这个人。</p>
 <p>一旦上下文已经变成「该开口」或「该办事」，后面的差别才回到本文要对照的三处：任务闭环跑在谁的机器上、外向动作由谁批准、真实凭证是否进入模型上下文。Looki 这类设备也可以只做到感知、事件和记忆，把办事交给别的 Agent；那正好对应后文 PersonOS 的位置——记忆层不能代替审批，办事层也不能代替理解。下文的七列对照仍只收已经能从公开文档核对闭环、审批与凭证的材料。</p>
 </section>
@@ -370,6 +372,15 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:13px}
 <li><strong>外联与训练/运营边界是否写清</strong>：本机产品的同步与已批外发白名单；云 VM 产品的 egress 策略、运营方访问范围、训练 opt-out 或计划级默认值。本地推理不等于零 socket；一人一电脑也不自动等于「服务商不可读」。</li>
 </ol>
 <p>按上述标准回看七家材料：差异已经落在闭环位置、审批门与凭证是否进入模型，而不是落在是否宣称「个人」或是否先做出某一外壳。就「能办事」而言，聊天窗还是云电脑这类外壳可以后定；但连续获取个人上下文的形态——眼镜、第一视角可穿戴，或一直开着的手机和电脑——会决定后面有没有上下文可算，这一层不能后定。</p>
+<p>对照完机制之后，还要能用办成证据和可靠性下限来核对它是否真能办事，见<a href="#capability-bar">第 7 节</a>。</p>
+</section>
+<section id="capability-bar">
+<h2>7. 能力门槛：办成，且次次做对</h2>
+<p>前文对照的是闭环跑在谁的机器上、外向动作由谁批准、凭证是否进入模型。这三处决定事情能不能被放出去。还有两道门槛，决定事情办不办得成、接下来还敢不敢再交出去。</p>
+<p>第一道是办成。<a href="https://openai.com/index/lifeval/" target="_blank" rel="noopener noreferrer">OpenAI LifeVal</a> 用 169 道个性化的生活任务来考模型：亲历者写评分表，裁判只认文件和后台记录是否真变过。按 OpenAI 官页时间线（169 题均权平均、不做付费意愿加权、标签四舍五入到一位小数），GPT-5.2 在 xhigh 档平均 49.3%，GPT-5.4 为 73.0%，GPT-5.6 为 80.0%，GPT-6 Astra 为 80.6%。GPT-5.6 与 Astra 在 max 档分别为 82.6% 和 82.5%。这是按评分表条目给的平均分，不等于 10 件事办妥 8 件。把关键信息直接写进额外任务上下文时，个性化评分条目做到的比例是 55.8%；塞进历史对话后掉到 41.5%。试题跑在模拟站点里，截至 2026-12-04，也还没有 GPT-6.1、6.2 的官方分数。</p>
+<p>第二道是可靠性。<a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/humanitys-first-exam/" target="_blank" rel="noopener noreferrer">Google DeepMind 的 Humanity's First Exam</a> 考的是人不用专门训练就能做的基础题。保留下来的 136 道种子题，人类单次正确率 90.8%，中位 1.0 分钟。论文里，前五名模型的单次正确率在 95.6% 到 97.8% 之间，宽松的 family pass@4 都是 100%；主指标 family pass⁴ 最高是 GPT-6.2 Astra 在 xhigh 档的 92.4%，前五名平均 85.8%。差出来的，不是会不会，而是换问法、再抽一次还靠不靠得住。失败主要出在看图。</p>
+<p>个人助手后面的模型或 Agent，以后都应该能跨过这两道门。前沿分数说明云端大模型已经能在这两类题上得分，但还没有走到可以默认交出的稳定程度。端侧的目标配置仍未在这两项评测上交出可引用的成绩；质量差距要等本机实跑后再定。</p>
+<p>LifeVal 的方法讲解见<a href="lifeval.html">站内 LifeVal 解读</a>。HFE 的官方材料见 <a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/humanitys-first-exam/" target="_blank" rel="noopener noreferrer">Google DeepMind 博文</a>与<a href="https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf" target="_blank" rel="noopener noreferrer">技术报告</a>。</p>
 </section>
 <p class="meta"><a href="index.html#deep-title">返回原理阅读</a> · <a href="voice-agent-runtime.html">继续阅读：语音 Agent</a></p>
 </main>
