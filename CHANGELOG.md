@@ -19,6 +19,7 @@
 
 ### 新增
 
+- 新增方案导读 `solutions/by-solution/13-enabling-platforms.md`：开发板 + Agent 平台这类造 AI 硬件的使能层，工作示例为灵机一动 Agent 平台 2.0 + LJWB130 开发板（参数为招募稿口径），并写入开发者平台公开入口与登录页口径
 - 新增 LifeVal 原理长文（[docs/lifeval.html](./docs/lifeval.html)）：用 169 件日常琐事说明这套评测考什么、谁写评分表、怎样按实际结果判卷
 - 体验中心实时会话矩阵扩展：使用同一把百炼 Key 接通玩具（`#/live/toy`）、桌宠（`#/live/pet`）、同传耳机（`#/live/earphone`）与「看说体验」（`#/session`，接通 `qwen3.8-omni-flash-realtime`）：
   - **多模态与主动监视**：支持摄像头/共享屏幕（实时 1 FPS 或按需看图）、最多两项并行后台监视（屏幕持续报告仅看画面、咳嗽/身体关注仅听声音、变化解说）与到点提醒队列播报。
