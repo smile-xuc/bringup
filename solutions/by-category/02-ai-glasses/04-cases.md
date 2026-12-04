@@ -92,6 +92,16 @@
 - **可借鉴点**：运动镜框、耐汗溅水与运动镜片，把同一套 Meta AI 拍摄和语音能力放到高尔夫、滑板等场景，与雷朋时尚款共用应用、分开场景
 - **另见**：[Oakley 商业产品卡][glasses]
 
+### 案例：Intelligent Eyewear（Samsung × Google × Gentle Monster / Warby Parker，预售）
+
+- **公开信息源**：[glasses.google](https://glasses.google/) · [Google 博客（2026-11-12）](https://blog.google/innovation-and-ai/technology/xr-ar/google-intelligent-eyewear-collections-pre-order/) · [Samsung 新闻稿（2026-11-12）](https://news.samsung.com/global/samsung-announces-december-release-for-intelligent-eyewear-bringing-a-smarter-way-to-see-the-world) · [Gentle Monster 美区集合](https://www.gentlemonster.com/us/en/intelligent-eyewear)（查证 2026-12-04）
+- **形态**：无显示智能眼镜，30 款镜框（Gentle Monster 与 Warby Parker）。美区 / 韩国预售，开售日 2026-12-10 尚未到，到该日及之后须再核。Gentle Monster 美区预售价 US$449 / US$469 / US$489（6 / 6 / 4 款）；页上 from $41 per month 是分期，不是起售价。Warby Parker 只记 2026-11-12 公告 starting at US$395（Alden / Reid / Wren，optical or sun styles）；2026-12-04 店面返回 HTTP 403，SKU 价待核实。国际站 Not Available 不当美区状态。仅美区与韩国 Google 账号，且须 18+
+- **技术路线**：核心模型只写 Google Gemini，不补版本。落地页 FAQ：激活后把请求发到 Google 服务器，不写成端侧 Gemini。Snapdragon AR1 Gen 1 是芯片平台，不是模型。split-computing 是把部分处理卸载到已连接手机，不写成端侧大模型。实时翻译需下载 Google Translate app，官方未写离线。Guided Vision 与 Google Maps 语音导航分开；Guided Vision 不是导航、助行或障碍检测
+- **亮点**：待核实
+- **公开数据**：未见公开销量。Samsung 稿写 12MP HDR 相机；续航 “up to nine hours” 单次充电、“up to 72 hours” 配充满电的充电盒，均带稿面脚注。重量脚注：Gentle Monster 39.6–43.9 g，Warby Parker 40.4–42.6 g（含标准镜片、不含处方镜片）
+- **可借鉴点**：把「预售、开售日未到」和「店面三档价 / 公告起价 / 分期」分开记；Gemini 请求的位置按落地页写到 Google 服务器，芯片和 split-computing 不写成模型
+- **另见**：[Intelligent Eyewear 商业产品卡][glasses]
+
 ### 案例：雷鸟 V4（雷鸟创新）
 
 - **公开信息源**：[IT 之家（2026-05-27）](https://www.ithome.com/0/956/192.htm)（查证 2026-09-30）

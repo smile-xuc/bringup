@@ -480,6 +480,34 @@
 
 > 来源：[Comulytic Note Pro 产品页](https://store.comu.com/products/comulytic-note-pro) · [店面 JSON](https://store.comu.com/products/comulytic-note-pro.js)（均查证 2026-11-30）
 
+---
+
+### Soulog Sense（Soulog）
+
+- **上市状态**：在售（美区官方店可下单，查证 2026-12-04）。店面 JS `available: true`，五色变体均 `available: true`；JSON-LD 五条 Offer 均为 `InStock`。产品页可见主按钮为 Add to Cart / Buy Now，可见正文无 Pre-order / Pre-Order。商品标签仍含 `pre-launch`（店面 JS `tags: ['pre-launch']`）。FAQ 站级套话 “Certain products may be offered for pre-order when out of stock. Refer to the product page for the actual shipping timeline.” 是站级说明，不能压过本页 Add to Cart 与五色 InStock。FAQ：订单通常 1–3 个工作日处理并发货（周一至周五，不含美国公共假日；原文 “Orders are typically processed and shipped within 1-3 business days. Orders are processed Monday–Friday, excluding U.S. public holidays.”），发货后通常 3–7 个工作日送达（原文 “typically arrive within 3-7 business days”）。发货范围为美国本土连续 48 州和华盛顿特区；Alaska、Hawaii、APO/FPO/DPO 和美国领土 “are not yet supported”，不是全美可发。`published_at` 为 `2026-07-17T00:29:23-07:00`，不是首发价
+- **官网/渠道**：<https://www.soulog.com/products/soulogsense>；店面 JS <https://www.soulog.com/products/soulogsense.js>；功能页 <https://www.soulog.com/pages/features>；FAQ <https://www.soulog.com/pages/faq>；订阅页 <https://www.soulog.com/pages/subscription>
+- **形态**：口袋卡片机。Length 4.0 in (102 mm)，Width 2.5 in (63.5 mm)，Depth 0.22 in (5.65 mm)，body only 0.12 in (3.15 mm)（厚度两个数字并列，不取其中一个）。Weight 1.6 oz (46 g)。Storage 8 GB。Battery：官方写 Over 50 hours of continuous recording，USB-C 充电。Audio：Two MEMS microphones + one VPU；Pickup range up to 16 ft (5 m)。另有 “10-minute USB-C fast charge for 8 hours work.*”，带星号，保留官方限定
+- **定价**：
+  - 首发价：待核实。`published_at`（`2026-07-17T00:29:23-07:00`）不是已核首发价
+  - 现价：促销价，不是日常价 · 美国 · [产品页](https://www.soulog.com/products/soulogsense) · [店面 JS](https://www.soulog.com/products/soulogsense.js) · 查证 2026-12-04。Titanium **US$139.99**（$139.99 USD，compare_at US$199.99）；其余四色 **US$149.99**（$149.99 USD，compare_at US$209.99）。产品级 `price_min` 13999、`price_max` 14999，`compare_at_price_min` 19999、`compare_at_price_max` 20999。页面可见 30% OFF。脚注原文：“Early bird pricing is the same as our Black Friday and Cyber Monday pricing. Available only on the official Soulog online store.” 不用侧栏推荐卡、搜索条 “$199.99 From $139.99” 或 “N in stock” 当作本 SKU 库存或完整价态。附件卡套 “Includes a free card holder” 或单独 $19.99 卡套不计入整机现价。五色均 `available: true`：
+    - Titanium，SKU `S1371P00-TI`，variant `53939885408621`：price 13999（US$139.99），compare_at_price 19999（US$199.99）
+    - Mauve，SKU `S1371P00-MV`，variant `67747854647661`：price 14999（US$149.99），compare_at_price 20999（US$209.99）
+    - Glacier，SKU `S1371P00-GL`，variant `67747914285421`：price 14999（US$149.99），compare_at_price 20999（US$209.99）
+    - Starlight Silver，SKU `S1371P00-ST`，variant `67747914318189`：price 14999（US$149.99），compare_at_price 20999（US$209.99）
+    - Deep Ocean，SKU `S1371P00-DO`，variant `67747914350957`：price 14999（US$149.99），compare_at_price 20999（US$209.99）
+  - MSRP：待核实。compare_at / Regular / US$199.99 与 US$209.99 是划线对照价，不是已核 MSRP
+  - 划线价：Titanium compare_at **US$199.99**（$199.99 USD）；其余四色 compare_at **US$209.99**（$209.99 USD）· 美国 · [店面 JS](https://www.soulog.com/products/soulogsense.js) · 查证 2026-12-04。不是已核 MSRP，也不是日常价
+  - 订阅（[订阅页](https://www.soulog.com/pages/subscription)，查证 2026-12-04）：Starter 免费。表中 High-accuracy transcription 为 Unlimited；AI Summary 为 10 / month；Speaker identification 为 Not included；Rewind / To do items 为 Included。Pro：**US$19.99/mo billed monthly**，或 **US$9.99/mo billed yearly**，含 Unlimited AI Summary、Speaker identification 等。Max：**US$29.99/mo billed monthly**，或 **US$19.99/mo billed yearly**。FAQ：New users get a 7-day free trial of Pro，到期按所选周期自动转付费，直到取消；不是长期免费 Pro。产品描述 “recognizes multiple speakers automatically” 不能压过套餐表：Starter 不含说话人识别，只有 Pro / Max 含
+- **目标市场**：产品页面向 meetings、sales calls、lectures、interviews 等。本次核的是美区官方店美元标价。发货为美国本土连续 48 州和华盛顿特区，不是全美
+- **AI 能力**：
+  - AI 功能：做什么：把会议、通话、讲座、访谈等录音转成可搜索文本，并生成摘要、待办等（摘要档位以套餐表为准：Starter 的 AI Summary 为 10 / month，Pro / Max 为 Unlimited；说话人识别 Starter 为 Not included，只有 Pro / Max 含）。语种并列，不合并：产品描述 / JSON-LD 写 across 100+ languages；店面要点与 FAQ 常见 120+ languages。怎么实现：先在 Soulog App 配对并激活，之后录音机可独立工作，文件存在设备上；连上 App 后自动同步，是否备份到云由用户决定。功能页原文 “Recording works offline. Audio stays on the device until it can be transferred to the Soulog App.” FAQ 原文 “Pair and activate your device in the Soulog App before your first recording. Then the recorder works on its own. … stores files on the device. Once it's connected to the Soulog app, files sync over automatically, and you decide whether to back them up to the cloud.” 转写按 FAQ / 功能页原句：“After the audio reaches the App, Soulog turns it into searchable text. Our transcription is built on industry-leading speech recognition models…” 只写音频到达 App 后转写，不写成端侧 ASR、端侧转写、离线转写或端侧 LLM。功能页另有 “After the device is activated for the first time, the app can record without the device.” 这是 App 端也可录音，不是设备离线转写。Rewind（Echo Back）是设备端最多 30 分钟音频缓冲，不是端侧转写：须先在 App 设备设置里启用；长按 Multifunction Button 2 秒，保存最多过去 30 分钟音频；进行中或不在录音时均可；设备正在连接时不可用。FAQ 信息安全：录音在设备上以 AES-128 加密，经 TLS 传输，并加密存储在 Google Cloud（us-central1, United States）。AES-128 是加密，不是端侧转写。Cloud Sync 默认关（原文 “Cloud Sync is off by default — nothing leaves your device until you turn it on.”），与「音频到达 App 后转写」分开记。模型名未公布（[产品页](https://www.soulog.com/products/soulogsense) · [功能页](https://www.soulog.com/pages/features) · [FAQ](https://www.soulog.com/pages/faq) · [订阅页](https://www.soulog.com/pages/subscription)，查证 2026-12-04）
+- **大模型方案**：官方未公布。官网未公开具体基座模型（非千问默认绑定）。转写发生在音频到达 Soulog App 之后
+- **公开数据**：未见公开销量。Shopify `published_at` 为 `2026-07-17T00:29:23-07:00`，不作为首发价
+- **关键差异化**：① 口袋卡片机，厚度并列 0.22 in（5.65 mm）与 body only 0.12 in（3.15 mm），两颗 MEMS 加一颗 VPU；② 美区官方店可下单，Shopify 标签仍含 `pre-launch`；现价是促销价，划线对照不是已核 MSRP；③ 录音可离线、音频留在设备，转写在音频到达 App 之后；说话人识别按套餐表，Starter 不含
+- **商业模式**：硬件按官页促销价销售（Titanium **US$139.99**，其余四色 **US$149.99**；划线对照不是已核 MSRP，也不是日常价）+ 订阅。Starter 免费（转写 Unlimited，AI Summary 10 / month，说话人识别不含，Rewind / To do items 为 Included）。Pro US$19.99/月（月付）或 US$9.99/月（年付）。Max US$29.99/月（月付）或 US$19.99/月（年付）。新用户 7 天 Pro 试用，到期按所选周期转付费
+
+> 来源：[Soulog Sense 产品页](https://www.soulog.com/products/soulogsense) · [店面 JS](https://www.soulog.com/products/soulogsense.js) · [功能页](https://www.soulog.com/pages/features) · [FAQ](https://www.soulog.com/pages/faq) · [订阅页](https://www.soulog.com/pages/subscription)（均查证 2026-12-04）
+
 ## 待补充清单
 
 ### 海外 / 可穿戴

@@ -101,6 +101,28 @@
 
 ---
 
+### Intelligent Eyewear（Samsung × Google × Gentle Monster / Warby Parker）
+
+- **上市状态**：预售（美区 / 韩国，查证 2026-12-04）。开售日为 2026-12-10，查证当日尚未到；到 2026-12-10 及之后须重核在售状态和价格（[Google 博客（2026-11-12）](https://blog.google/innovation-and-ai/technology/xr-ar/google-intelligent-eyewear-collections-pre-order/) · [Samsung 新闻稿（2026-11-12）](https://news.samsung.com/global/samsung-announces-december-release-for-intelligent-eyewear-bringing-a-smarter-way-to-see-the-world)）。Google 博客：pre-orders 已开放，“before the December 10 launch”；“purchase these frames online or in stores starting on December 10 of this year.” Samsung 新闻稿原文：“Set for release in the U.S. and South Korea on Dec. 10 with pre-orders beginning today”。稿日是 2026-11-12，“today” 不是 2026-12-04。Gentle Monster 美区页可见 Pre-Order；JSON-LD 16 条 Offer 全部为 `https://schema.org/PreOrder`，`priceCurrency` USD。[国际站](https://www.gentlemonster.com/int/en/intelligent-eyewear)（落到 `/int/en/category/intelligent-eyewear/shop-all`）可见各款 Not Available，JSON-LD 16 条 Offer 为 `https://schema.org/OutOfStock`（价位数字与美区相同），这是国际站状态，不当美区状态。仅美区与韩国 Google 账号，且须 18+，不是全球开售
+
+- **官网/渠道**：<https://glasses.google/> · [Google 博客（2026-11-12）](https://blog.google/innovation-and-ai/technology/xr-ar/google-intelligent-eyewear-collections-pre-order/) · [Samsung 新闻稿（2026-11-12）](https://news.samsung.com/global/samsung-announces-december-release-for-intelligent-eyewear-bringing-a-smarter-way-to-see-the-world) · Gentle Monster 美区 <https://www.gentlemonster.com/us/en/intelligent-eyewear>（实际落到 `/us/en/category/intelligent-eyewear/shop-all`）
+- **形态**：无显示智能眼镜，30 款镜框（Gentle Monster 与 Warby Parker）。Samsung 稿写 12MP HDR 相机。续航原文 “up to nine hours of battery life on a single charge, and up to 72 hours with a fully charged charging case”，带稿面脚注，不写成无条件续航。重量脚注：Gentle Monster 39.6–43.9 g，Warby Parker 40.4–42.6 g，含标准镜片、不含处方镜片
+- **定价**：
+  - 首发价：待核实
+  - 现价：预售价，不是现货价 · 查证 2026-12-04。Gentle Monster 美区三档（JSON-LD 16 条 PreOrder Offer）：**US$449**（$449 USD，6 款）、**US$469**（$469 USD，6 款）、**US$489**（$489 USD，4 款）· 美国 · [Gentle Monster 美区集合](https://www.gentlemonster.com/us/en/intelligent-eyewear)。页上 “$449 or from $41 per month” 里的 from $41 per month 是分期，不是起售价。Google 博客对 Gentle Monster 集合写 Starting at $449（United States and in South Korea），与美区最低档一致，可作集合概述；SKU 价仍以店面三档为准。Warby Parker 只记 [Google 博客（2026-11-12）](https://blog.google/innovation-and-ai/technology/xr-ar/google-intelligent-eyewear-collections-pre-order/) 公告的 starting at **US$395**（$395 USD；Alden / Reid / Wren，optical or sun styles），来源是该公告，查证 2026-12-04。2026-12-04 Warby Parker 店面（intelligent-eyewear）返回 HTTP 403，SKU 价态待核实，不记店面价或库存
+  - MSRP：待核实
+- **目标市场**：美区与韩国（须对应地区的 Google 账号，且 18+）。不是全球开售。2026-12-10 开售日尚未到
+- **AI 能力**：
+  - AI 功能：做什么：Look and Ask（看图提问；原文 “Just look at something and ask Gemini for quick answers”）；免手拍摄 Capture the Moment（原文 “Capture spontaneous moments hands-free. Take photos and videos instantly with just your voice or a simple tap.”）；实时翻译，落地页写 live translation / over 70 languages；Google Maps 语音导航（turn-by-turn Google Maps audio directions）；日程提醒（原文 “Set reminders, manage your calendar”）；Guided Vision（hands-free, real-time audio descriptions；Gemini will read text aloud, locate items for you, or describe what’s in your view）。Guided Vision 官方写它是 AI、可能出错，不是医疗设备、助行或白手杖替代，也不是给导航、安全通行或障碍检测用的；Maps 语音导航是另一项能力，分开写。怎么实现：落地页 FAQ 原文 “Once Gemini detects an activation, it exits standby mode and sends your request to Google servers.” 请求发往 Google 服务器，不写成端侧 Gemini。待机时在激活前不把请求发往服务器。Samsung 新闻稿：Powered by the Snapdragon AR1 Gen 1 Platform，这是芯片平台，不是模型。原文 “utilizes a split-computing system to offload a portion of the processing load to the connected device.” split-computing 是把部分处理卸载到已连接手机，不写成端侧 Gemini 或端侧大模型。实时翻译脚注原文 “Live translation capabilities require downloading the Google Translate app.” 官方未写离线。模型名只写 Google Gemini，不补版本（[glasses.google](https://glasses.google/) · [Google 博客（2026-11-12）](https://blog.google/innovation-and-ai/technology/xr-ar/google-intelligent-eyewear-collections-pre-order/) · [Samsung 新闻稿（2026-11-12）](https://news.samsung.com/global/samsung-announces-december-release-for-intelligent-eyewear-bringing-a-smarter-way-to-see-the-world)，查证 2026-12-04）
+- **大模型方案**：Google Gemini（云端请求，官方未公布具体版本；非千问默认绑定）。Snapdragon AR1 Gen 1 与 split-computing 不是模型
+- **公开数据**：未见公开销量
+- **关键差异化**：① 无显示智能眼镜，30 款镜框，Gemini 请求发往 Google 服务器，官方未公布具体版本；② Gentle Monster 美区预售三档 US$449 / US$469 / US$489，分期 $41 不是起售价；Warby Parker 只引 2026-11-12 公告 starting at US$395，店面 SKU 价待核实；③ 美区 / 韩国预售，开售日 2026-12-10 尚未到，届时须再核；国际站 Not Available 不当美区状态
+- **商业模式**：硬件预售。Gentle Monster 美区预售价为 US$449 / US$469 / US$489 三档。Warby Parker 的 starting at US$395 来自 2026-11-12 Google 博客公告，店面 SKU 价待核实
+
+> 来源：[glasses.google](https://glasses.google/) · [Google 博客（2026-11-12）](https://blog.google/innovation-and-ai/technology/xr-ar/google-intelligent-eyewear-collections-pre-order/) · [Samsung 新闻稿（2026-11-12）](https://news.samsung.com/global/samsung-announces-december-release-for-intelligent-eyewear-bringing-a-smarter-way-to-see-the-world) · [Gentle Monster 美区集合](https://www.gentlemonster.com/us/en/intelligent-eyewear)（均查证 2026-12-04）
+
+---
+
 ### Rokid AI Glasses Style（Rokid）
 
 - **上市状态**：在售（官网/Amazon，查证 2026-11-30）
