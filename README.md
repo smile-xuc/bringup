@@ -2,6 +2,8 @@
 
 <a id="-bringup"></a>
 
+<img src="./docs/app/icons/icon-192.png" width="112" alt="Bringup">
+
 # Bringup
 
 **AI 硬件开源广场 · 把想法点亮成真实产品**
@@ -21,8 +23,8 @@
 </div>
 
 <p align="center">
-  <a href="https://smile-xuc.github.io/bringup/app/">
-    <img src="./.github/assets/experience-preview.png" width="960" alt="Bringup 体验中心界面：一看即懂、会议纪要，以及硬件参考设计与成本账本入口。点击打开体验中心。">
+  <a href="https://smile-xuc.github.io/bringup/">
+    <img src="./.github/assets/plaza-home-hero.png" width="960" alt="Bringup 广场首页第一屏：悬浮胶囊顶栏与主视觉「把想法点亮成真实产品」。点击打开广场官网。">
   </a>
 </p>
 
