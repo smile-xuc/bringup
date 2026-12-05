@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fafaf8">
+<meta name="description" content="每件硬件都可以单独使用，也可以自己连云，不必经过手机。联动起来更好。">
+<title>所有 AI 硬件，都在同一张大网上 · Bringup</title>
+<link rel="icon" href="app/icons/icon-192.png">
+<style>
+:root{--paper:#fafaf8;--ink:#202322;--muted:#626b61;--blue:#345be8;--line:#e5e7e1}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.95 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+a{color:var(--blue);text-underline-offset:4px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+h1,h2,h3{line-height:1.45;letter-spacing:-.025em}
+h1{font-size:clamp(32px,4.5vw,52px);font-weight:650;max-width:16em;margin:18px 0}
+h2{font-size:27px;margin:0 0 18px}
+h3{font-size:18px;margin:22px 0 12px;letter-spacing:-.02em}
+p{margin:0 0 23px}
+.wrap{max-width:1120px;margin:auto;padding:0 32px}
+.top{border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;min-height:76px;gap:18px;flex-wrap:wrap;padding-block:14px}
+.brand{font-size:21px;font-weight:750;color:var(--ink);text-decoration:none}
+.top nav{display:flex;gap:24px;font-size:14px}
+.hero{padding:58px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:12px;letter-spacing:.1em;color:var(--blue);margin:0}
+.lead{max-width:760px;font-size:20px;color:var(--muted);margin:0}
+.roadmap{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;max-width:760px}
+.roadmap a{font-size:13px;line-height:1.4;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;transition:transform .18s,border-color .18s,color .18s}
+.roadmap a:hover{transform:translateY(-2px);color:var(--blue);border-color:#b7c4f6}
+.roadmap a b{color:var(--blue);font-weight:750;margin-right:4px}
+.layout{display:grid;grid-template-columns:188px minmax(0,1fr);gap:40px;padding-block:40px 70px}
+.toc{position:sticky;top:24px;height:fit-content;max-height:calc(100vh - 40px);overflow:auto;font-size:13px}
+.toc a{display:block;padding:6px 8px;margin:0 -8px;border-radius:8px;color:var(--muted);text-decoration:none;transition:color .18s,background .18s}
+.toc a:hover{color:var(--ink);background:#eef1ea}
+.toc a.on{color:var(--blue);font-weight:700;background:#e8edfc}
+.toc summary{font-weight:650;margin-bottom:12px;cursor:pointer}
+.toc-now{display:none}
+.article{min-width:0}
+.article section{scroll-margin-top:24px}
+.article > section{margin-bottom:42px;padding-bottom:28px;border-bottom:1px solid var(--line)}
+.article section section{margin:0 0 8px;padding:0;border:0}
+.article p,.article li{color:#3e4942}
+.article strong{color:var(--ink);font-weight:650}
+.article ul,.article ol{margin:0 0 23px;padding-left:1.25em}
+.article li{margin:0 0 8px}
+.article a{overflow-wrap:anywhere}
+#progress{position:fixed;top:0;left:0;height:4px;width:0%;z-index:99;pointer-events:none;border-radius:0 99px 99px 0;background:linear-gradient(90deg,var(--blue),#7d97f2)}
+.skip{position:absolute;top:-80px;left:20px;background:#fff;padding:10px}
+.skip:focus{top:10px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.soon{color:var(--muted)}
+.entry-links{font-size:15px}
+.entry-list{list-style:none;padding:0}
+.entry-list li{margin:0 0 10px}
+.diptych-full,.crop{position:relative}
+.diptych-full img,.crop{max-width:100%}
+.diptych-full img{display:block;width:100%;height:auto}
+.diptych-stack{display:none}
+.crop{overflow:hidden;aspect-ratio:1424/1584;background:#F7F4EF}
+.crop img{position:absolute;display:block;width:calc(3200 / 1424 * 100%);max-width:none;height:auto}
+.crop-left img{left:calc(-148 / 1424 * 100%);top:calc(-268 / 1584 * 100%)}
+.crop-right img{left:calc(-1628 / 1424 * 100%);top:calc(-268 / 1584 * 100%)}
+.hotspot{position:absolute;z-index:1;border-radius:12px}
+.hotspot:hover,.hotspot:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+figcaption{margin-top:12px;color:var(--muted);font-size:15px}
+footer{border-top:1px solid var(--line);padding:26px 0;font-size:13px}
+@media(max-width:760px){
+  .diptych-full{display:none}
+  .diptych-stack{display:grid;gap:18px}
+}
+@media(max-width:850px){
+  .layout{display:block;padding-top:24px}
+  .toc{position:sticky;top:4px;z-index:40;height:auto;max-height:min(70vh,calc(100vh - 12px));overflow:auto;margin:0 0 18px;padding:0 12px;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 16px -14px rgba(32,35,34,.55)}
+  .toc summary{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:8px;min-height:44px;margin:0;padding:8px 0;background:var(--paper);font-size:14px;line-height:1.35;list-style:none}
+  .toc summary::-webkit-details-marker{display:none}
+  .toc summary::after{content:"";width:7px;height:7px;margin-left:auto;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-2px) rotate(45deg);flex:none}
+  .toc details[open] summary{border-bottom:1px solid var(--line);margin-bottom:4px}
+  .toc details[open] summary::after{transform:translateY(2px) rotate(225deg)}
+  .toc-kicker{display:none}
+  .toc-now{display:block;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink);font-weight:650}
+  .toc nav{columns:1;padding:4px 0 8px}
+  .toc a{break-inside:avoid;margin:0;padding:10px 8px}
+  .article section{scroll-margin-top:var(--toc-scroll,80px)}
+}
+@media(max-width:480px){
+  .wrap{padding-inline:20px}
+  .hero{padding-top:32px}
+  .top nav{gap:14px;font-size:12px}
+  h2{font-size:24px}
+  .lead{font-size:18px}
+  body{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .roadmap a,.toc a,.hotspot{transition:none}
+  .roadmap a:hover{transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#article">跳到正文</a>
+<div id="progress" aria-hidden="true"></div>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">Bringup</a><nav aria-label="主导航"><a href="index.html#deep-title">原理阅读</a><a href="app/#/lab">能力实验室</a><a href="https://github.com/smile-xuc/bringup" target="_blank" rel="noopener noreferrer">GitHub</a></nav></div></header>
+<div class="hero"><div class="wrap">
+<p class="eyebrow">大网 · 2026-12-01</p>
+<h1>所有 AI 硬件，都在同一张大网上</h1>
+<p class="lead">每件硬件都可以单独使用，也可以自己连云，不必经过手机。联动起来更好。活按每个节点当时能承接什么来分。有 AgentBox 时，常见路径仍是经手机把信息传给盒子；前台调度和后台任务默认都在盒子上做。只有本身能做前台调度的手机，才把前台留在手机上。手机只是常见通道，不是必经节点。没有盒子时，各硬件也可以直接连云端模型，照样能单独用。</p>
+<nav class="roadmap" aria-label="章节跳转"><a href="#rules"><b>01</b>分活规则</a><a href="#honest"><b>02</b>诚实说明</a><a href="#privacy"><b>03</b>隐私</a><a href="#actions"><b>04</b>按品类看</a><a href="#figure"><b>05</b>大网图</a><a href="#nodes"><b>06</b>各节点</a><a href="#relations"><b>07</b>和现有页面</a></nav>
+</div></div>
+<div class="wrap layout">
+<aside class="toc"><details open><summary><span class="toc-kicker">本文内容</span><span class="toc-now">当前：文首</span></summary><nav aria-label="文章目录"><a href="#rules">分活规则</a><a href="#honest">诚实说明</a><a href="#privacy">隐私</a><a href="#actions">按品类看</a><a href="#figure">大网图</a><a href="#entries">文字入口</a><a href="#nodes">各节点做什么、不做什么</a><a href="#n01">01 IPC / AI 视觉</a><a href="#n02">02 AI 眼镜</a><a href="#n03">03 AI 玩具 / 陪伴 / 伴学</a><a href="#n04">04 Agent 硬件</a><a href="#n05">05 桌宠</a><a href="#n06">06 AI 耳机</a><a href="#n07">07 录音卡 / 会议盒子</a><a href="#n08">08 智能手表 / 健康可穿戴</a><a href="#n09">09 具身智能</a><a href="#n-speaker">音箱</a><a href="#n-cloud">云端模型</a><a href="#relations">和现有分层、看说、Harness 导读的关系</a></nav></details></aside>
+<main class="article" id="article">
+<section id="rules">
+<h2>分活规则</h2>
+<ol>
+<li>分活时先看节点能力，再看此刻忙不忙，再看该不该打断。</li>
+<li>手机是常见通道，不是必经节点。大多数手机只转发，不调度，也不扛长推理和改日程。</li>
+<li>能调度的手机可以在本地决定现在能不能打断、音频走哪路；后台长任务有盒子时默认回盒子，没有盒子时可以交给云端模型。</li>
+<li>节点掉线或忙不过来，就交到下一项接得住的节点：有 AgentBox 时一般回盒子；没有盒子时，设备可以直连云端模型，不必经过手机。</li>
+<li>AgentBox 在场时是默认计算和记忆，但不是整张网成立的前提。各设备随时可以单独连云；云端模型不是有盒子且盒子接得住时的默认中枢。</li>
+</ol>
+</section>
+<section id="honest">
+<h2>诚实说明</h2>
+<p>这是整张广场的总图，也是调度要做成的关系。今天不少在售产品仍是「设备 + 手机 App」的孤岛：数据进自家 App 或厂商云，并不自动进这张网。单独能用，往往已经是这条路；入网要的是能被调度、能和别的节点交接，而不是只能在自家 App 里闭环。下面按节点角色看各品类，卡片和手册会分开写「今天实际怎么连」和「要入网还差什么」。不要把这张网当成已经量产的默认能力。</p>
+</section>
+<section id="privacy">
+<h2>隐私</h2>
+<p>有 AgentBox 时，眼镜等第一视角默认只进盒子，不外发、不分享。要分享，需要使用者打开开关，并限定时段；到时自动停。没有盒子、设备直连云端模型时，第一视角会离开本地，必须事先写清、并得到使用者同意；分享同样要开关和时段。</p>
+</section>
+<section id="actions">
+<h2>按品类看</h2>
+<p>按品类看它在网里怎么做：点图上的品类，进入现有手册。图下有同样的文字入口。</p>
+<p>看一次调度是怎么分活的：<span class="soon">即将提供</span>。</p>
+</section>
+<section id="figure">
+<h2>大网图</h2>
+<figure>
+<div class="diptych-full">
+<img src="assets/hardware-cascade/04-diptych.png" width="3200" height="2000" alt="左右两栏是同一张大网的两种状态，不是两套系统。左栏「单独使用」：IPC、手表、眼镜、录音卡、玩具、桌宠、耳机和音箱用虚线直连云端模型，不必经过手机；图内写明数据会离开本地，须写清并征得同意。右栏「联动更好」：这些设备的常见路径经通道型手机进入 AgentBox，默认计算与记忆在盒子；可调度手机可留前台；盒子接不住时虚线落到云端模型；右栏保留「仍可单独连云」。音箱只是在家出声，云端模型是备路。">
+<a class="hotspot" style="left:18.594%;top:22.000%;width:6.813%;height:5.600%" href="https://github.com/smile-xuc/bringup/tree/master/solutions/by-category/01-ipc" target="_blank" rel="noopener noreferrer" aria-label="左栏单独使用，01 IPC / AI 视觉，打开手册"></a>
+<a class="hotspot" style="left:28.344%;top:22.000%;width:6.813%;height:5.600%" href="https://github.com/smile-xuc/bringup/tree/master/solutions/by-category/08-smart-watch" target="_blank" rel="noopener noreferrer" aria-label="左栏单独使用，08 智能手表 / 健康可穿戴，打开手册"></a>
+<a class="hotspot" style="left:18.594%;top:29.600%;width:6.813%;height:5.600%" href="https://github.com/smile-xuc/bringup/tree/master/solutions/by-category/02-ai-glasses" target="_blank" rel="noopener noreferrer" aria-label="左栏单独使用，02 AI 眼镜，打开手册"></a>
+<a class="hotspot" style="left:28.344%;top:29.600%;width:6.813%;height:5.600%" href="https://github.com/smile-xuc/bringup/tree/master/solutions/by-category/07-recorder" target="_blank" rel="noopener noreferrer" aria-label="左栏单独使用，07 录音卡 / 会议盒子，打开手册"></a>
+<a class="hotspot" style="left:18.594%;top:37.200%;width:6.813%;height:5.600%" href="https://github.com/smile-xuc/bringup/tree/master/solutions/by-category/03-toys-companion" target="_blank" rel="noopener noreferrer" aria-label="左栏单独使用，03 AI 玩具 / 陪伴 / 伴学，打开手册"></a>
+<a class="hotspot" style="left:28.344%;top:37.200%;width:6.813%;height:5.600%" href="https://github.com/smile-xuc/bringup/tree/master/solutions/by-category/05-desktop-pet" target="_blank" rel="noopener noreferrer" aria-label="左栏单独使用，05 桌宠，打开手册"></a>
+<a class="hotspot" style="left:18.594%;top:44.800%;width:6.813%;height:5.600%" href="https://github.com/smile-xuc/bringup/tree/master/solutions/by-category/06-ai-earphone" target="_blank" rel="noopener noreferrer" aria-label="左栏单独使用，06 AI 耳机，打开手册"></a>
+<a class="hotspot" style="left:54.469%;top:22.000%;width:3.188%;height:5.200%" href="https://github.com/smile-xuc/bringup/tree/master/solutions/by-category/01-ipc" target="_blank" rel="noopener noreferrer" aria-label="右栏联动更好，01 IPC / AI 视觉，打开手册"></a>
+<a class="hotspot" style="left:59.344%;top:22.000%;width:3.188%;height:5.200%" href="https://github.com/smile-xuc/bringup/tree/master/solutions/by-category/08-smart-watch" target="_blank" rel="noopener noreferrer" aria-label="右栏联动更好，08 智能手表 / 健康可穿戴，打开手册"></a>
+<a class="hotspot" style="left:64.219%;top:22.000%;width:3.188%;height:5.200%" href="https://github.com/smile-xuc/bringup/tree/master/solutions/by-category/02-ai-glasses" target="_blank" rel="noopener noreferrer" aria-label="右栏联动更好，02 AI 眼镜，打开手册"></a>
+<a class="hotspot" style="left:69.094%;top:22.000%;width:3.188%;height:5.200%" href="https://github.com/smile-xuc/bringup/tree/master/solutions/by-category/07-recorder" target="_blank" rel="noopener noreferrer" aria-label="右栏联动更好，07 录音卡 / 会议盒子，打开手册"></a>
+<a class="hotspot" style="left:73.969%;top:22.000%;width:3.188%;height:5.200%" href="https://github.com/smile-xuc/bringup/tree/master/solutions/by-category/03-toys-companion" target="_blank" rel="noopener noreferrer" aria-label="右栏联动更好，03 AI 玩具 / 陪伴 / 伴学，打开手册"></a>
+<a class="hotspot" style="left:78.844%;top:22.000%;width:3.188%;height:5.200%" href="https://github.com/smile-xuc/bringup/tree/master/solutions/by-category/05-desktop-pet" target="_blank" rel="noopener noreferrer" aria-label="右栏联动更好，05 桌宠，打开手册"></a>
+<a class="hotspot" style="left:83.625%;top:22.000%;width:3.281%;height:5.200%" href="https://github.com/smile-xuc/bringup/tree/master/solutions/by-category/06-ai-earphone" target="_blank" rel="noopener noreferrer" aria-label="右栏联动更好，06 AI 耳机，打开手册"></a>
+<a class="hotspot" style="left:64.969%;top:52.600%;width:16.312%;height:10.250%" href="https://github.com/smile-xuc/bringup/tree/master/solutions/by-category/04-agent-hardware" target="_blank" rel="noopener noreferrer" aria-label="右栏联动更好，04 Agent 硬件 AgentBox，打开手册"></a>
+</div>
+<div class="diptych-stack">
+<div class="crop crop-left">
+<img src="assets/hardware-cascade/04-diptych.png" alt="左栏「单独使用」。IPC、手表、眼镜、录音卡、玩具、桌宠、耳机和音箱可以自己连云端模型，不必经过手机。图内写明：数据会离开本地，须写清并征得同意。下一段是右栏「联动更好」，其中保留「仍可单独连云」。" width="3200" height="2000">
+<a class="hotspot" style="left:31.390%;top:10.859%;width:15.309%;height:7.071%" href="https://github.com/smile-xuc/bringup/tree/master/solutions/by-category/01-ipc" target="_blank" rel="noopener noreferrer" aria-label="左栏单独使用，01 IPC / AI 视觉，打开手册"></a>
+<a class="hotspot" style="left:53.301%;top:10.859%;width:15.309%;height:7.071%" href="https://github.com/smile-xuc/bringup/tree/master/solutions/by-category/08-smart-watch" target="_blank" rel="noopener noreferrer" aria-label="左栏单独使用，08 智能手表 / 健康可穿戴，打开手册"></a>
+<a class="hotspot" style="left:31.390%;top:20.455%;width:15.309%;height:7.071%" href="https://github.com/smile-xuc/bringup/tree/master/solutions/by-category/02-ai-glasses" target="_blank" rel="noopener noreferrer" aria-label="左栏单独使用，02 AI 眼镜，打开手册"></a>
+<a class="hotspot" style="left:53.301%;top:20.455%;width:15.309%;height:7.071%" href="https://github.com/smile-xuc/bringup/tree/master/solutions/by-category/07-recorder" target="_blank" rel="noopener noreferrer" aria-label="左栏单独使用，07 录音卡 / 会议盒子，打开手册"></a>
+<a class="hotspot" style="left:31.390%;top:30.051%;width:15.309%;height:7.071%" href="https://github.com/smile-xuc/bringup/tree/master/solutions/by-category/03-toys-companion" target="_blank" rel="noopener noreferrer" aria-label="左栏单独使用，03 AI 玩具 / 陪伴 / 伴学，打开手册"></a>
+<a class="hotspot" style="left:53.301%;top:30.051%;width:15.309%;height:7.071%" href="https://github.com/smile-xuc/bringup/tree/master/solutions/by-category/05-desktop-pet" target="_blank" rel="noopener noreferrer" aria-label="左栏单独使用，05 桌宠，打开手册"></a>
+<a class="hotspot" style="left:31.390%;top:39.646%;width:15.309%;height:7.071%" href="https://github.com/smile-xuc/bringup/tree/master/solutions/by-category/06-ai-earphone" target="_blank" rel="noopener noreferrer" aria-label="左栏单独使用，06 AI 耳机，打开手册"></a>
+</div>
+<div class="crop crop-right">
+<img src="assets/hardware-cascade/04-diptych.png" alt="右栏「联动更好」。IPC、手表、眼镜、录音卡、玩具、桌宠、耳机、音箱的常见路径经通道型手机（只转发）进入 AgentBox，默认计算与记忆在盒子。可调度手机可留前台。右侧写着「仍可单独连云」。盒子接不住时虚线落到云端模型。直连云端时数据会离开本地，须写清并征得同意。" width="3200" height="2000">
+<a class="hotspot" style="left:8.076%;top:10.859%;width:7.163%;height:6.566%" href="https://github.com/smile-xuc/bringup/tree/master/solutions/by-category/01-ipc" target="_blank" rel="noopener noreferrer" aria-label="右栏联动更好，01 IPC / AI 视觉，打开手册"></a>
+<a class="hotspot" style="left:19.031%;top:10.859%;width:7.163%;height:6.566%" href="https://github.com/smile-xuc/bringup/tree/master/solutions/by-category/08-smart-watch" target="_blank" rel="noopener noreferrer" aria-label="右栏联动更好，08 智能手表 / 健康可穿戴，打开手册"></a>
+<a class="hotspot" style="left:29.986%;top:10.859%;width:7.163%;height:6.566%" href="https://github.com/smile-xuc/bringup/tree/master/solutions/by-category/02-ai-glasses" target="_blank" rel="noopener noreferrer" aria-label="右栏联动更好，02 AI 眼镜，打开手册"></a>
+<a class="hotspot" style="left:40.941%;top:10.859%;width:7.163%;height:6.566%" href="https://github.com/smile-xuc/bringup/tree/master/solutions/by-category/07-recorder" target="_blank" rel="noopener noreferrer" aria-label="右栏联动更好，07 录音卡 / 会议盒子，打开手册"></a>
+<a class="hotspot" style="left:51.896%;top:10.859%;width:7.163%;height:6.566%" href="https://github.com/smile-xuc/bringup/tree/master/solutions/by-category/03-toys-companion" target="_blank" rel="noopener noreferrer" aria-label="右栏联动更好，03 AI 玩具 / 陪伴 / 伴学，打开手册"></a>
+<a class="hotspot" style="left:62.851%;top:10.859%;width:7.163%;height:6.566%" href="https://github.com/smile-xuc/bringup/tree/master/solutions/by-category/05-desktop-pet" target="_blank" rel="noopener noreferrer" aria-label="右栏联动更好，05 桌宠，打开手册"></a>
+<a class="hotspot" style="left:73.596%;top:10.859%;width:7.374%;height:6.566%" href="https://github.com/smile-xuc/bringup/tree/master/solutions/by-category/06-ai-earphone" target="_blank" rel="noopener noreferrer" aria-label="右栏联动更好，06 AI 耳机，打开手册"></a>
+<a class="hotspot" style="left:31.671%;top:49.495%;width:36.657%;height:12.942%" href="https://github.com/smile-xuc/bringup/tree/master/solutions/by-category/04-agent-hardware" target="_blank" rel="noopener noreferrer" aria-label="右栏联动更好，04 Agent 硬件 AgentBox，打开手册"></a>
+</div>
+</div>
+<figcaption>同一张网的两种状态，不是两套系统。设备可以自己连云；联动之后，多了记忆、分活和跨设备表达。</figcaption>
+</figure>
+<div id="entries">
+<h3>文字入口</h3>
+<p>九个正式品类可以从这里进入。手册是主入口，体验中心是次入口。两种手机、音箱和云端模型在图上可见，但不是品类入口。</p>
+<ul class="entry-list">
+<li>01 IPC / AI 视觉：<a href="https://github.com/smile-xuc/bringup/tree/master/solutions/by-category/01-ipc" target="_blank" rel="noopener noreferrer">手册</a> · <a href="app/#/c/01-ipc">体验中心</a></li>
+<li>02 AI 眼镜：<a href="https://github.com/smile-xuc/bringup/tree/master/solutions/by-category/02-ai-glasses" target="_blank" rel="noopener noreferrer">手册</a> · <a href="app/#/c/02-ai-glasses">体验中心</a></li>
+<li>03 AI 玩具 / 陪伴 / 伴学：<a href="https://github.com/smile-xuc/bringup/tree/master/solutions/by-category/03-toys-companion" target="_blank" rel="noopener noreferrer">手册</a> · <a href="app/#/c/03-toys-companion">体验中心</a></li>
+<li>04 Agent 硬件：<a href="https://github.com/smile-xuc/bringup/tree/master/solutions/by-category/04-agent-hardware" target="_blank" rel="noopener noreferrer">手册</a> · <a href="app/#/c/04-agent-hardware">体验中心</a></li>
+<li>05 桌宠：<a href="https://github.com/smile-xuc/bringup/tree/master/solutions/by-category/05-desktop-pet" target="_blank" rel="noopener noreferrer">手册</a> · <a href="app/#/c/05-desktop-pet">体验中心</a></li>
+<li>06 AI 耳机：<a href="https://github.com/smile-xuc/bringup/tree/master/solutions/by-category/06-ai-earphone" target="_blank" rel="noopener noreferrer">手册</a> · <a href="app/#/c/06-ai-earphone">体验中心</a></li>
+<li>07 录音卡 / 会议盒子：<a href="https://github.com/smile-xuc/bringup/tree/master/solutions/by-category/07-recorder" target="_blank" rel="noopener noreferrer">手册</a> · <a href="app/#/c/07-recorder">体验中心</a></li>
+<li>08 智能手表 / 健康可穿戴：<a href="https://github.com/smile-xuc/bringup/tree/master/solutions/by-category/08-smart-watch" target="_blank" rel="noopener noreferrer">手册</a> · <a href="app/#/c/08-smart-watch">体验中心</a></li>
+<li>09 具身智能：<a href="https://github.com/smile-xuc/bringup/tree/master/solutions/by-category/09-embodied" target="_blank" rel="noopener noreferrer">手册</a> · <a href="app/#/c/09-embodied">体验中心</a></li>
+</ul>
+</div>
+</section>
+<section id="nodes">
+<h2>各节点在这张网里做什么、不做什么</h2>
+<p>每件都可以单独用；下面「要入网还差什么」写的是联动之后多出来的能力，不是说离开盒子就不能用。</p>
+<section id="n01">
+<h3>01 IPC / AI 视觉</h3>
+<p class="entry-links"><a href="https://github.com/smile-xuc/bringup/tree/master/solutions/by-category/01-ipc" target="_blank" rel="noopener noreferrer">手册</a> · <a href="app/#/c/01-ipc">体验中心</a></p>
+<p>做：贡献现场，把事件、画面和告警送进网。也可以单独看现场、收告警。</p>
+<p>不做：长推理、改日程、跨设备调度。</p>
+<p>今天实际怎么连：多数是摄像机加手机或云端 App，在品类里闭环。</p>
+<p>要入网还差什么：事件要能送给调度者。有盒子时由盒子决定少打扰还是通知，再驱动耳机、桌宠或其他出口；没有盒子时，理解可以走云端模型，只是跨设备表达会变薄。</p>
+</section>
+<section id="n02">
+<h3>02 AI 眼镜</h3>
+<p class="entry-links"><a href="https://github.com/smile-xuc/bringup/tree/master/solutions/by-category/02-ai-glasses" target="_blank" rel="noopener noreferrer">手册</a> · <a href="app/#/c/02-ai-glasses">体验中心</a></p>
+<p>做：取景，以及镜腿或波导上的轻提示。没有盒子时，也可以单独连云端模型做理解和播报。</p>
+<p>不做：长推理、改日程。有盒子时，第一视角默认只进盒子。</p>
+<p>今天实际怎么连：不少产品由手机 App 做理解和播报。</p>
+<p>要入网还差什么：通道型手机只传画面和指令；有盒子时，理解和检索在盒子。分享必须有开关和时段。直连云端时，必须写清数据已离开本地。</p>
+</section>
+<section id="n03">
+<h3>03 AI 玩具 / 陪伴 / 伴学</h3>
+<p class="entry-links"><a href="https://github.com/smile-xuc/bringup/tree/master/solutions/by-category/03-toys-companion" target="_blank" rel="noopener noreferrer">手册</a> · <a href="app/#/c/03-toys-companion">体验中心</a></p>
+<p>做：近场陪伴和表达，收集学情或轻交互。可以单独玩、单独问。</p>
+<p>不做：家庭级调度和长任务。有盒子时，儿童相关数据默认留在盒子，外发同样要开关和时段。</p>
+<p>今天实际怎么连：多是玩具加手机 App。</p>
+<p>要入网还差什么：可作为近场入口或表达节点；重活有盒子时回盒子，没有盒子时可以走云端，但家庭记忆会变薄。</p>
+</section>
+<section id="n04">
+<h3>04 Agent 硬件</h3>
+<p class="entry-links"><a href="https://github.com/smile-xuc/bringup/tree/master/solutions/by-category/04-agent-hardware" target="_blank" rel="noopener noreferrer">手册</a> · <a href="app/#/c/04-agent-hardware">体验中心</a></p>
+<p>做：有 AgentBox 时，它是默认计算和记忆节点，通常落在桌面盒子或家庭中枢。前台调度和后台任务默认在这里完成。</p>
+<p>不做：不替代眼镜取景、手表传感、耳机出声。没有盒子时，整张网仍然成立，各节点可直连云端模型单独使用，只是记忆和跨设备联动会变薄。口袋助手若本身能做前台调度，按可调度节点处理，不把 04 里每一款都写成已经是网上的默认中枢。</p>
+<p>今天实际怎么连：现货能力厚度不一，有的还是单机入口。</p>
+<p>要入网还差什么：真正接住其他节点的转发、失败移交和记忆边界。</p>
+</section>
+<section id="n05">
+<h3>05 桌宠</h3>
+<p class="entry-links"><a href="https://github.com/smile-xuc/bringup/tree/master/solutions/by-category/05-desktop-pet" target="_blank" rel="noopener noreferrer">手册</a> · <a href="app/#/c/05-desktop-pet">体验中心</a></p>
+<p>做：把状态变成能看懂的反馈，例如表情、动作、短日记。也可以单独互动。</p>
+<p>不做：长推理和改日程。</p>
+<p>今天实际怎么连：多为单品语音和动作。</p>
+<p>要入网还差什么：有盒子时，由盒子决定少打扰还是安抚，再驱动桌宠。没有盒子时，桌宠仍可单独用，但不默认由云端模型来协调全家的表达。</p>
+</section>
+<section id="n06">
+<h3>06 AI 耳机</h3>
+<p class="entry-links"><a href="https://github.com/smile-xuc/bringup/tree/master/solutions/by-category/06-ai-earphone" target="_blank" rel="noopener noreferrer">手册</a> · <a href="app/#/c/06-ai-earphone">体验中心</a></p>
+<p>做：听和说。只在调度者认为该开口时回一句。也可以单独做同传或问答。</p>
+<p>不做：自己扛长任务或改日程。</p>
+<p>今天实际怎么连：不少同传或助理逻辑在手机 App 里。</p>
+<p>要入网还差什么：通道型手机只提供音频通路；说不说、说什么由调度者决定。有盒子时调度者是盒子，没有盒子时可以是云端模型或留下前台的可调度手机。</p>
+</section>
+<section id="n07">
+<h3>07 录音卡 / 会议盒子</h3>
+<p class="entry-links"><a href="https://github.com/smile-xuc/bringup/tree/master/solutions/by-category/07-recorder" target="_blank" rel="noopener noreferrer">手册</a> · <a href="app/#/c/07-recorder">体验中心</a></p>
+<p>做：采集讨论，把转写和原句证据交给能办事的节点。也可以单独出纪要。</p>
+<p>不做：默认不在卡上做长篇编排。</p>
+<p>今天实际怎么连：常见路径是卡加手机 App，在品类内出纪要。</p>
+<p>要入网还差什么：像「下午三点前整理纪要」这类任务，有盒子时由 AgentBox 确认意图并在后台做完；没有盒子时可以由云端模型来做整理。卡或耳机只负责采和必要时播报。</p>
+</section>
+<section id="n08">
+<h3>08 智能手表 / 健康可穿戴</h3>
+<p class="entry-links"><a href="https://github.com/smile-xuc/bringup/tree/master/solutions/by-category/08-smart-watch" target="_blank" rel="noopener noreferrer">手册</a> · <a href="app/#/c/08-smart-watch">体验中心</a></p>
+<p>做：心率、睡眠、压力等身体信号；本地红线可以先震动。也可以单独看健康数据。</p>
+<p>不做：长推理和家庭调度。</p>
+<p>今天实际怎么连：多数经手机健康 App。</p>
+<p>要入网还差什么：数据经通道型手机送给调度者。有盒子时由盒子决定少打扰还是安抚，再驱动桌宠等表达节点；没有盒子时，理解可以走云端，跨设备安抚会变薄。</p>
+</section>
+<section id="n09">
+<h3>09 具身智能</h3>
+<p class="entry-links"><a href="https://github.com/smile-xuc/bringup/tree/master/solutions/by-category/09-embodied" target="_blank" rel="noopener noreferrer">手册</a> · <a href="app/#/c/09-embodied">体验中心</a></p>
+<p>做：在安全门之内执行动作。也可以单独接受本机或配套 App 的指令。</p>
+<p>不做：不充当全家的日程和记忆中枢。规划可以厚，但它仍是网上一个可执行节点。</p>
+<p>今天实际怎么连：多为本体加配套 App 或工控上位机。</p>
+<p>要入网还差什么：有盒子时受盒子调度；掉线或超权就停，不把调度权从盒子抢走。没有盒子时仍可单独工作，但不自动成为全家中枢。</p>
+</section>
+<section id="n-speaker">
+<h3>音箱（节点角色，不是正式品类）</h3>
+<p>做：在家出声，也可承担很薄的问答。厚度常常只到 L1。可以单独听、单独问。</p>
+<p>不做：默认计算和记忆。</p>
+<p>说明：语音能力今天写在玩具、耳机、Agent 硬件等品类里，广场没有「音箱」这一项顶级品类。本页只把它画成角色，不宣布第十类。</p>
+</section>
+<section id="n-cloud">
+<h3>云端模型（备路，不是品类）</h3>
+<p>做：没有 AgentBox，或盒子接不住时，承接理解和短任务，让各硬件仍然能单独使用。</p>
+<p>不做：有盒子且盒子接得住时，不当默认中枢，也不冒充盒子里的家庭记忆。</p>
+<p>说明：今天很多产品已经连的是厂商云或手机 App 背后的模型，那是孤岛里的单独能用，不等于已经入网。入网后的云端模型要能被调度规则看见：为什么落到它、数据是否离开本地。</p>
+</section>
+</section>
+<section id="relations">
+<h2>和现有分层、看说、Harness 导读的关系</h2>
+<section id="rel-layers">
+<h3>L1 / L2 / L3</h3>
+<p>厚度是节点上的，不是品类标签。同一副眼镜可以只是薄入口（L1），盒子才是带 Harness 的 L2；没有盒子时，云端模型可以先接住理解，厚度和记忆边界与盒子不同。</p>
+<p><a href="https://github.com/smile-xuc/bringup/blob/master/README.md#ai-硬件方案分层">AI 硬件方案分层</a> · <a href="voice-agent-runtime.html">同一句话，三种厚度：语音硬件后面到底差在哪</a></p>
+</section>
+<section id="rel-carry">
+<h3>随身入口派活给 Agent</h3>
+<p>这是这张网在收费场景里的一个切面：对眼镜、耳机、录音卡说一句话，后台把事办完再推回。大网页讲拓扑和规则。本页不展开 13 个付费锚点。</p>
+</section>
+<section id="rel-session">
+<h3>看说</h3>
+<p>看说是一条浏览器会话里的前台对话，加上可选的后台监视和到点提醒。完整的桌面后台委托，仍要在 macOS 上运行 Qwen-Live-Harness。它不是这张多设备大网。本页和调度回放讲跨节点分活；看说页保持单会话体验。两边互链，互不替代。</p>
+<p>调度回放：<span class="soon">即将提供</span>。<a href="app/#/session">打开看说体验</a></p>
+</section>
+<section id="rel-harness">
+<h3><a href="https://github.com/smile-xuc/bringup/blob/master/solutions/by-solution/11-qwen-live-harness.md" target="_blank" rel="noopener noreferrer">Qwen-Live-Harness 导读</a></h3>
+<p>值得借鉴的是：前台实时会话、后台任务委托、审批、主动监视，这几件事要分开。它本身是 macOS 12+ 桌面宿主，围绕云端 Qwen Omni Realtime，再把活交给编码 agent；需要 DashScope 和网络，不跑本地权重，也不接外部硬件节点。不要把它当成这张多硬件大网，也不要 fork 它来做整网方案。本页的「云端模型」是分活备路，不是把 Qwen-Live-Harness 整套搬进来。</p>
+</section>
+</section>
+</main>
+</div>
+<footer><div class="wrap">Bringup · <a href="index.html">广场首页</a> · <a href="app/#/lab">能力实验室</a></div></footer>
+<script>
+(function(){
+  var toc=document.querySelector(".toc");
+  var tocDetails=toc.querySelector("details");
+  var tocNow=toc.querySelector(".toc-now");
+  var tocLinks=Array.prototype.slice.call(toc.querySelectorAll("nav a"));
+  var narrowQ=window.matchMedia("(max-width:850px)");
+  var prog=document.getElementById("progress");
+  var secs=tocLinks.map(function(a){
+    var el=document.querySelector(a.getAttribute("href"));
+    return el?{el:el,a:a}:null;
+  }).filter(Boolean);
+  function collapsedTocHeight(){
+    var summary=tocDetails.querySelector("summary");
+    if(!tocDetails.open) return toc.getBoundingClientRect().height;
+    var cs=getComputedStyle(toc);
+    return summary.getBoundingClientRect().height+(parseFloat(cs.borderTopWidth)||0)+(parseFloat(cs.borderBottomWidth)||0);
+  }
+  function syncTocOffset(){
+    if(!narrowQ.matches){
+      document.documentElement.style.removeProperty("--toc-scroll");
+      return;
+    }
+    document.documentElement.style.setProperty("--toc-scroll",Math.ceil(collapsedTocHeight()+28)+"px");
+  }
+  function syncTocMode(){
+    if(narrowQ.matches) tocDetails.removeAttribute("open");
+    else tocDetails.setAttribute("open","");
+    syncTocOffset();
+  }
+  syncTocMode();
+  if(narrowQ.addEventListener) narrowQ.addEventListener("change",syncTocMode);
+  tocLinks.forEach(function(a){
+    a.addEventListener("click",function(){if(narrowQ.matches) tocDetails.removeAttribute("open");});
+  });
+  function spy(){
+    var line=narrowQ.matches?(parseFloat(getComputedStyle(document.querySelector(".article section")).scrollMarginTop)||80)+8:120;
+    var cur=null,i;
+    for(i=0;i<secs.length;i++){
+      if(secs[i].el.getBoundingClientRect().top<=line) cur=secs[i];
+    }
+    var doc=document.documentElement;
+    if(secs.length&&doc.scrollTop+doc.clientHeight>=doc.scrollHeight-4) cur=secs[secs.length-1];
+    tocLinks.forEach(function(a){
+      var on=cur&&a===cur.a;
+      a.classList.toggle("on",!!on);
+      if(on) a.setAttribute("aria-current","location");
+      else a.removeAttribute("aria-current");
+    });
+    if(tocNow) tocNow.textContent=cur?("当前："+cur.a.textContent):"当前：文首";
+  }
+  function onScroll(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    prog.style.width=(max>0?h.scrollTop/max*100:0)+"%";
+    spy();
+  }
+  tocDetails.addEventListener("toggle",function(){syncTocOffset();spy();});
+  window.addEventListener("scroll",onScroll,{passive:true});
+  window.addEventListener("resize",function(){syncTocOffset();onScroll();});
+  onScroll();
+})();
+</script>
+</body>
+</html>
