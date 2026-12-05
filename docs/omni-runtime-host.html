@@ -29,8 +29,8 @@ h1,h2,h3,h4,p,figure{margin:0}
 .site-header{position:sticky;top:0;z-index:40;background:#fafaf8ed;backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
 .header-inner{height:76px;display:flex;justify-content:space-between;align-items:center;gap:20px}
 .brand{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
-.brand-mark{display:grid;place-items:center;width:31px;height:31px;background:var(--ink);color:white;border-radius:9px}
-.brand-mark svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.brand-mark{display:block;width:31px;height:31px;flex:none}
+.brand-mark img{display:block;width:31px;height:31px}
 .brand-name{font-size:20px;font-weight:720;letter-spacing:-.06em}
 .brand-suffix{font:10px var(--mono);letter-spacing:.02em;color:var(--muted);padding-left:4px}
 .header-links{display:flex;gap:26px;align-items:center;font-size:13px;color:var(--muted)}
@@ -161,7 +161,7 @@ td:first-child{color:var(--ink)}
 <a class="skip-link" href="#article">跳到正文</a>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="./" aria-label="Bringup 首页"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="3"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/><path d="M10 10h4v4h-4z"/></svg></span><span class="brand-name">Bringup<span class="brand-suffix">SQUARE</span></span></a>
+    <a class="brand" href="./" aria-label="Bringup 首页"><span class="brand-mark" aria-hidden="true"><img src="app/icons/icon-192.png" alt="" width="31" height="31"></span><span class="brand-name">Bringup<span class="brand-suffix">SQUARE</span></span></a>
     <nav class="header-links" aria-label="网站导航"><a href="./" data-home-link>← 返回首页</a><a class="github" href="https://github.com/smile-xuc/bringup">GitHub ↗</a></nav>
   </div>
 </header>

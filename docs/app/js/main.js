@@ -53,7 +53,7 @@ function renderError(error) {
   const missing = error instanceof DataMissing;
   document.title = 'Bringup · 数据不可用';
   mountPage(view, html`
-    <header class="app-top"><a class="wordmark" href="#/"><span class="brandmark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Bringup</a></header>
+    <header class="app-top"><a class="wordmark" href="#/"><span class="brandmark" aria-hidden="true"><img src="icons/icon-192.png" alt="" width="21" height="21"></span>Bringup</a></header>
     <section class="intro"><h1>方案数据暂时不可用</h1>
       <p>${missing ? '这个页面的数据在部署时生成，这次没有找到。' : '加载数据时出错。'}稍后刷新再试；Key 设置不受影响，可以在「我的」里查看。</p></section>
     <a class="secondary-action" href="#/me">查看本机设置与历史</a>
