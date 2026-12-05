@@ -5,7 +5,7 @@
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   var menuButton = document.querySelector('[data-menu-toggle]');
-  var mobileNav = document.getElementById('mobile-nav');
+  var mobileNav = document.getElementById('site-nav');
   function closeMenu(returnFocus) {
     if (!menuButton || !mobileNav) return;
     mobileNav.classList.remove('is-open');
@@ -27,7 +27,7 @@
       if (e.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') closeMenu(true);
     });
     document.addEventListener('click', function (e) {
-      if (!e.target.closest('.site-header') && !e.target.closest('#mobile-nav')) closeMenu(false);
+      if (!e.target.closest('.site-header') && !e.target.closest('#site-nav')) closeMenu(false);
     });
     var wide = window.matchMedia('(min-width: 1000px)');
     if (wide.addEventListener) wide.addEventListener('change', function () { closeMenu(false); });
@@ -67,7 +67,7 @@
     });
   });
 
-  document.querySelectorAll('[data-copy]').forEach(function (btn) {
+  document.querySelectorAll('[data-copy]:not([data-copy-command])').forEach(function (btn) {
     btn.addEventListener('click', async function () {
       var text = btn.getAttribute('data-copy') || '';
       var label = btn.querySelector('.cmd-c');
@@ -103,4 +103,28 @@
       }
     });
   });
+
+  var copyCommand = document.querySelector('[data-copy-command]');
+  var copyStatus = document.getElementById('copy-status');
+  var cloneCommand = document.getElementById('clone-command');
+  if (copyCommand && copyStatus && cloneCommand) {
+    copyCommand.addEventListener('click', async function () {
+      var command = cloneCommand.textContent.trim();
+      try {
+        if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error('clipboard unavailable');
+        await navigator.clipboard.writeText(command);
+        copyStatus.textContent = '已复制，可以在终端中粘贴。';
+      } catch (error) {
+        copyStatus.textContent = '暂时无法自动复制，请手动复制上方命令。';
+        cloneCommand.focus();
+        var selection = window.getSelection();
+        if (selection) {
+          var range = document.createRange();
+          range.selectNodeContents(cloneCommand);
+          selection.removeAllRanges();
+          selection.addRange(range);
+        }
+      }
+    });
+  }
 })();
