@@ -15,6 +15,7 @@
 
 ### 修复
 
+- 将站点 logo 与 favicon 改为透明底，并补上根路径 favicon.ico 与 kv-cache-quantization 页的图标链接
 - 更换 Bringup 项目 logo 与 favicon（站点图标、体验中心品牌标，以及广场 / 开源雷达 / omni-runtime-host 顶栏标）
 - 按新正文对齐 HFE 原理长文（[docs/hfe.html](./docs/hfe.html)），标题去掉「看懂」，并同步首页深度原理卡片标题
 - 看说体验打开摄像头或屏幕后，状态改为实时通话会持续发送这一路画面。「按住说话」仍是单次提问。体验中心的页面和脚本改为向服务器重新校验，避免刚发布的版本被浏览器旧缓存挡住
