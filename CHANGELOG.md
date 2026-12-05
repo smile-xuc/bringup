@@ -19,6 +19,7 @@
 
 ### 新增
 
+- 改版广场首页（[docs/index.html](./docs/index.html)）：悬浮胶囊顶栏、两句式标题、短中文小节标签、首屏单一主操作「打开体验中心」，动手验证旁可复制的三步上手，以及在「04 深度原理」阅读卡片区加入《人类第一次考试》（HFE）入口
 - 新增 HFE 原理长文（[docs/hfe.html](./docs/hfe.html)）：用 544 道基础题说明可靠性下限评测怎样选题、成套出变体、按 family pass⁴ 计分
 - 新增方案导读 `solutions/by-solution/13-enabling-platforms.md`：开发板 + Agent 平台这类造 AI 硬件的使能层，工作示例为灵机一动 Agent 平台 2.0 + LJWB130 开发板（参数为招募稿口径），并写入开发者平台公开入口与登录页口径
 - 新增 LifeVal 原理长文（[docs/lifeval.html](./docs/lifeval.html)）：用 169 件日常琐事说明这套评测考什么、谁写评分表、怎样按实际结果判卷
