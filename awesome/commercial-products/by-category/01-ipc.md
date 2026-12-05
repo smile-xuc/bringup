@@ -92,12 +92,12 @@
 
 ### Wyze Duo Cam Doorbell（Wyze）
 
-- **上市状态**：在售（美国官方商店，查证 2026-09-30）
+- **上市状态**：在售（美国官方商店，查证 2026-12-05）
 - **官网/渠道**：<https://www.wyze.com/products/wyze-duo-cam-doorbell>；订阅 <https://www.wyze.com/products/cam-unlimited-pro>
 - **形态**：电池供电双摄可视门铃。商品描述写人和包裹两个画面、2K、本地存储、双向对讲。规格写 microSD 最大 256 GB（exFAT）
 - **定价**：
   - 首发价：待核实
-  - 现价：$119.98 USD · 美国 · [官方商店](https://www.wyze.com/products/wyze-duo-cam-doorbell) · 查证 2026-09-30。加电池款 $138.98 USD（同页划线 $142.97 USD）
+  - 现价：可售 Black / Silver 单机 `WVDB-DUO-BL` / `WVDB-DUO-SV2` **US$119.98**（$119.98 USD）；Black / Silver 加电池 `PVB-DCDBBL-BAT` / `PVB-DCDBAG-BAT` US$138.98（$138.98 USD），对比价 US$142.97（$142.97 USD）· 美国 · [商品页](https://www.wyze.com/products/wyze-duo-cam-doorbell) · [店面 JSON](https://www.wyze.com/products/wyze-duo-cam-doorbell.js) · 查证 2026-12-05。店面 JSON sha256 `9fd34a00f352ae9f0630d62453e424d40ad72622cefe14e38cd0dcb7ea94e1dd`：四个 SKU available 均为 true。单机 `WVDB-DUO-BL`、`WVDB-DUO-SV2` 的 price 与 compare_at_price 均为 11998；compare_at 等于现价，不要写成划线对比价或 Regular，也不要把 US$119.98 写成促销价或已核 MSRP。加电池 `PVB-DCDBBL-BAT`、`PVB-DCDBAG-BAT` 的 price 为 13898、compare_at_price 为 14297；对比价取 compare_at_price，不是已核 MSRP。12 月 1 日店面促销价（单机 US$99.98 / US$89.98，加电池 US$119.98 / US$109.98）已过时，不得再写成现价。银色现已有货，不得再标缺货
   - MSRP：待核实
   - 订阅：Cam Unlimited Pro $19.99 USD/月或 $199.99 USD/年，覆盖全部摄像头；含最多 60 天云录像、Descriptive Alerts、AI Video Search · [订阅页](https://www.wyze.com/products/cam-unlimited-pro) · 查证 2026-09-30
 - **目标市场**：家用门铃与包裹看护
@@ -108,7 +108,7 @@
 - **商业模式**：硬件销售 + Cam Unlimited Pro 订阅
 - **另见**：[公开案例](../../../solutions/by-category/01-ipc/04-cases.md)
 
-> 来源：[Wyze Duo Cam Doorbell 商品页](https://www.wyze.com/products/wyze-duo-cam-doorbell) · [Cam Unlimited Pro](https://www.wyze.com/products/cam-unlimited-pro)（均查证 2026-09-30）
+> 来源：[Wyze Duo Cam Doorbell 商品页](https://www.wyze.com/products/wyze-duo-cam-doorbell) · [店面 JSON](https://www.wyze.com/products/wyze-duo-cam-doorbell.js)（查证 2026-12-05）· [Cam Unlimited Pro](https://www.wyze.com/products/cam-unlimited-pro)（查证 2026-09-30）
 
 ---
 
