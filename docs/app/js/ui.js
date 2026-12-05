@@ -79,7 +79,7 @@ const PATHS = {
 };
 export const icon = (name, cls = '') =>
   raw(`<svg class="icon ${cls}" viewBox="0 0 24 24" aria-hidden="true">${PATHS[name] || PATHS.info}</svg>`);
-export const brandmark = raw('<span class="brandmark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>');
+export const brandmark = raw('<span class="brandmark" aria-hidden="true"><img src="icons/icon-192.png" alt="" width="21" height="21"></span>');
 
 // 与 demo_kit.fmt_cny 同一口径：≥ 0.01 元保留 3 位小数，更小的保留 2 位有效数字；区间写成「下限–上限」
 export function fmtCny(v) {

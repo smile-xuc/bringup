@@ -18,7 +18,8 @@ button{font:inherit;cursor:pointer}
 .site-header{position:sticky;top:0;z-index:40;background:#fafaf8f0;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
 .header-inner{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:10px}
 .brand{display:inline-flex;align-items:center;gap:10px;font-weight:720;font-size:19px;letter-spacing:-.04em}
-.brand-mark{display:grid;place-items:center;width:30px;height:30px;background:var(--ink);color:#fff;border-radius:8px;font:600 12px var(--mono)}
+.brand-mark{display:block;width:30px;height:30px;flex:none}
+.brand-mark img{display:block;width:30px;height:30px}
 .brand-badge{font:500 10px var(--mono);letter-spacing:.08em;color:var(--blue);background:var(--blue-soft);padding:3px 8px;border-radius:999px}
 .top-nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
 .top-nav a:hover{color:var(--blue)}
@@ -75,7 +76,7 @@ button{font:inherit;cursor:pointer}
 <body>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">BU</span><span>Bringup</span><span class="brand-badge">OPEN SOURCE RADAR</span></a>
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><img src="app/icons/icon-192.png" alt="" width="30" height="30"></span><span>Bringup</span><span class="brand-badge">OPEN SOURCE RADAR</span></a>
     <nav class="top-nav" aria-label="页面导航">
       <a href="./">← 返回广场首页</a>
       <a href="app/">在线体验中心</a>
