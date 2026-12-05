@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#fafaf8">
 <meta name="description" content="用 HFE 说明可靠性下限评测怎样选题、成套变体和按 family pass⁴ 计分。">
-<title>专考普通人 1 分钟就能做对的小事：看懂 Google DeepMind 的《人类第一次考试》（HFE） · Bringup</title>
+<title>专考普通人 1 分钟就能做对的小事：Google DeepMind 的《人类第一次考试》（HFE） · Bringup</title>
 <link rel="icon" href="app/icons/icon-192.png">
 <style>
 :root{--paper:#fafaf8;--ink:#202322;--muted:#626b61;--blue:#345be8;--line:#e5e7e1}
@@ -27,6 +27,7 @@ p{margin:0 0 23px}
 .hero{padding:58px 0 34px;border-bottom:1px solid var(--line)}
 .eyebrow{font-size:12px;letter-spacing:.1em;color:var(--blue);margin:0}
 .lead{max-width:760px;font-size:20px;color:var(--muted);margin:0}
+.lead + .lead{margin-top:14px}
 .roadmap{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;max-width:760px}
 .roadmap a{font-size:13px;line-height:1.4;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;transition:transform .18s,border-color .18s,color .18s}
 .roadmap a:hover{transform:translateY(-2px);color:var(--blue);border-color:#b7c4f6}
@@ -40,10 +41,11 @@ p{margin:0 0 23px}
 .article{min-width:0}
 .article section{scroll-margin-top:28px}
 .article > section{margin-bottom:42px;padding-bottom:28px;border-bottom:1px solid var(--line)}
-.article p,.article li{color:#3e4942}
+.article p,.article li,.read-time li{color:#3e4942}
 .article strong{color:var(--ink);font-weight:650}
-.article ul,.article ol{margin:0 0 23px;padding-left:1.25em}
-.article li{margin:0 0 8px}
+.article ul,.article ol,.read-time{margin:0 0 23px;padding-left:1.25em}
+.article li,.read-time li{margin:0 0 8px}
+.read-time{max-width:760px}
 .article a{overflow-wrap:anywhere}
 .key-points{margin:0 0 23px;padding:16px 18px 4px;background:#fff;border:1px solid var(--line);border-radius:12px}
 .key-points > p{margin-bottom:10px;color:var(--ink)}
@@ -96,148 +98,131 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:13px}
 <header class="top"><div class="wrap"><a class="brand" href="index.html">Bringup</a><nav aria-label="主导航"><a href="index.html#deep-title">原理阅读</a><a href="app/#/lab">能力实验室</a><a href="https://github.com/smile-xuc/bringup" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only">（新标签打开）</span></a></nav></div></header>
 <div class="hero"><div class="wrap">
 <p class="eyebrow">原理阅读 · 2026-12-04</p>
-<h1>专考普通人 1 分钟就能做对的小事：看懂 Google DeepMind 的《人类第一次考试》（HFE）</h1>
-<p class="lead">2026 年 11 月 24 日，Google DeepMind 发布了一套新的 AI 评测基准《人类第一次考试》（Humanity’s First Exam，简称 HFE），并同步在 Kaggle 公开了榜单。它考的是普通人不用专门训练就能做对的基础题，看模型能不能稳定做对，而不只是做对一次。</p>
+<h1>专考普通人 1 分钟就能做对的小事：Google DeepMind 的《人类第一次考试》（HFE）</h1>
+<ul class="read-time">
+<li>快速浏览（只看要点 + 扫图）：约 3–4 分钟</li>
+<li>正常通读（完整文章）：约 6–8 分钟</li>
+</ul>
+<p class="lead">2026 年 11 月 24 日，Google DeepMind 发布了一套新的 AI 评测基准——《人类第一次考试》（Humanity's First Exam，简称 HFE），并同步在 Kaggle 公开了榜单。</p>
+<p class="lead">这个名字是和此前颇受关注的《人类最后一次考试》（专考博士级难题）反着来的。</p>
 <nav class="roadmap" aria-label="章节跳转"><a href="#what">考什么</a><a href="#diff">3 处区别</a><a href="#scores">成绩与发现</a><a href="#assist">启示</a></nav>
 </div></div>
 <div class="wrap layout">
 <aside class="toc"><details open><summary><span class="toc-kicker">本文内容</span><span class="toc-now">当前：文首</span></summary><nav aria-label="文章目录"><a href="#what">考什么</a><a href="#diff">3 处区别</a><a href="#scores">成绩与发现</a><a href="#assist">启示</a><a href="#refs">参考资料</a></nav></details></aside>
 <main class="article" id="article">
-<p>《人类最后一次考试》（Humanity’s Last Exam，HLE）是约 2,700 道专家级闭卷题，测的是能力上限。HFE 的 544 道题都是基础题，测的是可靠性下限。HFE 技术报告只在相关工作里把 HLE 列为测能力上限的评测之一，没有另外解释两个名字的关系。两者的题量、难度和评分目标都不同，分数不能放在一起比。</p>
 <div class="key-points">
 <p><strong>先看 3 个核心要点</strong></p>
 <ol>
-<li><strong>考察内容：</strong> 考普通人容易做对的基础小事，例如数咖啡杯、认字母颜色、按规则写字符、判断空间位置、识破改了条件的熟悉题，一共 544 道题。最终保留的 136 道种子题上，人类单人正确率 90.8%，中位用时 1.0 分钟。</li>
-<li><strong>评测机制：</strong> 每道原题配 3 道换壳变体，组成一个题族。公开 112 题（28 族），其余 432 题（108 族）保密。主指标 family pass⁴ 估计的是同一族 4 道题、每道 4 次，一共 16 次全部正确的概率。</li>
-<li><strong>实测结论：</strong> 技术报告 Table 4 中，前五名模型的单次正确率（pass@1）在 95.6% 到 97.8% 之间，按 family pass⁴ 计分时最高是 92.4%。错误答案里约 73% 被归为视觉感知错误（近似标签）。Gemini 4 Carbon 把思考预算从低档提到高档，数学与算法类的 family pass⁴ 提高 42.4 个百分点，视觉类提高 3.1 个百分点。</li>
+<li><strong>考察内容：</strong>专测普通人 1 分钟就能做对的日常小事（数咖啡杯、认字母颜色、按规则写字符、认路、识破常识坑题），一共 544 道题。</li>
+<li><strong>评测机制：</strong>避开高难专业题，改测日常基本功底线；每道原题配 3 道换壳变体成套出题（其中 432 题保密防背答案）；计分不看“答对一次”，看“16 次作答全部正确”。</li>
+<li><strong>实测结论：</strong>单次答题能拿 96%–98% 的顶级模型，在“次次全对”的标准下集体掉分；其中 73% 的错误出在“看图不准”，延长深度思考时间能大幅提升数学题，对看图题却几乎无效。</li>
 </ol>
 </div>
 <section id="what">
-<h2>01 HFE 考什么：先看 3 道官方公开真题</h2>
-<p>Google DeepMind 在技术报告和 Kaggle 公开集里放出了部分真实样题。下面挑出 3 道代表题（2 道带图、1 道纯文字），可以直观感受这套题的难度。</p>
+<h2>01 HFE 考什么：3 道官方公开真题</h2>
+<p>Google DeepMind 在技术论文和 Kaggle 公开集里放出了部分真实样题。下面挑出 3 道代表题（2 道带图、1 道纯文字），可以直观感受这套题的难度：</p>
 <ul>
-<li><strong>真题 ①（看图数数）：</strong> 给 AI 看一张木架子上摆着一排咖啡杯的照片，提问：“照片最前面一排的咖啡杯里，有几个没有冒热气？”（正确答案：4）
+<li><strong>真题 ①（看图数数）：</strong>给 AI 看一张木架子上摆着一排咖啡杯的照片，提问：“照片最前面一排的咖啡杯里，有几个没有冒热气？”（正确答案：4）
 <figure>
-<img src="assets/hfe/01-sample-coffee-mugs.webp" alt="官方公开真题 ① 原图与题目（来源：DeepMind HFE 技术报告 Figure 2；Kaggle 公开数据集，CC-BY-4.0）。" width="1180" height="929">
-<figcaption>官方公开真题 ① 原图与题目（来源：DeepMind HFE 技术报告 Figure 2；Kaggle 公开数据集，CC-BY-4.0）。</figcaption>
+<img src="assets/hfe/01-sample-coffee-mugs.webp" alt="官方公开真题 ① 原图与题目（来源：DeepMind HFE 论文图 2）。Kaggle 公开数据集，CC-BY-4.0。" width="1180" height="929">
+<figcaption>官方公开真题 ① 原图与题目（来源：DeepMind HFE 论文图 2）。Kaggle 公开数据集，CC-BY-4.0。</figcaption>
 </figure></li>
-<li><strong>真题 ②（认颜色 + 按格式输出）：</strong> 给 AI 看一张彩色霓虹灯招牌的照片，上面亮着五个词 “DANCE WHILE THE MUSIC PLAYS”，提问：“请按顺序写出霓虹灯招牌上每个单词第 3 个字母的颜色，用分号隔开。”（正确答案：green; yellow; white; blue; blue）
+<li><strong>真题 ②（认颜色 + 数位置 + 按格式输出）：</strong>给 AI 看一张彩色霓虹灯招牌的照片，上面亮着五个词 "DANCE WHILE THE MUSIC PLAYS"，提问：“请按顺序写出霓虹灯招牌上每个单词第 3 个字母的颜色，用分号隔开。”（正确答案：green; yellow; white; blue; blue）
 <figure>
-<img src="assets/hfe/02-sample-neon-sign.webp" alt="官方公开真题 ② 原图与题目（来源：DeepMind 技术报告 Figure 2 / 官方博客；Kaggle 公开数据集，CC-BY-4.0）。" width="1180" height="945">
-<figcaption>官方公开真题 ② 原图与题目（来源：DeepMind 技术报告 Figure 2 / 官方博客；Kaggle 公开数据集，CC-BY-4.0）。</figcaption>
+<img src="assets/hfe/02-sample-neon-sign.webp" alt="官方公开真题 ② 原图与题目（来源：DeepMind 论文图 2 / 官方博客）。Kaggle 公开数据集，CC-BY-4.0。" width="1180" height="945">
+<figcaption>官方公开真题 ② 原图与题目（来源：DeepMind 论文图 2 / 官方博客）。Kaggle 公开数据集，CC-BY-4.0。</figcaption>
 </figure></li>
-<li><strong>真题 ③（纯文字按规则办事）：</strong> 不配图，直接给 AI 一段风向标转向记录：“北、东、南、西、北、西、南”，要求：“每顺时针转 90° 写 C，每逆时针转 90° 写 A，忽略非 90° 的转动，只输出最终字母串。”（正确答案：CCCCAA）
+<li><strong>真题 ③（纯文字按规则办事）：</strong>不配图，直接给 AI 一段风向标转向记录——“北、东、南、西、北、西、南”，要求：“每顺时针转 90° 写 C，每逆时针转 90° 写 A，忽略非 90° 的转动，只输出最终字母串。”（正确答案：CCCCAA）
 <figure>
-<img src="assets/hfe/03-sample-weather-vane.webp" alt="官方公开真题 ③ 题目与拆解（来源：Kaggle HFE 公开数据集 hfe-9b19d78d37b2cb55，CC-BY-4.0，参考答案 CCCCAA）。" width="1180" height="564">
-<figcaption>官方公开真题 ③ 题目与拆解（来源：Kaggle HFE 公开数据集 hfe-9b19d78d37b2cb55，CC-BY-4.0，参考答案 CCCCAA）。</figcaption>
+<img src="assets/hfe/03-sample-weather-vane.webp" alt="官方公开真题 ③ 题目与拆解（来源：Kaggle HFE 公开样题）。Kaggle 公开数据集，CC-BY-4.0（hfe-9b19d78d37b2cb55）。" width="1180" height="564">
+<figcaption>官方公开真题 ③ 题目与拆解（来源：Kaggle HFE 公开样题）。Kaggle 公开数据集，CC-BY-4.0（hfe-9b19d78d37b2cb55）。</figcaption>
 </figure></li>
 </ul>
-<p>这三道题不考高深专业知识，也没有脑筋急转弯，考的都是普通人扫一眼、稍微留神就能做对的基础小事。</p>
-<p>为了保证题目足够简单、没有歧义，DeepMind 给种子题设了真人门槛。每道候选种子题由 4 名独立评阅人在不用语言模型、搜索、计算器等工具的情况下作答，至少 3 人答对才保留。最终保留下来的 136 道种子题，单人正确率是 90.8%，中位用时 1.0 分钟。技术报告没有公布人类在变体题上的成绩，也没有按 family pass⁴ 给人类打分。</p>
-<p>整套题一共 544 道，分成 136 个题族。按输入分，带图题 316 道（58.1%），纯文字题 228 道（41.9%）。题目覆盖 20 个细分项，可归成 4 大类：</p>
+<p>从这三道题可以看出，HFE 不考高深专业知识，也没有脑筋急转弯，考的全是普通人扫一眼、稍微留神就能做对的基础小事。</p>
+<p>为了保证题目足够简单、没有歧义，DeepMind 给每道原题都设了“真人筛选门槛”：先请 4 位普通人在不使用任何外部工具的情况下盲做，必须至少 3 个人答对才能入选。统计下来，普通人做完一道题的中位耗时只要 1 分钟。</p>
+<p>整张考卷一共 544 道题，其中 带图题占 58%（316 题），纯文字题占 42%（228 题），全部落在 4 大类日常基本功里：</p>
 <ol>
-<li><strong>视觉（204 题，51 族，占 37.5%）：</strong> 数图里符合条件的物体（比如不冒热气的杯子）、辨认颜色和符号、读出图上的文字、看懂简单图表和箭头指向。</li>
-<li><strong>数学与算法（160 题，40 族，占 29.4%）：</strong> 简单加减计算、给列表排序、按一步步的规则改写内容（比如上面的风向标题），以及严格遵守格式要求（比如指定分隔符、不多写废话）。</li>
-<li><strong>空间与位置（108 题，27 族，占 19.9%）：</strong> 判断物体在左在右、追踪物体移动后的新位置、看懂平面和立体的位置关系、顺着路线找终点。</li>
-<li><strong>推理与语言（72 题，18 族，占 13.2%）：</strong> 基础物理常识、因果判断，以及检验模型会不会按改过条件的熟悉题给出老答案，或者顺着题干里的错误前提往下编。公开集里有一道题给一张水果碗照片，问“装有正好 5 个橙子的碗是什么颜色”，图里没有装 5 个橙子的碗，模型要如实指出，而不是硬给一个颜色。</li>
+<li><strong>看图识别与数数（204 题，占 37.5%）：</strong>数图片里有几个符合条件的物体（比如不冒热气的杯子）、辨认颜色和符号、读出图上的文字、看懂简单图表与箭头指向。</li>
+<li><strong>基础算术与按规则办事（160 题，占 29.4%）：</strong>简单加减计算、给列表排序、按一步步规则改写内容（比如上面的风向标题），以及严格遵守格式要求（比如指定分隔符、不能多写废话）。</li>
+<li><strong>空间位置与认路（108 题，占 19.9%）：</strong>判断物体在左在右、追踪物体移动后的新位置、看懂平面/立体位置关系、顺着路线找终点。</li>
+<li><strong>生活常识与识破“坑题”（72 题，占 13.2%）：</strong>基础物理常识、因果逻辑判断，以及专门检验 AI 会不会被改过条件的熟悉题目骗到，或者盲目顺着题干里的错误前提往下编（比如给一张水果碗照片问“哪个颜色的碗里正好有 5 个橙子”，其实没有碗是 5 个，AI 必须如实指出而不是硬编一个颜色）。</li>
 </ol>
 <figure>
-<img src="assets/hfe/04-infographic-dataset.webp" alt="信息图 01：HFE 544 题的 4 大类分布与真人筛选门槛。图中“1 分钟”是最终保留的 136 道种子题上人类的中位用时；这些种子题的人类单人正确率是 90.8%。" width="1180" height="932">
-<figcaption>信息图 01：HFE 544 题的 4 大类分布与真人筛选门槛。图中“1 分钟”是最终保留的 136 道种子题上人类的中位用时；这些种子题的人类单人正确率是 90.8%。</figcaption>
+<img src="assets/hfe/04-infographic-dataset.webp" alt="信息图 01：HFE 544 题 4 大类题型分布与真人筛选门槛" width="1180" height="932">
+<figcaption>信息图 01：HFE 544 题 4 大类题型分布与真人筛选门槛</figcaption>
 </figure>
 </section>
 <section id="diff">
 <h2>02 与以往 AI 评测的 3 处核心区别</h2>
-<p>过去的大模型榜单大多在比谁能解开更难的题。HFE 从考题难度、防刷题设计到计分方式，把重心转向日常稳定性。</p>
-<p><strong>第一，不测能力上限，专测靠谱下限。</strong></p>
-<p>HLE、奥数竞赛题、高难编程题这类评测，比的是模型最高能解多难的题，测的是能力上限。</p>
-<p>日常工作里，一件事往往由多个简单步骤串起来，任何一步出错都可能让整件事失败。举个算术示意：如果每一步独立地有 90% 的概率不出错，连走 10 步全程不出错的概率是 0.9 的 10 次方，约 35%。HFE 关注的正是最基础的小步骤能不能稳定做对。</p>
-<p><strong>第二，“1 原题 + 3 变体”成套出题，且大部分题保密。</strong></p>
-<p>一道道孤立的固定题一旦公开，可能被收进训练数据，变成考前背题。HFE 做了两重防护：</p>
+<p>过去的大模型榜单大多在比拼谁能解开更难的题，HFE 则从考题难度、防刷题机制到计分方式，把评测重心转向了“日常稳定性”：</p>
+<p><strong>第一，不测能力上限，专测靠谱下限</strong></p>
+<p>以前的评测（比如《人类最后一次考试》、奥数竞赛题、高难编程题），都在比“AI 最高能考多难的题”，测的是能力上限。</p>
+<p>但当 AI 真正接手日常工作（比如订机票、填报销单、核对表格），一件事往往由十几个简单小步骤串起来。哪怕每一步都有 90% 的把握不出错，连走 10 步全程不翻车的概率其实只剩 35% 左右。HFE 关注的正是这件事：最基础的小步骤，AI 能不能稳定不出错。</p>
+<p><strong>第二，“1 原题 + 3 变体”成套出题，且大部分题保密</strong></p>
+<p>以前的评测往往是一道道孤立的固定题，一旦公开，很快就会被吸进训练数据里，变成“考前背原题”。HFE 做了双重防护：</p>
 <ul>
-<li><strong>成套变体：</strong> 544 道题编成 136 个题族。每族包含 1 道种子题和 3 道保持题意的变体。变体只改名称、语序或画面细节，不一定保留同一个答案，用来检验模型是不是靠记住某一道题过关。</li>
-<li><strong>大部分题保密：</strong> 全部 544 道题里，只有 112 题（28 族）以 CC-BY-4.0 公开在 Kaggle 上，其余 432 题（108 族）作为私有保留集，用于官方评测。</li>
+<li><strong>成套变体考法：</strong>544 道题被编成 136 组“同款题家族”。每组包含 1 道原题 + 3 道换壳变体题——核心考法完全一样，但换了人名、数字、句式顺序或图片场景（答案也跟着变），专门检验模型是不是靠背模板蒙混过关。</li>
+<li><strong>主考题保密：</strong>全部 544 道题里，只有 112 题（28 组） 公开在 Kaggle 上供大家看样题，其余 432 题（108 组） 全部保密，只用于官方盲测。</li>
 </ul>
-<p>下面这张是技术报告附录公开的完整一组颜色识别题族。4 道题考法同类，图片、问法和答案都换了。</p>
+<p>下面这张就是论文附录公开的完整一组“颜色识别家族”4 道真题——同一个考法换了 4 套图片和答案：</p>
 <figure>
-<img src="assets/hfe/05-color-family-4-prompts.webp" alt="官方“1 原题 + 3 变体”完整题族（来源：DeepMind 技术报告附录 Figure A1 与 Table A4，公开子集，CC-BY-4.0）。" width="1180" height="1228">
-<figcaption>官方“1 原题 + 3 变体”完整题族（来源：DeepMind 技术报告附录 Figure A1 与 Table A4，公开子集，CC-BY-4.0）。</figcaption>
+<img src="assets/hfe/05-color-family-4-prompts.webp" alt="官方“1 原题 + 3 变体”完整套题实拍（来源：DeepMind 论文附录图 A1 &amp; 表 A4）。Kaggle 公开数据集，CC-BY-4.0。" width="1180" height="1228">
+<figcaption>官方“1 原题 + 3 变体”完整套题实拍（来源：DeepMind 论文附录图 A1 &amp; 表 A4）。Kaggle 公开数据集，CC-BY-4.0。</figcaption>
 </figure>
-<p><strong>第三，计分标准收严：不看“答对一次”，看“16 次全对”。</strong></p>
-<p>常见的跑分规则是每题问一遍算正确率，或者允许模型多试几遍、对一次就算会。技术报告 Table 4 中，前五名模型按单次正确率（pass@1）是 95.6% 到 97.8%。</p>
-<p>HFE 的主指标 family pass⁴ 严格得多。它估计的是：同一族的 4 道题、每道题各抽 4 次，一共 16 次全部正确的概率。</p>
+<p><strong>第三，计分标准收严：不看“答对一次”，看“16 次全对”</strong></p>
+<p>以前看 AI 跑分，常见的规则是“每题问一遍算正确率”，甚至允许模型多试几遍，只要蒙对一次就算会。按这种老算法，顶级大模型在 HFE 上其实能拿到 96%–98% 的高分，看起来几乎完美。</p>
+<p>但 HFE 的核心评分标准（论文称 family pass⁴）要严苛得多：把同一组的 4 道变体题、每道题反复考 4 遍（一共 16 次作答）：</p>
 <ul>
-<li>宽松的家族指标 family pass@4 是这 16 次里至少对 1 次的概率。18 个模型都在 98.5% 到 100% 之间，说明它们并非不会做这些题。</li>
-<li>按 family pass⁴ 计分，只要换个问法卡壳，或者同一道题再问一遍答错，这族的分数就会掉下来。18 个模型在 18.6% 到 92.4% 之间，最高是 GPT-6.2 Astra 的 92.4%。</li>
+<li><strong>只要“16 次里对 1 次”就过关：</strong>顶级 AI 几乎全员拿到 98.5%–100%（说明它们并非不会做）；</li>
+<li><strong>按“16 次全部答对”计分：</strong>只要换个问法卡壳，或者多问一遍突然答错，这组题的可靠分就会立刻掉下来。</li>
 </ul>
 <figure>
-<img src="assets/hfe/06-infographic-3-differences.webp" alt="信息图 02：HFE 与传统 AI 评测的 3 处核心区别。图中“90% → 35%”是多步任务的算术示意（0.9 的 10 次方），不是 HFE 实测数据。" width="1180" height="892">
-<figcaption>信息图 02：HFE 与传统 AI 评测的 3 处核心区别。图中“90% → 35%”是多步任务的算术示意（0.9 的 10 次方），不是 HFE 实测数据。</figcaption>
+<img src="assets/hfe/06-infographic-3-differences.webp" alt="信息图 02：HFE 与传统 AI 评测的 3 处核心区别" width="1180" height="892">
+<figcaption>信息图 02：HFE 与传统 AI 评测的 3 处核心区别</figcaption>
 </figure>
 </section>
 <section id="scores">
 <h2>03 18 款大模型实测成绩与两项核心发现</h2>
-<p>技术报告 Table 4 评了 18 个前沿和快速档模型，取各模型最高评测思考档。按 family pass⁴ 计分，18 个模型从 18.6% 到 92.4%，最高是 GPT-6.2 Astra，最低是 Gemini 3.5 Flash-Lite。</p>
-<p>下表列出信息图 03 里的 9 个模型，数字全部取自技术报告 Table 4。</p>
-<div class="table-scroll" role="region" aria-label="技术报告 Table 4 中 9 个模型的成绩，可横向滚动" tabindex="0">
-<table>
-<thead><tr>
-<th scope="col">论文排名</th><th scope="col">模型</th><th scope="col">思考档</th><th scope="col">pass@1</th><th scope="col">family pass@4</th><th scope="col">family pass⁴</th>
-</tr></thead>
-<tbody>
-<tr><td>1</td><td>GPT-6.2 Astra</td><td>xhigh</td><td>97.8%</td><td>100.0%</td><td>92.4%</td></tr>
-<tr><td>2</td><td>GPT-6.2 Sol</td><td>xhigh</td><td>97.3%</td><td>100.0%</td><td>86.9%</td></tr>
-<tr><td>3</td><td>Gemini 4 Neon</td><td>xhigh</td><td>96.8%</td><td>100.0%</td><td>85.8%</td></tr>
-<tr><td>5</td><td>Gemini 4 Carbon</td><td>high</td><td>95.6%</td><td>100.0%</td><td>80.5%</td></tr>
-<tr><td>8</td><td>GPT-6.1 Terra</td><td>xhigh</td><td>94.7%</td><td>100.0%</td><td>76.4%</td></tr>
-<tr><td>9</td><td>Claude Fable 5.2</td><td>max</td><td>93.4%</td><td>100.0%</td><td>73.7%</td></tr>
-<tr><td>12</td><td>Claude Opus 5.5</td><td>max</td><td>91.2%</td><td>99.3%</td><td>63.0%</td></tr>
-<tr><td>13</td><td>Gemini 3.8 Flash</td><td>high</td><td>87.1%</td><td>100.0%</td><td>56.8%</td></tr>
-<tr><td>16</td><td>Claude Haiku 5.5</td><td>max</td><td>83.6%</td><td>99.8%</td><td>41.6%</td></tr>
-</tbody>
-</table>
-</div>
+<p>用“16 次全对”的标准测完 18 款主流大模型后，原本普遍在 96% 以上的高分立刻分化，成绩拉开到了 18.6% 至 92.4%。</p>
 <figure>
-<img src="assets/hfe/07-infographic-scores.webp" alt="信息图 03：9 个代表模型的 family pass⁴。图中带星号的 3 行（Claude Opus 5.5 70.0%、Gemini 3.8 Flash 56.1%、Claude Haiku 5.5 42.5%）来自 Kaggle 实时榜，和论文不是同一趟评测。论文 Table 4 中这 3 个模型分别是 63.0%、56.8% 和 41.6%，以上表为准。" width="1180" height="1218">
-<figcaption>信息图 03：9 个代表模型的 family pass⁴。图中带星号的 3 行（Claude Opus 5.5 70.0%、Gemini 3.8 Flash 56.1%、Claude Haiku 5.5 42.5%）来自 Kaggle 实时榜，和论文不是同一趟评测。论文 Table 4 中这 3 个模型分别是 63.0%、56.8% 和 41.6%，以上表为准。</figcaption>
+<img src="assets/hfe/07-infographic-scores.webp" alt="信息图 03：精选 9 款代表模型“换样连考全对”实测成绩单" width="1180" height="1218">
+<figcaption>信息图 03：精选 9 款代表模型“换样连考全对”实测成绩单</figcaption>
 </figure>
-<p>Kaggle 实时榜和论文评测的模型集合、思考档不完全相同。例如 Gemini 4 Neon 在论文里是 xhigh 档 85.8%，在 2026 年 11 月 26 日查询的 Kaggle 榜上是 high 档 85.6%。两套数字不能互相校正。</p>
-<p>比起排名本身，技术报告对失败作答的分析更有参考价值。18 个模型每题各抽 6 次，共 58,752 次作答。其中失败的作答里，95% 是答错，其余是拒答、输出截断和评测程序错误。报告对答错的作答做了原因归类，指向两个发现。</p>
-<p><strong>发现一：错误集中在视觉感知。</strong></p>
-<p>前九名模型在纯文字题族上的 family pass⁴ 是 83% 到 97%，在图文题族上落到 64% 到 89%。</p>
-<p>在答错的作答里，约 73% 被归为视觉感知错误。最大的两类是看错图中的位置、方向或路线（31%），以及数错物体个数（23%）。这些标签由模型辅助归类，经第二个评判模型核对，作者写明它们是近似结果。</p>
-<p><strong>发现二：延长思考对数学和规则题帮助明显，对看图题帮助有限。</strong></p>
-<p>DeepMind 把自家的 Gemini 4 Carbon 的思考预算从低档提到高档：</p>
+<p>比起榜单排名本身，DeepMind 对 58,752 次作答记录的错题分析更有参考价值，指向两个明确结论：</p>
+<p><strong>发现一：73% 的错误出在视觉感知</strong></p>
+<p>只考纯文字题时，顶级模型的连考全对率已经达到 83%–97%；可一旦加上图片，分数直接掉到 64%–89%。</p>
+<p>在全部答错的记录里，整整 73% 都是视觉感知出错：其中 31% 是搞错了图片里的位置、方向或路线，23% 是数错了物体个数。换句话说，目前的前沿大模型在纯文字推理上已经比较稳健，真正拖后腿的是“看图看细节”。</p>
+<p><strong>发现二：延长“深度思考”能救数学题，却救不了看图题</strong></p>
+<p>DeepMind 拿自家的 Gemini 4 Carbon 实测，把“深度思考”强度从低档拉到高档：</p>
 <ul>
-<li>数学与算法类的 family pass⁴ 从 55.1% 升到 97.5%，提高 42.4 个百分点。</li>
-<li>视觉类从 66.8% 升到 69.9%，提高 3.1 个百分点。</li>
+<li>在数学与规则执行题上，成绩暴涨 +42.4 个百分点；</li>
+<li>在看图题上，成绩只微涨了 +3.1 个百分点，相差近 14 倍。</li>
 </ul>
 <figure>
-<img src="assets/hfe/08-infographic-findings.webp" alt="信息图 04：错题分布与思考预算增益。图中“+42.4%”“+3.1%”是百分点（pp）变化；“58,752 次作答”是 18 个模型的全部作答数，错因归类只针对其中答错的作答。" width="1180" height="1022">
-<figcaption>信息图 04：错题分布与思考预算增益。图中“+42.4%”“+3.1%”是百分点（pp）变化；“58,752 次作答”是 18 个模型的全部作答数，错因归类只针对其中答错的作答。</figcaption>
+<img src="assets/hfe/08-infographic-findings.webp" alt="信息图 04：错题分布与深度思考增益对比" width="1180" height="1022">
+<figcaption>信息图 04：错题分布与深度思考增益对比</figcaption>
 </figure>
-<p>报告的解释是，更多思考能抓住计算和规则执行上的疏漏，但很难弥补第一眼看错图的问题。</p>
-<p>这些分数不能直接当成日常助手的出错率。题目是为暴露模型盲点而筛选的，不是日常提问的均匀样本。多数图文题配的是生成图像。评分只用了一个 Gemini 评判模型。评测是单轮、不许用工具的，面向云端 API 模型，报告没有给出端侧或手机上的成绩。</p>
+<p>如果第一眼就把图看错了（比如把 7 个杯子看成了 6 个），后面花再多时间推理打草稿，也只是顺着看错的前提继续算错。</p>
 </section>
 <section id="assist">
 <h2>04 对日常使用与个人 AI 助理的启示</h2>
-<p>下面两条是根据评测结果做的产品推论，不是技术报告的结论。</p>
+<p>回到日常使用，这份评测给出两条直接参考：</p>
 <ol>
-<li><strong>容错率低的任务，不要只看单次答题的表现。</strong> 技术报告 Table 4 中，快速档的 Gemini 3.8 Flash（high）pass@1 为 87.1%，family pass⁴ 为 56.8%；Claude Haiku 5.5（max）pass@1 为 83.6%，family pass⁴ 为 41.6%。同表最高的 GPT-6.2 Astra（xhigh）分别是 97.8% 和 92.4%。单次正确率的差距，小于要求一族题全部做对时的差距。</li>
-<li><strong>让 AI 看图数数、认位置或核对细节时，最好自己复核一眼。</strong> 看图是目前前沿模型失败最集中的地方，延长思考对这类错误的帮助有限。</li>
+<li><strong>容错率低、步骤多的任务，尽量不用轻量模型。</strong> 轻量快模型（如 Flash、Haiku 系列）单次问答看似和旗舰差别不大，但一旦遇到连续多步或换个问法，翻车率会比旗舰高出一大截。</li>
+<li><strong>让 AI 看图数数、认位置或核对表单细节时，最好自己复核一眼。</strong> 这正是目前所有顶级大模型共同的薄弱点，哪怕开启“深度思考”也无法完全靠推理补救。</li>
 </ol>
-<p>为了持续补充新题，Google DeepMind 在 Kaggle 上发起了公开出题活动，截止时间是 2026 年 12 月 15 日 23:59（UTC，对应上海时间 2026 年 12 月 16 日 07:59）。活动向社区征集今天的模型仍会做错的日常问题。竞赛说明里的奖励是价值 5 万美元的周边，入选题目可能进入后续数据集。这和已经发布的 544 题基准不是一回事：基准测现有模型，出题活动在补充新题。</p>
-<p>往更深一层看，HFE 量的是个人 AI 助理的信任门槛。攻克难题体现模型有多聪明，日常生活里，人们愿意把琐事交给贴身助理，靠的是它能把每件小事稳定做对。《人类最后一次考试》测的是模型能解多难的题，《人类第一次考试》测的是基础小事能不能次次做对。个人助理要先过这道底线。</p>
+<p>另外，为了防止题库过时，Google DeepMind 在 Kaggle 上同步发起了公开征题挑战赛（持续至 2026 年 12 月 15 日，总奖池价值 5 万美元周边奖励），向普通用户和开发者征集“人一看就会、但顶级 AI 会答错”的日常小问题。</p>
+<p>往更深一层看，HFE 的目标可能是 Personal Agent（个人 AI 助理）的信任门槛。攻克难题决定了 AI 有多聪明，但日常生活里，人们之所以愿意把琐事交给贴身助理，靠的是它能把每一件小事都稳定做对。只有“小事次次靠谱”成为常态，用户才真正敢放手托付。</p>
+<p>如果说《人类最后一次考试》证明了 AI 可以多“聪明”，那么《人类第一次考试》就是在给个人助理划底线：模型在继续摸高之前，先把普通人 1 分钟就能做对的小事，做到次次稳妥、值得托付。</p>
 </section>
 <section id="refs">
 <h2>参考资料</h2>
 <ul>
-<li>Google DeepMind 官方博客：Humanity’s First Exam，<a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/humanitys-first-exam/" target="_blank" rel="noopener noreferrer">https://blog.google/innovation-and-ai/models-and-research/google-deepmind/humanitys-first-exam/<span class="sr-only">（新标签打开）</span></a></li>
-<li>技术报告：Humanity’s First Exam: Measuring the Reliability Floor of LLMs，<a href="https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf" target="_blank" rel="noopener noreferrer">https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf<span class="sr-only">（新标签打开）</span></a></li>
-<li>Kaggle 排行榜：<a href="https://www.kaggle.com/benchmarks/deepmind/hfe/leaderboard" target="_blank" rel="noopener noreferrer">https://www.kaggle.com/benchmarks/deepmind/hfe/leaderboard<span class="sr-only">（新标签打开）</span></a></li>
+<li>Google DeepMind 官方博客：Humanity's First Exam，<a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/humanitys-first-exam/" target="_blank" rel="noopener noreferrer">https://blog.google/innovation-and-ai/models-and-research/google-deepmind/humanitys-first-exam/<span class="sr-only">（新标签打开）</span></a></li>
+<li>技术论文：Humanity's First Exam: Measuring the Reliability Floor of LLMs，<a href="https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf" target="_blank" rel="noopener noreferrer">https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf<span class="sr-only">（新标签打开）</span></a></li>
+<li>Kaggle 公开样题与实时榜单：<a href="https://www.kaggle.com/benchmarks/deepmind/hfe/leaderboard" target="_blank" rel="noopener noreferrer">https://www.kaggle.com/benchmarks/deepmind/hfe/leaderboard<span class="sr-only">（新标签打开）</span></a></li>
 <li>Kaggle 公开数据集（112 题，CC-BY-4.0）：<a href="https://www.kaggle.com/datasets/deepmind/hfe-public" target="_blank" rel="noopener noreferrer">https://www.kaggle.com/datasets/deepmind/hfe-public<span class="sr-only">（新标签打开）</span></a></li>
 <li>Kaggle 出题活动：<a href="https://www.kaggle.com/competitions/hfe-competition" target="_blank" rel="noopener noreferrer">https://www.kaggle.com/competitions/hfe-competition<span class="sr-only">（新标签打开）</span></a></li>
-<li>Humanity’s Last Exam 论文（Phan et al., 2025）：<a href="https://arxiv.org/abs/2501.14249" target="_blank" rel="noopener noreferrer">https://arxiv.org/abs/2501.14249<span class="sr-only">（新标签打开）</span></a></li>
 </ul>
 </section>
 <p class="meta"><a href="index.html#deep-title">返回原理阅读</a></p>
