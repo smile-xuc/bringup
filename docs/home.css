@@ -172,6 +172,7 @@ img{display:block;max-width:100%}
 .js .mobile-nav.is-open{display:flex}
 .mobile-nav a{padding:12px 14px;border-radius:12px;font-size:14px;font-weight:500}
 .mobile-nav a:hover{background:rgba(255,255,255,.7)}
+.mobile-nav a[aria-current="location"]{background:rgba(255,255,255,.72);color:var(--blue)}
 @media (max-width:999px){
   .site-header{justify-content:space-between}
   .hdr-end{margin-left:auto}
