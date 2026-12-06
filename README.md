@@ -24,7 +24,7 @@
 
 <p align="center">
   <a href="https://smile-xuc.github.io/bringup/">
-    <img src="./.github/assets/plaza-home-hero.png" width="960" alt="Bringup 广场首页第一屏：悬浮胶囊顶栏与主视觉「把想法点亮成真实产品」。点击打开广场官网。">
+    <img src="./.github/assets/plaza-home-hero.png" width="960" alt="Bringup 广场首页第一屏：悬浮胶囊顶栏与主视觉「把想法点亮，做成真实产品」。点击打开广场官网。">
   </a>
 </p>
 
