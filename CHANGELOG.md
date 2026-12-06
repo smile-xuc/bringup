@@ -78,6 +78,8 @@
 
 ### 变更
 
+- 按用户重写稿对齐语音原理文（[docs/voice-agent-runtime.html](./docs/voice-agent-runtime.html)）：新标题与导语、去掉「讲人话」复读，下半篇改为工程深水区四个坑，并同步 README 入口标题
+- 按建议稿更新广场首页文案与导航（[docs/index.html](./docs/index.html)）：立项参考、热门品类、在线体验、专题解读、真机与开源
 - #41（a117b8f）：`CONTRIBUTING.md` 收录门槛（AI 功能）
 - 04 称呼补上「口袋助手」：根 README、品类总览（行业速览、代表场景）、`solutions/README.md`、awesome 开源 04 标题与引言、primer 品类表；网页 APP 注册表同步代表场景
 - 「多模态交互开发套件」统一改为「百炼硬件 Agent 开发平台（Agent Studio for Hardware）」，各页首次出现注明原名。帮助中心页面标题截至 2026-10-02 仍是旧名，见 08 方案页的名称说明
