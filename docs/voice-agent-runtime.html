@@ -4,8 +4,8 @@
 <script>document.documentElement.classList.add("js")</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light"><meta name="theme-color" content="#fafaf8">
-<meta name="description" content="周五晚上同一句话：调灯、看牙还缺啥、打一张奖状。听 L1、L2、L3 分别怎么接，以及机器背后实际跑了什么。">
-<title>同一句话，三种厚度：语音硬件后面到底差在哪 · Bringup</title>
+<meta name="description" content="市面上 AI 语音硬件从几块钱授权到按月订阅。同一句日常指令，看 L1 / L2 / L3 分别怎么接、背后跑什么，以及做 L2 时最容易踩的工程坑。">
+<title>同样是对硬件说话，背后差在哪？看懂语音硬件的 L1、L2、L3 · Bringup</title>
 <link rel="icon" href="app/icons/icon-192.png">
 <style>
 :root{--paper:#fafaf8;--ink:#202322;--muted:#626b61;--blue:#345be8;--line:#e5e7e1}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.95 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}a{color:var(--blue);text-underline-offset:4px}a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:4px}h1,h2{line-height:1.45;letter-spacing:-.025em}h1{font-size:clamp(32px,4.5vw,54px);font-weight:650;max-width:950px;margin:20px 0}h2{font-size:27px;margin:0 0 24px}p{margin:0 0 23px}.wrap{max-width:1100px;margin:auto;padding:0 32px}.top{border-bottom:1px solid var(--line)}.top .wrap{display:flex;justify-content:space-between;align-items:center;min-height:76px;gap:18px;flex-wrap:wrap;padding-block:14px}.brand{font-size:21px;font-weight:750;color:var(--ink);text-decoration:none}.top nav{display:flex;gap:24px;font-size:14px}.hero{padding:58px 0 34px;border-bottom:1px solid var(--line)}.eyebrow{font-size:12px;letter-spacing:.1em;color:var(--blue)}.lead{max-width:730px;font-size:20px;color:var(--muted)}.meta{font-size:13px;color:var(--muted)}.layout{display:grid;grid-template-columns:170px minmax(0,700px);gap:56px;padding-block:40px 70px}.toc{position:sticky;top:24px;height:fit-content;font-size:13px}.toc a{display:block;padding:7px 0;color:var(--muted);text-decoration:none}.toc summary{font-weight:650;margin-bottom:12px;cursor:pointer}.article{min-width:0}.article section{margin-bottom:42px;padding-bottom:28px;border-bottom:1px solid var(--line);scroll-margin-top:24px}.article p{color:#3e4942}.article strong{color:var(--ink);font-weight:650}.anchor{scroll-margin-top:24px}.demo-note{font-size:14px;color:var(--muted);padding-left:17px;border-left:2px solid #bec9ed;margin-top:28px}code{font:13px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}.developer-note{font-size:15px}.developer-note h2{font-size:24px}.sources{font-size:13px;overflow-wrap:anywhere}.sources summary{cursor:pointer;color:var(--muted)}.sources li{margin-block:10px}.sources ol{padding-left:24px}.skip{position:absolute;top:-80px;left:20px;background:white;padding:10px}.skip:focus{top:10px}footer{border-top:1px solid var(--line);padding:26px 0;font-size:13px}@media(max-width:850px){.layout{display:block;padding-top:24px}.article{max-width:700px}}@media(max-width:480px){.wrap{padding-inline:20px}.hero{padding-top:32px}.top nav{gap:14px;font-size:12px}h2{font-size:24px}.lead{font-size:18px}.toc nav{column-gap:20px}.toc a{break-inside:avoid}.layout{padding-top:24px}body{font-size:16px}.article section{margin-bottom:30px;padding-bottom:20px}}
@@ -82,188 +82,181 @@ html.js .layer-panel:not(.is-on){height:0;overflow:hidden;margin:0;max-width:100
 <a class="skip" href="#article">跳到正文</a>
 <div id="progress" aria-hidden="true"></div>
 <header class="top"><div class="wrap"><a class="brand" href="index.html">Bringup</a><nav aria-label="主导航"><a href="index.html#deep-title">原理阅读</a><a href="app/#/lab">能力实验室</a><a href="https://github.com/smile-xuc/bringup">GitHub</a></nav></div></header>
-<div class="hero"><div class="wrap"><p class="eyebrow">原理阅读 · 2026-10-26</p><h1>同一句话，三种厚度：<br>语音硬件后面到底差在哪</h1><p class="lead">同一句人话，三种方案。你听到的后半段不一样，机器背后跑的也不一样。</p><nav class="roadmap" aria-label="读法地图"><a href="#scene"><b>场景</b>周五晚上</a><a href="#l1"><b>L1</b>听见并分发</a><a href="#l2"><b>L2</b>把事办完</a><a href="#l3"><b>L3</b>生成再落地</a><a href="#compare"><b>表</b>对照</a><a href="#read"><b>问</b>读案例</a><a href="#l2-deep"><b>附录</b>L2 深挖</a></nav></div></div>
+<div class="hero"><div class="wrap"><p class="eyebrow">原理阅读 · 2026-10-26</p><h1>同样是对硬件说话，背后差在哪？<br>看懂语音硬件的 L1、L2、L3</h1><p class="lead">市面上叫“AI 语音硬件”的产品，授权费低的只要几块钱，贵的能按月订阅甚至卖上千元。差距不在“听不听得懂”，而在说完话之后，背后接的是指令开关、能替人办事的后台，还是带内容生成与外设的完整链路。</p><nav class="roadmap" aria-label="读法地图"><a href="#scene"><b>场景</b>同一场景试三种硬件</a><a href="#l1"><b>L1</b>听懂就执行</a><a href="#l2"><b>L2</b>背后能办事</a><a href="#l3"><b>L3</b>生成并落地</a><a href="#compare"><b>表</b>一张表看清三档</a><a href="#read"><b>问</b>选型三问</a><a href="#l2-deep"><b>附录</b>工程深水区</a></nav></div></div>
 <div class="wrap layout">
-<aside class="toc"><details open><summary><span class="toc-kicker">本文内容</span><span class="toc-now">当前：文首</span></summary><nav aria-label="文章目录"><a href="#scene">周五晚上那句话</a><a href="#l1">L1 · 听见并分发</a><a href="#l2">L2 · 把事办完</a><a href="#l3">L3 · 生成再落地</a><a href="#compare">对照一张表</a><a href="#read">读案例三问</a><a href="#l2-deep">L2 深挖附录</a><a href="#state">改口</a><a href="#visual">旧画面</a><a href="#delivery">晚一点播报</a><a href="#sources">开发者说明与来源</a></nav></details></aside>
+<aside class="toc"><details open><summary><span class="toc-kicker">本文内容</span><span class="toc-now">当前：文首</span></summary><nav aria-label="文章目录"><a href="#scene">同一场景试三种硬件</a><a href="#l1">L1 · 听懂就执行</a><a href="#l2">L2 · 背后能办事</a><a href="#l3">L3 · 生成并落地</a><a href="#compare">一张表看清三档</a><a href="#read">选型三问</a><a href="#l2-deep">工程深水区</a><a href="#state">改口与取消</a><a href="#visual">画面滞后</a><a href="#delivery">播报时机</a><a href="#sources">环境与边界</a></nav></details></aside>
 <main class="article" id="article">
-<p class="layers-link">分层怎么划，写在仓库说明的 <a href="https://github.com/smile-xuc/bringup/blob/master/README.md#ai-硬件方案分层">AI 硬件方案分层</a>。这篇接着那一节，把同一句话听完。</p>
+<p class="layers-link">关于三个层级的完整定义，可以先看仓库说明里的 <a href="https://github.com/smile-xuc/bringup/blob/master/README.md#ai-硬件方案分层">AI 硬件方案分层</a>。这篇文章不讲抽象概念，直接拿日常里的同一句话，把 L1、L2、L3 从用户体验、执行链路到背后的工程难点拆开讲清楚。</p>
 <section id="scene">
-<h2>周五晚上，同一句话</h2>
-<p>周五晚上七点半。你抱着娃从幼儿园回来，手里还拎着要修的标签机。沙发上的音箱亮了一下。</p>
-<p>你随口说了一句：</p>
-<blockquote>客厅灯调暗一点。明天带她去看牙，帮我看看还缺啥；再给她打一张小奖状，说她今天很勇敢。</blockquote>
-<p>下面不是产品说明书，是三种常见方案<strong>同一句人话</strong>时，你会听到什么、机器背后实际跑了什么。</p>
+<h2>同一个生活场景，放进三种硬件里试试</h2>
+<p>周五晚上七点半，你抱着孩子从幼儿园回到家，两只手腾不开。路过客厅，你顺口对着桌上的智能设备提了一串要求：</p>
+<blockquote>客厅灯调暗一点。明天带她去看牙，帮我查查还缺什么东西；再给她打一张小奖状，就写今天很勇敢。</blockquote>
+<p>这句话很日常，但它一口气塞进了三种完全不同难度的活：</p>
+<ol>
+<li><strong>立刻控设备</strong>：把客厅灯调暗；</li>
+<li><strong>跨信息源查完再整理</strong>：翻日历和短信，汇总明天看牙的准备清单；</li>
+<li><strong>现生成内容再落地成实物</strong>：画一张奖状，送到打印机吐出纸来。</li>
+</ol>
+<p>下面可以在 L1、L2、L3 之间切换，看看同样一句话落进三种档次的硬件方案里，你会听到什么，背后又分别跑了什么。</p>
 </section>
 <div class="layers">
 <div class="stepper" id="layerStepper">
-<div class="step-pills" role="tablist" aria-label="在 L1、L2、L3 之间切换"><button type="button" class="step-pill cur" id="pill-l1" role="tab" aria-selected="true" aria-controls="panel-l1" data-layer="l1">L1 · 听见并分发</button><button type="button" class="step-pill" id="pill-l2" role="tab" aria-selected="false" aria-controls="panel-l2" data-layer="l2">L2 · 把事办完</button><button type="button" class="step-pill" id="pill-l3" role="tab" aria-selected="false" aria-controls="panel-l3" data-layer="l3">L3 · 生成再落地</button></div>
+<div class="step-pills" role="tablist" aria-label="在 L1、L2、L3 之间切换"><button type="button" class="step-pill cur" id="pill-l1" role="tab" aria-selected="true" aria-controls="panel-l1" data-layer="l1">L1 · 听懂就执行</button><button type="button" class="step-pill" id="pill-l2" role="tab" aria-selected="false" aria-controls="panel-l2" data-layer="l2">L2 · 背后能办事</button><button type="button" class="step-pill" id="pill-l3" role="tab" aria-selected="false" aria-controls="panel-l3" data-layer="l3">L3 · 生成并落地</button></div>
 <div class="step-nav"><button type="button" class="btn ghost" id="prevLayer" disabled>上一层</button><button type="button" class="btn" id="nextLayer">下一层</button></div>
 </div>
 <section id="l1">
-<h2>L1 · 只有「听见 + 分发」，没有复杂 harness</h2>
-<div class="say"><span class="stag">讲人话</span><span>只有「听见 + 分发」，没有复杂 harness。没有多步规划；贵的是<b>听得懂、控得住</b>。智能音箱 / 简单物联多半停在这一层。</span></div>
+<h2>L1 · 听懂指令，立刻执行</h2>
+<div class="say"><span class="stag">一句话定位</span><span>核心能力是<b>听得清、转得准、控得住</b>，但没有多步办事的后台。大多数智能音箱、家电语音模块和基础遥控器都在这一层。</span></div>
 <div class="layer-panel is-on" id="panel-l1" role="tabpanel" aria-labelledby="pill-l1">
-<h3>你听到的对话</h3>
+<h3>你会听到的对话</h3>
 <ul class="dialogue">
-<li><strong>你</strong>：客厅灯调暗一点。明天带她去看牙，帮我看看还缺啥；再给她打一张小奖状，说她今天很勇敢。</li>
-<li><strong>设备</strong>：好的，客厅灯已调到 30%。明天有「看牙」日程，在上午十点。要我设个八点半闹钟吗？</li>
-<li><strong>你</strong>：闹钟就算了。奖状呢？</li>
-<li><strong>设备</strong>：我可以给你念几句鼓励的话。要打印的话，请在手机 App 里选模板，或对接打印机后再试。</li>
-<li><strong>你</strong>：……行吧，灯留着就行。</li>
+<li><strong>你</strong>：客厅灯调暗一点。明天带她去看牙，帮我查查还缺什么东西；再给她打一张小奖状，就写今天很勇敢。</li>
+<li><strong>设备</strong>：好的，客厅灯已经调暗到 30%。明天上午 10 点有一条「带娃看牙」的日程，需要帮你设个 8 点半的闹钟吗？</li>
+<li><strong>你</strong>：闹钟不用。奖状能打吗？</li>
+<li><strong>设备</strong>：抱歉，我这边暂时打印不了奖状。你可以去手机 App 里选模板，或者让我念几句夸她的话。</li>
+<li><strong>你</strong>：行吧，那先这样。</li>
 </ul>
-<h3>对话之后的执行链路</h3>
-<pre class="chain"><code>语音识别
-  → 意图分发 / 中控
-      ├─ device.control(light.living, brightness=30%)   ✅ 执行并回复
-      ├─ qa.calendar("明天看牙")                         ✅ 读日程，口头答一句
-      ├─ intent: 生成奖状 + 打印                         ❌ 无工具 / 无 harness
-      └─ 可选：push「去 App 完成」                        （把事甩回给你）</code></pre>
+<h3>背后跑了什么</h3>
+<pre class="chain"><code>语音识别（ASR）
+  → 意图路由 / 中控分发
+      ├─ device.control(客厅灯, 亮度=30%)     ✅ 直接控制，立刻回复
+      ├─ calendar.query("明天看牙")           ✅ 查一条日程，口头念出来
+      ├─ 生成奖状 + 打印                      ❌ 没有对应工具，也没有多步任务能力
+      └─ 兜底回复                             → 让你回手机 App 自己操作</code></pre>
 </div>
-<p>没有多步规划，没有「先查缺什么再生成再送打」。贵的是<strong>听得懂、控得住</strong>；常见授权大约 <strong>1～10 元/台/年</strong>，市场上也有 <strong>&lt;5 元/设备终身</strong>。智能音箱、简单物联、基础语音遥控，多半停在这一层。</p>
+<p>L1 解决的是“动口不动手”的快捷控制，不负责跨几个地方查资料，也没法把一件事拆成好几步慢慢办。因为链路短、算力消耗低，这块的价格已经非常透明：常见方案授权大约 <strong>1～10 元/台/年</strong>，市场上甚至有 <strong>5 元以内/设备终身买断</strong>的轻量方案。</p>
 </section>
 <section id="l2">
-<h2>L2 · 语音当界面，后面有 harness 把事办完</h2>
-<div class="say"><span class="stag">讲人话</span><span>同一句。灯还是要调，但「看牙还缺啥」不再只是问答——语音当界面，后面有 harness 把事办完。相对 L1，贵在<b>能办事</b>，不在<b>能听见</b>。</span></div>
-<p>同一句。灯还是要调，但「看牙还缺啥」不再只是问答。</p>
+<h2>L2 · 语音只是入口，背后接了能办事的后台</h2>
+<div class="say"><span class="stag">一句话定位</span><span>嘴上说的话先由语音前台接住，真正干活的是后面挂着的 <b>Agent 执行框架（行业里常叫 Harness）</b>——它能调工具、记上下文、分步骤把活干完。</span></div>
 <div class="layer-panel" id="panel-l2" role="tabpanel" aria-labelledby="pill-l2">
-<h3>你听到的对话</h3>
+<h3>你会听到的对话</h3>
 <ul class="dialogue">
-<li><strong>你</strong>：客厅灯调暗一点。明天带她去看牙，帮我看看还缺啥；再给她打一张小奖状，说她今天很勇敢。</li>
-<li><strong>设备</strong>：灯调好了。我先按明天的看牙日程列个清单，列完念给你听，你说「行」我再写入备忘。奖状我这边还画不了，清单里我先留一项「准备小奖励」。</li>
-<li class="beat">（大约二十秒，你在给娃脱外套）</li>
-<li><strong>设备</strong>：清单好了：医保卡、病历本、之前的牙片——日历备注里写过「带上次片子」；水杯；到了别吃东西——预约短信里写了检查前两小时禁食。要我写进「家庭备忘」吗？</li>
-<li><strong>你</strong>：写吧。奖状真没有？</li>
-<li><strong>设备</strong>：这台方案没有生图和打印机通道。要奖状，得换带生成或外设的方案——或者你手机里做。</li>
+<li><strong>你</strong>：客厅灯调暗一点。明天带她去看牙，帮我查查还缺什么东西；再给她打一张小奖状，就写今天很勇敢。</li>
+<li><strong>设备</strong>：客厅灯调好了。看牙要带的东西我帮你翻一下日历和预约短信，整理完念给你听，你确认了再存进备忘录。不过奖状我画不了，也没连打印机，先在清单里记一条「准备小奖励」提醒你。</li>
+<li class="beat">（过了大约二十秒，你正给孩子脱外套）</li>
+<li><strong>设备</strong>：清单理好了：医保卡、病历本、上次拍的牙片——日历备注里写着「带上次片子」；再带个水杯；还有预约短信提醒检查前两小时不能吃东西。需要我现在写进「家庭备忘」吗？</li>
+<li><strong>你</strong>：存吧。奖状真没法弄？</li>
+<li><strong>设备</strong>：嗯，这台设备没有生图和打印功能，得在手机上做，或者换支持打印的设备。</li>
 </ul>
-<h3>对话之后的执行链路</h3>
-<pre class="chain"><code>语音识别
-  → 意图分发
-      ├─ device.control(light…)                    ✅ 立刻做
-      └─ 交给 Harness / Agent 运行时（本地或云）
-            → 读日历「看牙」
-            → 读预约短信 / 备注（工具）
-            → 汇总缺口清单（多步）
-            → 等你口头确认
-            → notes.save(清单)                     ✅ 真正落盘
-            → 奖状：无 image.gen / 无 printer      → 诚实降级</code></pre>
+<h3>背后跑了什么</h3>
+<pre class="chain"><code>语音识别（ASR）
+  → 意图路由
+      ├─ device.control(客厅灯, 30%)          ✅ 简单控制，立刻执行
+      └─ 交给后台 Agent 框架（Harness，本地或云端）
+            → 调工具 1：读明天「看牙」日程与备注
+            → 调工具 2：检索医院预约短信
+            → 合并缺口，生成待确认清单
+            → 口头向你核对
+            → notes.save(家庭备忘)            ✅ 你同意后再真正写入
+            → 奖状请求                        → 明确告知做不到，不硬编</code></pre>
 </div>
-<p>前台可以说「我先列清单」；<strong>后台</strong>才是 Qwen Live Harness、DeepSeek Harness、千问办公、WorkBuddy 这类在跑。相对 L1，贵在<strong>能办事</strong>，不在<strong>能听见</strong>。</p>
-<p>插一句现有科普里强调过的坑：你如果中途改口「别写入了」，L2 必须能<strong>取消或改版本</strong>那次 <code>notes.save</code>，不能只把耳机里的话换掉——那是编排层的事，不是又回一句「好的」就够。改口怎么收、画面会不会过期、结果要不要马上念，放在文末 <a href="#state">改口</a>、<a href="#visual">旧画面</a>和<a href="#delivery">晚一点播报</a>。</p>
+<p>表面上看还是你在跟设备聊天，后台真正干活的，其实是 Qwen Live Harness、DeepSeek Harness、千问办公、WorkBuddy 这一类任务执行框架。相比 L1，L2 贵的地方早就不是“能听懂”，而是“真能把事办成”所带来的模型调用、工具对接和工程维护成本。</p>
+<p>一旦后台开始替你查数据、改文件，事情就没那么简单了：万一你中途改口说“先别存了”，不能只是设备嘴上回一句“好的”，后台正在跑的写入动作必须真停下来。这类做 L2 时最容易翻车的工程问题，放在了这篇文章的下半部分详细拆解（见 <a href="#state">中途改口与取消</a>、<a href="#visual">画面滞后</a> 和 <a href="#delivery">播报时机</a>）。</p>
 </section>
 <section id="l3">
-<h2>L3 · 还是语音入口，再叠生成，接到外设</h2>
-<div class="say"><span class="stag">讲人话</span><span>还是语音入口，再叠生成，接到外设——<b>奖状不再被挡在门外</b>。儿童打印机「一句话生图并打印」是典型 L3；可叠薄中控，也可与 L2 harness 同在。</span></div>
-<p>奖状不再被挡在门外。</p>
+<h2>L3 · 叠加内容生成，直接驱动外设落地</h2>
+<div class="say"><span class="stag">一句话定位</span><span>在语音入口后面，再接上<b>图像/视频生成能力</b>和<b>实体外设</b>（比如打印机、机械臂），实现“说一句 → 现做出来 → 物理落地”。</span></div>
 <div class="layer-panel" id="panel-l3" role="tabpanel" aria-labelledby="pill-l3">
-<h3>你听到的对话</h3>
+<h3>你会听到的对话</h3>
 <ul class="dialogue">
-<li><strong>你</strong>：客厅灯调暗一点。明天带她去看牙，帮我看看还缺啥；再给她打一张小奖状，说她今天很勇敢。</li>
-<li><strong>设备</strong>：灯好了。清单我按看牙日程在整；奖状我按「今天很勇敢」出一版儿童插画，你看一眼，点头我再送到儿童打印机。</li>
-<li class="beat">（娃问：奖状有恐龙吗？）</li>
-<li><strong>你</strong>：加只小恐龙。别保存清单，先让我看奖状。</li>
-<li><strong>设备</strong>：清单先不动。恐龙版出来了——要不要我读一下上面的字？</li>
-<li><strong>你</strong>：不用念。字改成「今天看病也不哭」。打印吧。</li>
-<li><strong>设备</strong>：已送打。一份在打印机队列里。</li>
+<li><strong>你</strong>：客厅灯调暗一点。明天带她去看牙，帮我查查还缺什么东西；再给她打一张小奖状，就写今天很勇敢。</li>
+<li><strong>设备</strong>：灯调好了，看牙清单我先在后台帮你理着。奖状我按「今天很勇敢」先画一版儿童插画，你看过没问题我再发给桌上的儿童打印机。</li>
+<li class="beat">（孩子凑过来问：奖状上有小恐龙吗？）</li>
+<li><strong>你</strong>：加只小恐龙。清单先别保存，我先看奖状。</li>
+<li><strong>设备</strong>：好，清单先暂存不写。带小恐龙的新版画好了，屏幕上能看到了——要我把上面的字念一遍吗？</li>
+<li><strong>你</strong>：不用念，把字改成「今天看病也不哭」，直接打出来吧。</li>
+<li><strong>设备</strong>：改好了，已经发进打印机队列，马上出纸。</li>
 </ul>
-<h3>对话之后的执行链路</h3>
-<pre class="chain"><code>语音识别
-  → 意图分发
-      ├─ device.control(light…)                 ✅
-      └─ Harness（可与 L2 同栈，或更薄的「生成流水线」）
-            → calendar + 备注 → 清单草稿（可被你叫停）
-            → image.gen(勇敢 + 恐龙 + 文案迭代)   ✅
-            → 等你接受（「打印吧」= 批准）
-            → printer.job(儿童打印机)            ✅ 物理闭环
-            → notes.save                         ⏸ 你说了先别写</code></pre>
+<h3>背后跑了什么</h3>
+<pre class="chain"><code>语音识别（ASR）
+  → 意图路由
+      ├─ device.control(客厅灯, 30%)          ✅ 立刻执行
+      └─ 后台流水线（可独立搭轻量生成流，也可与 L2 共用一套 Harness）
+            → 整理看牙清单草稿                ⏸ 你喊了先别存，保持暂存
+            → image.gen(奖状 + 小恐龙 + 改字) ✅ 多轮生成与修改
+            → 等你明确确认（「直接打出来」）
+            → printer.job(儿童打印机)         ✅ 真正吐纸，完成物理落地</code></pre>
 </div>
-<p>儿童打印机「一句话生图并打印」，就是典型 L3。它可以叠在很薄的中控上（几乎只做生成+外设），也可以和 L2 的 harness <strong>同在</strong>：先办事，再生成，再落地。</p>
+<p>市面上卖得不错的儿童“一句话生图打印机”，就是很典型的 L3 产品。在架构上，L3 并不一定要背着一整套复杂的 L2 通用 Agent——它可以搭在一个很薄的中控上，专门把“听懂需求 → 生图 → 打印”这条专线跑稳；也可以和 L2 叠在一起，既能查资料办事，又能生成和输出实物。商业上，L3 往往能靠硬件溢价、耗材或生成额度赚回成本。</p>
 </section>
 </div>
 <section id="compare">
-<h2>对照一张表</h2>
-<div class="table-wrap">
-<table>
-<caption>同一句话。听到的、链路里多出来的、常见代价感。</caption>
-<thead><tr><th scope="col">层级</th><th scope="col">你听到的</th><th scope="col">链路里多出来的</th><th scope="col">常见代价感</th></tr></thead>
-<tbody>
-<tr><th scope="row">L1</th><td>控灯、答日程、奖状被推回 App</td><td>意图分发，无复杂 harness</td><td>1～10 元/台/年；有 &lt;5 元终身</td></tr>
-<tr><th scope="row">L2</th><td>控灯 + 整理并写入清单；奖状做不到就说清</td><td>工具、记忆、多步、确认后提交</td><td>「能办事」的运行时</td></tr>
-<tr><th scope="row">L3</th><td>控灯 +（可选清单）+ 生图迭代 + 打印</td><td>生成模型 + 外设通道 + 接受后再执行</td><td>生成与耗材/外设，可叠 L1 或 L2</td></tr>
-</tbody>
-</table>
-</div>
+<h2>一张表看清三档差别</h2>
+<div class="table-wrap"><table><caption>用户的实际体验、后台多出来的组件、主要成本与收费方式。</caption><thead><tr><th scope="col">层级</th><th scope="col">用户的实际体验</th><th scope="col">后台多出来的组件</th><th scope="col">主要成本与收费方式</th></tr></thead><tbody><tr><th scope="row">L1</th><td>调灯、查一条日程；复杂活让你回 App 弄</td><td>意图路由，无复杂任务后台</td><td>常见授权 1～10 元/台/年；也有 &lt;5 元终身买断</td></tr><tr><th scope="row">L2</th><td>调灯 + 跨工具查缺口并确认落盘；做不到的直说</td><td>工具调用、上下文记忆、多步执行与确认机制</td><td>贵在“能办事”的模型与运行时开销，靠溢价或服务订阅回收</td></tr><tr><th scope="row">L3</th><td>调灯 +（可选办事）+ 多轮改图并打印出来</td><td>生成模型 + 外设通道 + 确认后再驱动物理输出</td><td>生成调用 + 外设/耗材成本，可单独叠在 L1 上，也可叠加 L2</td></tr></tbody></table></div>
 </section>
 <section id="read">
-<h2>往后读案例时，先问三句</h2>
+<h2>以后看 AI 硬件产品，先问这三个问题</h2>
+<p>碰到一款宣传“搭载大模型”的新硬件，先拿下面三句话过一遍：</p>
 <ol>
-<li>入口是不是语音（或极简界面）？</li>
-<li>有没有 harness——能不能把多步任务做完，而不只是答一句？</li>
-<li>有没有生成或物理输出闭环？</li>
+<li>入口是不是语音，或者极简按键/屏幕交互？</li>
+<li>背后有没有能跑多步任务的后台框架（Harness），还是只停在一问一答和开关控制？</li>
+<li>有没有接内容生成模型，或者连上真实外设产出实体结果？</li>
 </ol>
-<p>卡片上写「AI 在哪」，尽量落到 <strong>L1 / L2 / L3（可叠加）</strong>，别只写「带 AI」。</p>
+<p>问完这三句，基本就能看清它是 L1、L2、L3 还是组合方案，评估成本和商业空间时心里就有了底。</p>
 </section>
 <section id="l2-deep">
-<h2>附录 · L2 深挖：改口、旧画面、晚一点播报</h2>
-<p class="appendix-note">上面那张表把厚度分开了。真要做成 L2，还有几件容易混在一起的事：人改口时，后台那步做没做完；「这里」是不是模型刚看到的那张图；结果写好了，要不要立刻念出来。这些仍算在 L2 里，价位也还是上面那一栏。</p>
-<p>例子换回一台偶尔断连的标签打印机。仍然是假设，好把机制说具体。</p>
+<h2>工程深水区：真正做 L2 时，最容易踩的四个坑</h2>
+<p>分清三档只是选型的第一步。真到了研发阶段，你会发现 L1 已经非常成熟，L3 如果只做垂直专线也比较可控；最难做稳、最容易在 Demo 之外翻车的，其实是 L2。</p>
+<p>原因很直接：只要助手开始替你读文件、查资料、改数据，<strong>你说话的节奏</strong>和<strong>程序干活的节奏</strong>就脱节了。为了把后台机制讲透，同时和体验中心里的能力实验室 Demo 对齐，下面我们换到一个更贴近真实开发的办公任务——<strong>检查一台偶尔断连的标签打印机，并用语音加拍照让助手整理一份排查清单（<code>inspection.md</code>）</strong>。顺着这一趟活，看看后台运行时必须解决的四个工程问题。</p>
 <section id="task">
-<h2>一句补充之后</h2>
-<p>假设你刚检查完办公室里那台偶尔断连的标签打印机。电源灯一直亮着，接口处有没有接触不良，还没查清。你录下观察，拍了两张照片，回到电脑旁，把转写好的记录和照片放进同一个目录。这是本文设定的情境，接下来想让语音助手帮忙整理一份检查清单。</p>
-<p>你说：「把记录整理一下，先别保存。」助手开始复述。听了两句，你觉得没必要从头听，便打断它：「不用念，只留下还没确认的地方。」</p>
-<p>这句话很短，却同时改变了两件事。耳机里的声音应该停下来，清单的内容也得跟着改。正在整理记录的程序可能已经走到一半，它收到修改了吗？刚才生成的那份初稿还算数吗？</p>
-<p>如果只是聊天，这些细节不太显眼。补充的话进入上下文，下一句回答就可以接上。但一旦助手开始读文件、调用工具、准备保存结果，对话之外便有了正在发生的事情。你说话的速度，往往比这些事情完成的速度快。</p>
-<p>一种省事的做法是让用户等着：工具跑完，助手再听下一句话。这样容易安排程序，却很难让人愿意一直用。人在等待时会想到补充条件，也会发现刚才说错了。尤其戴着耳机、手里还做着别的事时，没人想为了修改一个要求，先听完一段过时的回答。</p>
-<p>允许插话以后，麻烦才显出来。播放可以停下来，已经发出的请求却未必收得回来。前台答一句「好的」只花很短时间，后台可能仍在按旧要求整理文件。用户能听见的部分与机器实际在做的部分，由此出现了距离。</p>
+<h3>问题起点：你说话的速度，比工具跑完的速度快</h3>
+<p>假设你刚查完办公室里那台偶尔断连的标签打印机。电源灯一直亮着，但接口是不是接触不良，现场还没法下结论。你录了一段口述、拍了两张照片，回到电脑前把转写稿和照片放进同一个文件夹，准备让语音助手整理一份排查清单。</p>
+<p>你开口说：「把记录整理一下，先别保存。」助手开始往外念整理好的草稿。才听了两句，你觉得没必要从头听完，直接打断它：「别念了，只留下还没确认的地方。」</p>
+<p>这句很短的插话，其实同时改了两件事：耳机里的播报要立刻停住，后台清单的内容范围也要跟着变。可后台程序可能已经跑到一半了——它收到你的新要求了吗？刚才已经算出来的那份完整初稿，还算不算数？</p>
+<p>如果只是做聊天机器人，这类问题几乎看不出来，因为补充的话塞进对话记录，下一句顺着答就行。但 L2 的助手已经在读文件、调工具、准备写盘了，人说一句话只要两秒，后台跑一轮工具往往要十几秒。</p>
+<p>最省事的写法当然是锁死界面，逼用户等工具跑完再开口。代码是好写了，但产品没人愿意用——戴着耳机、手里还忙着别的活时，没人想为了改一个小要求，被迫听完半分钟过时的回答。可一旦放开随时插话，麻烦就暴露出来了：声音停下来只要几十毫秒，已经发出去的后台任务却没那么容易收回来。前台嘴上回一句“好的”极快，后台却可能还在按旧要求干活——用户听到的和机器实际在做的，从这里开始劈叉。</p>
 </section>
 <section id="voice">
-<h2>让对话继续，得有人记住那件没做完的事</h2>
-<p>qwen-audio-agent 值得拿来讨论，正因为它试着处理这段距离。用它搭一个纯语音原型，可以让电脑承载服务，麦克风和耳机负责交谈，再接一个已经配置好的后台 Agent，去读记录、整理内容和生成文件。实时语音模型留在对话里，不必等整个整理过程结束才回应用户。</p>
-<p>这并不意味着只要听到「正在处理」，后台就已经开工。按项目的设计，前台确认受理之前，运行时要先创建任务记录。后台接到工作以后，结果也得沿着这项任务的关联返回。把工作交给另一个程序，只能说明委派发生了；那个程序最后有没有产出文件，还要继续等它的结果。<a href="#source-audio">[1]</a></p>
-<p id="layers" class="anchor">这里便能看出编排运行时的用处。实时语音前台负责听懂刚才的补充，后台负责整理文件，中间的程序记着这份清单做到哪一步、现在按什么要求做、有没有在等批准。它把对话中的变化送到对应的工作上，再把执行的进展带回来。所谓「中间这一层」，做的是这些具体的协调。</p>
-<p>这层协调未必还需要一个大模型。给任务一个身份，保存状态，核对回执，很多工作适合由普通程序完成。模型仍然要理解「只留没确认的」指什么；但它说出「已经改好」，不能代替程序确认后台确实收到了修改。</p>
-<p>如果拿这个项目复现开头的情境，可以先只给它一份无敏感信息的文字记录，让后台在测试目录里生成 <code>inspection.md</code>。这里用纯语音下达要求，照片暂时不参与。一次把录音、视觉、设备控制都接上，出了问题反而难以知道是哪段链路没通。</p>
-<p id="tools" class="anchor">整理所需的工具可以逐步加进去。例如，Bailian CLI 负责把录音转成文字，Qwen-MM-Plugins 帮忙读图片或抽取视频帧，后台再据此起草清单。每个工具多解决了一步，也多了一个可能等待或失败的地方。短任务用一次明确的调用就够了；需要反复查材料的工作，才更值得交给能够持续执行的后台。</p>
-<p class="demo-note">可以先在<a href="app/#/lab/voice">纯语音任务演练</a>里试着停播、改要求和取消。网页用按钮代替说话，展示的是本地状态变化，不会收音或连接真实模型。</p>
+<h3>坑 1：边聊边干活，谁来记住那件没做完的事？</h3>
+<p>开源项目 <code>qwen-audio-agent</code> 值得拿出来拆解，就是因为它专门在解决这种“前台聊得顺、后台干得稳”的配合问题。搭一个纯语音原型时，由电脑承载 Gateway 服务，麦克风和耳机连着实时语音模型负责持续交谈，读记录、整理文本、写文件的活则交给后台配置好的 Agent 去异步跑。用户不用干等任务结束就能继续说话。</p>
+<p>但前台绝对不能一听懂需求，就随口回一句“正在处理”。按项目设计，前台答应受理之前，运行时必须先建一条带编号的任务记录；后台接活之后，产出也必须沿着这条任务关联送回来。把活派给另一个程序，只说明“交办出去了”，最后到底有没有生成文件，得等回执确认。<a href="#source-audio">[1]</a></p>
+<p id="layers" class="anchor">这里就是<strong>编排运行时</strong>存在的意义。实时语音前台负责听懂你刚补充的要求，后台负责查文件和写清单，夹在中间的编排程序干的是几件朴素但关键的协调活：记着这份清单做到哪一步了、当前生效的是哪一版要求、是不是正卡在等你批准、新插进来的指令该转给哪个正在跑的任务。</p>
+<p>而且这层协调没必要全压给大模型。给任务编号、维护状态、核对回执，用确定性的普通代码反而最可靠。大模型负责理解“只留没确认的”是什么意思，但它嘴上说出“已经改好了”，不能代替程序确认后台真的收到了修改。</p>
+<p>如果想照这个场景自己动手复现，建议先别把录音、看图、控设备一股脑全接上，否则出了问题很难排查断在哪一段。最稳的起步方式，是先放一份不含敏感信息的纯文字记录，只用纯语音让后台在测试目录里生成 <code>inspection.md</code>。</p>
+<p id="tools" class="anchor">跑通主链路之后，再把工具一个个接进去：比如用 <strong>Bailian CLI</strong> 把现场录音转成文字，用 <strong>Qwen-MM-Plugins</strong> 读图片或抽视频帧，后台再汇总起草清单。记住一条工程经验：每多接一个工具，就多一个可能排队或报错的环节。一次调用就能拿结果的短活，直接单次执行就行；只有需要反复翻材料、多步整理的活，才值得交给长驻后台。</p>
+<p class="demo-note">可以先在 <a href="app/#/lab/voice">纯语音任务演练</a> 里体验停播、改要求和取消。网页用按钮代替说话，展示的是本地状态流转，不会真的收音，也不会连接付费模型。</p>
 </section>
 <section id="state">
-<h2>改口以后，已经开始的工作怎么办</h2>
-<p>回到那份检查记录。最初的要求是整理全部观察，后来改成了只保留待确认项。假如初稿刚好在这时返回，它可能写得很完整，却已经不适合交给用户了。再让前台润色一下措辞，也解决不了内容范围过时的问题。</p>
-<p>一种处理办法，是给每次修改留个版本标记。第一份初稿属于旧要求，可以暂存为历史，等按新要求整理的结果回来后，再交付新版。已经读出的记录、已经找到的证据未必需要丢掉，能复用就不必重查。这样节省时间和调用成本，代价是程序必须记清楚哪些材料还能用，哪些结论需要重做。</p>
-<p>实际接入时，还得看后台支持怎样的修改。有的能在执行中接受新指令，有的只能结束当前步骤后继续，有的需要另开一次尝试。qwen-audio-agent 会把调整送向已关联的任务；能否在执行中改变工作，取决于后台的能力。聊天里补上一句要求，并不会自动让所有工具请求改变方向。<a href="#source-audio">[1]</a></p>
-<p>保存文件又多了一层等待。开头说过「先别保存」，那么清单即使已经整理好，也应该停在预览处。此时询问「是否保存到 inspection.md」，用户才能判断接下来会发生什么。如果批准后又改了内容，也得核对这次批准是否仍适用于新版本。实现这样的流程，需要把批准和具体的文件操作关联起来，单靠模型记住一句提醒并不稳妥。</p>
-<p>至于「不用念了」和「这件事不做了」，两种意思必须分开。前一句只需要停止播报，整理工作可以继续。后一句则要把取消请求送给后台，等它确认后，才能告诉用户已经取消。qwen-audio-agent 为这段间隙保留了取消中的状态，避免把口头应答当成执行结果。<a href="#source-audio">[1]</a></p>
-<p>即便收到了取消确认，也不能假定此前什么都没发生。文件可能已经写出，外部消息可能已经发走；这些事得另外核对。重试同样如此。一次调用超时，只能说明这边没有及时收到结果，并不能证明对方没有做过。若不先检查就再试一次，用户的一句话可能留下两份文件，甚至触发两次操作。</p>
+<h3>坑 2：中途改口、喊停或超时重试，后台怎么办？</h3>
+<p>回到那份排查记录。你最开始要整理全部观察，中途改成了只留待确认项。如果按旧要求整理好的初稿刚好在这时候返回，哪怕写得再工整，也已经不符合最新要求了——光靠前台换个说法念出来，解决不了内容范围过时的问题。</p>
+<ul>
+<li><strong>给需求变更打版本号</strong>：把按旧要求返回的初稿归进历史记录，等按新要求整理出的结果回来后再交付。之前已经读出来的原文件和证据尽量复用，省得重查浪费时间和调用费，但程序必须记清哪些原始材料还能用、哪些结论需要重做。</li>
+<li><strong>别假设所有后台都能半路掉头</strong>：<code>qwen-audio-agent</code> 会把补充指令送往已经关联的任务，但后台能不能在执行中途改方向，取决于后台自身的能力——有的支持边跑边改，有的得等当前步骤收尾，有的只能另起一轮。聊天里补了一句，不会自动让底下的工具调用全部转向。<a href="#source-audio">[1]</a></li>
+<li><strong>写盘和外发必须过“批准门”</strong>：你开头明确说过“先别保存”，清单整理完了也必须停在预览态，明确问一句“要不要保存到 <code>inspection.md</code>”再写文件。要是批准之后你又改了内容，旧批准就得失效重问。这层保护必须由代码把“批准记录”和“具体文件操作”绑在一起，不能指望靠提示词让模型自觉记住。</li>
+<li><strong>分清“别念了”和“不干了”，重试前先核对</strong>：“不用念了”只是停掉播报，后台整理照常进行；“这件事不做了”才是真取消——必须把取消请求发给后台，先挂起在“取消中”状态，等后台明确确认后再告诉用户已经取消（<code>qwen-audio-agent</code> 专门留了这层状态，避免口头答应当成执行结果）<a href="#source-audio">[1]</a>。另外，就算收到取消确认，也别假定之前毫无副作用（文件可能已经写出、外部消息可能已经发走），得另外核对。接口超时也同理：超时只代表没及时收到回音，不代表对面没干过，不检查就直接重试，很容易写出两份文件或重复触发外部操作。</li>
+</ul>
 </section>
 <section id="visual">
-<h2>它看见的，可能还是上一张照片</h2>
-<p>文字清单整理到一半，你想起目录里还有照片，于是在屏幕上打开它们。第一张拍的是打印机铭牌，第二张是接口近景。你切到第二张，说：「这里看不清，把这个也记到待确认项里。」</p>
-<p>人坐在同一台电脑前，通常知道「这里」是哪儿。模型未必知道。它收到的截图也许还停在铭牌那张，语音却已经在说接口。这样的回答可能语句通顺，甚至把上一张图描述得很准确，但用在眼前这件事上就是错的。</p>
-<p>Qwen-Live-Harness 提供了一个带视觉上下文的接入例子。在 Mac 上，由桌面 Host 处理麦克风、屏幕或摄像头的授权与采集，再交给后台 daemon 连接模型和工具。选择 On Demand 时，一次截图由独立的视觉子智能体分析，结论回到主对话；选择 Live Feed，则持续把画面送给主模型。<a href="#source-live">[2]</a></p>
-<p>对于这两张检查照片，按需截图已经很有用。打开接口图以后，明确请它看当前画面，再讨论哪些地方无法确认。持续送图可以少一次提醒，但不会消除时间差。项目默认的 Live Feed 是每秒一帧、720p，窗口切换或短暂出现的内容仍可能漏掉。采集越频繁，传输和推理的负担也越重，而且用户得更留意屏幕上还有什么会被带进去。</p>
-<p>因此，做产品时值得把截图的来源和时间留下来。若用户已经换了照片，或者距离取样过去了较久，就重新取一张，再让后台继续。这会多一点等待，却能让人发现助手依据的是旧画面。本站的视觉演练还会让旧批准和旧结果随着画面变化失效，这是演示一种可采用的协调方式，不能据此推断上游已经保证所有屏幕操作都如此处理。</p>
-<p>看见接口图之后，下一步依然只是补充清单。要把清单写成文件，仍需接入有执行能力的后台；要把它发送给别人，又是另一项需要授权的操作。屏幕访问权限只解决了输入从哪里来，并没有一并回答这些问题。</p>
-<p class="demo-note"><a href="app/#/lab/visual">视觉上下文演练</a>里可以切换两张示意图，观察画面过期后任务如何暂停。它使用本仓预制图片，不读取当前屏幕；实际 Mac 上的看屏步骤见文末开发指南。</p>
+<h3>坑 3：你已经切到下一张图，它看到的还是上一张</h3>
+<p>文字清单整理到一半，你想起文件夹里还有照片，就在电脑上点开看。第一张拍的是打印机铭牌，第二张是接口特写。你切到第二张，对着麦克风说：「这里看不清，把这个也记进待确认项里。」</p>
+<p>人坐在屏幕前，自然知道“这里”指接口；模型未必知道。它手里拿到的截图可能还停在上一张铭牌照，语音却已经在聊接口了。这时候模型给出的回答往往句句通顺，甚至把铭牌描述得很准，但放在眼下这件事上就是彻头彻尾的错位。</p>
+<p><code>Qwen-Live-Harness</code> 给了一套带视觉输入的参考做法：在 Mac 上，由桌面 Host 负责麦克风、屏幕和摄像头的授权与采集，再交给后台 daemon 连接模型和工具。它区分了两种看屏模式：<a href="#source-live">[2]</a></p>
+<ul>
+<li><strong>按需截图（On Demand）</strong>：需要看的时候截一次图，交给独立的视觉子智能体分析，再把结论带回主对话；</li>
+<li><strong>持续推流（Live Feed）</strong>：把画面持续送进主模型，默认 1 帧/秒、720p。</li>
+</ul>
+<p>具体到排查这两张照片，按需截图其实更稳妥：切到接口图后，明确让它看当前画面再讨论。持续推流虽然能少说一句提醒，但消灭不了时间差——每秒一帧的采样下，快速切窗口或一闪而过的画面照样会漏，而且传输、推理开销和屏幕上带入无关隐私的风险都会显著增加。</p>
+<p>因此做带视觉的硬件产品时，最好把每张截图的来源和采集时间一起记下来。一旦发现用户换了画面，或者距离上次采样已经过去太久，就重新采一张再让后台继续。多等一两秒，换来的是不会拿旧图胡说。顺带说明，本站的视觉演练里还演示了“画面变化后，旧批准和旧结果自动作废”的协调方式，这是推荐的工程实践，不能据此推断上游项目默认对所有屏幕操作都做了这层处理。</p>
+<p>最后别忘了权限边界：看到接口图之后，下一步仍只是补充清单。要把清单写成文件，靠的是后台执行能力；要把文件发给别人，又涉及另一项外发授权。拿到屏幕采集权限只解决了“怎么输入”，并没有自动解决执行与授权问题。</p>
+<p class="demo-note">可以在 <a href="app/#/lab/visual">视觉上下文演练</a> 里手动切换两张示意图，观察画面过期后任务如何暂停。页面用的是本仓预制图片，不会读取你的真实屏幕；Mac 上的真实看屏配置见文末说明。</p>
 </section>
 <section id="delivery">
-<h2>清单写好了，还得等一个合适的时机</h2>
-<p>假设你已经核对预览并允许保存。后台写好了文件，偏偏这时旁边有人来问打印机的情况，你正戴着耳机和他讲话。助手如果立刻把清单念出来，就会打断交谈；如果一直安静，你又可能以为刚才的任务没有做完。</p>
-<p>qwen-audio-agent 把结果回到对话与开始播放分开处理。用户正在讲话，或者已有一段响应在播放时，结果先等一个合适的窗口。音频实际开始播放后，客户端会回传确认；只有服务端生成了声音，还不足以说明耳机已经播出来。已经开始播报的结果，也不会因为中途被打断就一遍遍从头重念。<a href="#source-audio">[1]</a></p>
-<p>这个回执仍然有边界。它表示播放开始，不能证明用户听完，更不能代替用户同意文件内容。对这份检查清单来说，留下一个随时能打开的文件入口，往往比要求人把整段播报听完更合适。短通知可以稍后说，详细内容可以之后看。</p>
-<p>视觉助手也会遇到同样的选择。Qwen-Live-Harness 的主动观察会把通知排队，等当前对话和播放结束后再播报。这适合一般提醒，却不能拿来保证紧急告警一定及时到达。采样、推理和等待播放都需要时间，产品得按用途决定能等多久。<a href="#source-live">[2]</a></p>
-<p id="acceptance" class="anchor">到这里，那台打印机是否真的接触不良，仍然需要人检查。助手能完成的，是把已经看到的情况与尚未确认的地方分清，按修改后的要求保存，并把文件送回到用户手边。打开清单时，那一行应当写着「接口状态待核对」，而不是替一张模糊的照片下结论。</p>
+<h3>坑 4：活干完了，什么时候开口念出来？</h3>
+<p>假设你核对完预览，同意保存文件。几秒后后台写好了，偏偏这时旁边有同事过来问打印机的事，你戴着耳机正跟人聊天。这时候助手如果立刻把清单念出来，会直接打断你和同事对话；如果一直保持安静，你又以为刚才那件事还没办完。</p>
+<p><code>qwen-audio-agent</code> 的处理办法，是把<strong>“结果回到会话”</strong>和<strong>“耳机开始播放”</strong>拆开管。检测到你正在说话，或者耳机里正在播另一段回复时，新结果先在队列里等一个空档；音频真正开始播放后，客户端会往回发确认回执——因为服务端把语音合成出来了，不代表耳机真的放到了用户耳朵里。而且已经开始念的结果，如果中途被你开口打断，也不会傻傻地从头一遍遍重念。<a href="#source-audio">[1]</a></p>
+<p>不过这个播放回执也有边界：它只说明“开始播了”，不能证明你从头听完，更不能当成你认可了文件内容。像设备排查清单这种信息量大的结果，留一个随时能点开的文件入口，往往比硬让人听完一整段语音合理得多——短通知等空档口头提一句，详细内容回头自己看。</p>
+<p>带视觉的主动提醒也面对同样的取舍。<code>Qwen-Live-Harness</code> 的主动观察同样会把通知排队，等当前对话和播报结束后再播出来 <a href="#source-live">[2]</a>。这用来做普通提醒很克制，但不能指望它保证强时效的紧急告警一定秒级到达——画面采样、模型推理加上等待播报空档全都要花时间，产品设计时得按真实用途定好延迟底线。</p>
+<p id="acceptance" class="anchor">走到这一步，那台打印机接口到底有没有接触不良，最终还是要人去查。一个做到位的 L2 语音硬件，能替你把已经看到的事实和尚未确认的疑点分清、跟着你的改口及时调整、经过你确认再写盘，并在合适的时候把文件交到你手边——打开 <code>inspection.md</code>，那一行老老实实写着「接口状态待核对」，而不是对着一张模糊的照片替你下结论。</p>
 </section>
 </section>
 <section id="sources" class="developer-note">
-<h2>留给准备动手的读者</h2>
-<p>附录里的打印机检查是一个假设任务。版本关联、旧批准失效和画面过期策略是本文的集成建议，本站 Demo 用本地状态逻辑演示这些做法，不代表已经接通上游服务。网页和 Node runner 均无模型请求；真实本地路径见<a href="https://github.com/smile-xuc/bringup/blob/master/solutions/by-solution/12-agent-capabilities.md">四组能力开发指南</a>，其中另有 <a href="app/#/lab/cli">CLI 命令模板</a>和<a href="app/#/lab/media">媒体证据演练</a>。</p>
-<p>纯语音方案可从电脑上的 Gateway、WebUI 麦克风和已配置的 Qwen Code 后台开始。<code>AGENT_PROTOCOL=none</code> 只用于前台聊天，不执行后台任务。本文依据 main 提交 <code>d2a8dc4</code>；仓内 Demo C / D 使用已发布的 npm 2.0.1，默认模型和前台 Key 变量有所不同。安装时沿同一条版本路径操作；<code>/api/health</code> 返回正常，也不代表一次任务已经成功。</p>
-<p>视觉方案的完整桌面路径需要 macOS 12+、Node.js ≥22.13；源码构建还需 Xcode 命令行工具，Host 与 daemon 要配套。项目的主动观察按每秒一帧、每轮两秒运行；记忆虽保存在本地，整理与向量化仍会调用配置的模型服务。具体设置和依赖以固定源码及开发指南为准。</p>
-<p>CLI 接受本地媒体路径时可能上传临时服务存储。MM core 原生媒体工具不另发模型请求，但宿主理解图像仍可能走云端并计费。本文没有付费模型、真实语音、macOS Host 或整机实测；已做与未做的检查见<a href="https://github.com/smile-xuc/bringup/blob/master/internal/AGENT_ITERATION_VALIDATION.md">验收记录</a>。</p>
-<details class="sources" open><summary>源码与延伸阅读</summary><ol>
-<li id="source-audio"><a href="https://github.com/QwenAudio/qwen-audio-agent/blob/d2a8dc45b9b49d560c876eb7ed449eb9b90df1b9/docs/architecture/deep-dive.zh.md">qwen-audio-agent 架构说明</a>：任务关联、修改、权限、确认式取消与播放回执；<a href="https://github.com/QwenAudio/qwen-audio-agent/blob/d2a8dc45b9b49d560c876eb7ed449eb9b90df1b9/docs/getting-started/quickstart.zh.md">快速开始</a>；<a href="https://github.com/QwenAudio/qwen-audio-agent/blob/d2a8dc45b9b49d560c876eb7ed449eb9b90df1b9/docs/contract.md">Gateway contract</a>。<span id="source-quickstart"></span></li>
-<li id="source-live"><a href="https://github.com/QwenLM/Qwen-Live-Harness/blob/b2d17b8706b226ff7792683ecd8f050f18f9752e/README_ZH.md">Qwen-Live-Harness 项目说明</a>：平台要求、视觉输入、主动观察与本地记忆。</li>
-<li id="source-cli"><a href="https://github.com/modelstudioai/cli/blob/3c8031f4d994c30820eb4d145d9404ba4a0acd39/skills/bailian-gen/SKILL.md">Bailian CLI 媒体命令与上传约定</a>；<a id="source-mm" href="https://github.com/QwenLM/Qwen-MM-Plugins/blob/d7ca19a9c8b60f02a86350706ff5e19095c33850/src/capabilities/core/skill/SKILL.md">Qwen-MM-Plugins core 工具说明</a>。</li>
-</ol><p>源码复核日期：2026-10-25。上面的具体时序用于解释机制，不是产品效果或性能测量。</p></details>
+<h2>如果你想自己动手复现：环境与边界说明</h2>
+<p><strong>演示范围说明</strong>：下半篇的标签打印机排查是用来讲透机制的示范场景。文中提到的版本关联、旧批准失效和画面过期策略属于推荐的集成做法，本站 Demo 只用本地状态逻辑演练这些流程，并不代表网页已经接通真实上游服务。网页和 Node runner 都不发起付费模型请求；完整本地开发路线见 <a href="https://github.com/smile-xuc/bringup/blob/master/solutions/by-solution/12-agent-capabilities.md">四组能力开发指南</a>，里面还配套了 <a href="app/#/lab/cli">CLI 命令模板</a> 和 <a href="app/#/lab/media">媒体证据演练</a>。</p>
+<p><strong>纯语音路径（<code>qwen-audio-agent</code>）</strong>：可从电脑上的 Gateway、WebUI 麦克风和已配置的 Qwen Code 后台开始搭。注意 <code>AGENT_PROTOCOL=none</code> 仅用于前台聊天，不会执行后台任务；本文机制核对依据仓库 <code>main</code> 分支提交 <code>d2a8dc4</code>，而 Bringup 仓内 Demo C / D 使用的是已发布的 npm <code>2.0.1</code>，默认模型和前台 Key 变量名有所不同，搭建时请沿同一版本路径操作。另外，<code>/api/health</code> 返回正常只代表服务在线，不代表一次完整任务已经跑通。</p>
+<p><strong>看屏视觉路径（<code>Qwen-Live-Harness</code>）</strong>：完整桌面路径需要 macOS 12+ 与 Node.js ≥22.13；源码构建还需安装 Xcode 命令行工具，且桌面 Host 与后台 daemon 版本需配套。主动观察默认按每秒 1 帧、每轮 2 秒运行；记忆虽然存在本地，但整理与向量化依然会调用配置的模型服务，具体设置以固定源码和开发指南为准。</p>
+<p><strong>工具上传与验证边界</strong>：Bailian CLI 接收本地媒体路径时可能会上传至临时服务存储；Qwen-MM-Plugins 的 <code>core</code> 原生工具本身不另发模型请求，但宿主多模态模型读图仍可能走云端计费。另附说明：本文不含付费模型调用、真实语音声学、macOS Host 或整机实测；已覆盖与未覆盖的验证清单见 <a href="https://github.com/smile-xuc/bringup/blob/master/internal/AGENT_ITERATION_VALIDATION.md">验收记录</a>。</p>
+<details class="sources" open><summary>源码与延伸阅读</summary><ol><li id="source-audio"><a href="https://github.com/QwenAudio/qwen-audio-agent/blob/d2a8dc45b9b49d560c876eb7ed449eb9b90df1b9/docs/architecture/deep-dive.zh.md">qwen-audio-agent 架构说明</a>（任务关联、修改、权限、确认式取消与播放回执）、<a href="https://github.com/QwenAudio/qwen-audio-agent/blob/d2a8dc45b9b49d560c876eb7ed449eb9b90df1b9/docs/getting-started/quickstart.zh.md">快速开始</a>、<a href="https://github.com/QwenAudio/qwen-audio-agent/blob/d2a8dc45b9b49d560c876eb7ed449eb9b90df1b9/docs/contract.md">Gateway contract</a>。<span id="source-quickstart"></span></li><li id="source-live"><a href="https://github.com/QwenLM/Qwen-Live-Harness/blob/b2d17b8706b226ff7792683ecd8f050f18f9752e/README_ZH.md">Qwen-Live-Harness 项目说明</a>（平台要求、视觉输入、主动观察与本地记忆）。</li><li id="source-cli"><a href="https://github.com/modelstudioai/cli/blob/3c8031f4d994c30820eb4d145d9404ba4a0acd39/skills/bailian-gen/SKILL.md">Bailian CLI 媒体命令与上传约定</a>；<a id="source-mm" href="https://github.com/QwenLM/Qwen-MM-Plugins/blob/d7ca19a9c8b60f02a86350706ff5e19095c33850/src/capabilities/core/skill/SKILL.md">Qwen-MM-Plugins core 工具说明</a>。</li></ol><p>源码复核日期：2026-10-25；文中时序用于解释机制，非实测性能基准。</p></details>
 </section>
 <p class="meta"><a href="https://github.com/smile-xuc/bringup/blob/master/README.md#ai-硬件方案分层">返回 AI 硬件方案分层</a> · <a href="omni-runtime-host.html">继续阅读：多模态 Runtime Host</a> · <a href="index.html#deep-title">返回原理阅读</a></p>
 </main></div>

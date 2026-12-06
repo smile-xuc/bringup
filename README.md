@@ -18,7 +18,7 @@
 [![demo-smoke](https://github.com/smile-xuc/bringup/actions/workflows/demo-smoke.yml/badge.svg)](https://github.com/smile-xuc/bringup/actions/workflows/demo-smoke.yml)
 [![pages](https://github.com/smile-xuc/bringup/actions/workflows/pages.yml/badge.svg)](https://github.com/smile-xuc/bringup/actions/workflows/pages.yml)
 
-[广场全景](#广场全景总览) · [选型速查](#选型与算账速查) · [动手验证](#在线体验与原型验证) · [生态追踪](#生态雷达与深度原理) · [九大品类](#热门品类) · [参与贡献](#参与贡献)
+[广场全景](#广场全景总览) · [立项参考](#选型与算账速查) · [在线体验](#在线体验与原型验证) · [真机与开源](#生态雷达与深度原理) · [热门品类](#热门品类) · [参与贡献](#参与贡献)
 
 </div>
 
@@ -38,13 +38,13 @@
 
 | 广场模块 | 当前规模 | 维度 | 你能拿到什么 | 直达入口 |
 |---|---|:-:|---|---|
-| **九大品类商业与工程全案** | **9** 品类 × **6** 篇 = **54 篇** | 选型速查 | 市场规模、付费锚点、推荐架构、BOM 与云端算账、案例与合规 FAQ | [`solutions/by-category/`](./solutions/by-category/) |
-| **跨品类技术栈与延迟实测** | **13 套**方案 + **5 路**实测 | 选型速查 | 千问 / 小智 / 主流模型对照 / 端云协同 / Harness，附毫秒级首字延迟横评 | [`solutions/by-solution/`](./solutions/by-solution/) · [`benchmark/`](./benchmark/) |
-| **硬件人必读 AI 通识** | **7 篇**专题 | 选型速查 | 开放权重授权、芯片带宽与参数量、KV Cache 量化、Token 计费、蒸馏、端云切分、记忆 | [`primer/`](./primer/) |
-| **在线体验与成本核账中心** | **9 路**回放 + 真跑 + 实验室 | 动手验证 | 免安装看样本回放；填自有 Key 网页真跑、实时看说对话、核对账单差额 | [打开体验中心 ↗](https://smile-xuc.github.io/bringup/app/) |
-| **标准参考 Demo 与硬件路线** | **9 个** Python Demo + **3 条** ESP32 | 动手验证 | `python3 run.py` 无 Key 自动离线 mock；附 3 条 ESP32 原型 BOM 与研发预算 | [百炼参考 demo](#百炼参考-demo) · [硬件路线 ↗](https://smile-xuc.github.io/bringup/app/#/hardware) |
-| **在售商业产品拆解库** | **138 款**产品卡 | 生态追踪 | 公开售价、AI 卖点、底层模型方案、商业模式，含停售/断服产品历史复盘 | [`awesome/commercial-products/`](./awesome/commercial-products/) |
-| **开源硬件雷达与原理长文** | **139+** 开源项目 + **4 篇**交互页 | 生态追踪 | 可搜索筛选的 GitHub 开源硬件索引 + Personal Agent / 语音三层厚度等可视化长文 | [在线检索雷达 ↗](https://smile-xuc.github.io/bringup/open-source.html) · [深度长文](#深度原理交互长文) |
+| **九大品类商业与工程全案** | **9** 品类 × **6** 篇 = **54 篇** | 立项参考 | 市场规模、付费锚点、推荐架构、BOM 与云端算账、案例与合规 FAQ | [`solutions/by-category/`](./solutions/by-category/) |
+| **跨品类技术栈与延迟实测** | **13 套**方案 + **5 路**实测 | 立项参考 | 千问 / 小智 / 主流模型对照 / 端云协同 / Harness，附毫秒级首字延迟横评 | [`solutions/by-solution/`](./solutions/by-solution/) · [`benchmark/`](./benchmark/) |
+| **硬件人必读 AI 通识** | **7 篇**专题 | 立项参考 | 开放权重授权、芯片带宽与参数量、KV Cache 量化、Token 计费、蒸馏、端云切分、记忆 | [`primer/`](./primer/) |
+| **在线体验与成本核账中心** | **9 路**回放 + 真跑 + 实验室 | 在线体验 | 免安装看样本回放；填自有 Key 网页真跑、实时看说对话、核对账单差额 | [打开体验中心 ↗](https://smile-xuc.github.io/bringup/app/) |
+| **标准参考 Demo 与硬件路线** | **9 个** Python Demo + **3 条** ESP32 | 在线体验 | `python3 run.py` 无 Key 自动离线 mock；附 3 条 ESP32 原型 BOM 与研发预算 | [百炼参考 demo](#百炼参考-demo) · [硬件路线 ↗](https://smile-xuc.github.io/bringup/app/#/hardware) |
+| **在售商业产品拆解库** | **138 款**产品卡 | 真机与开源 | 公开售价、AI 卖点、底层模型方案、商业模式，含停售/断服产品历史复盘 | [`awesome/commercial-products/`](./awesome/commercial-products/) |
+| **开源硬件雷达与原理长文** | **139+** 开源项目 + **4 篇**交互页 | 真机与开源 | 可搜索筛选的 GitHub 开源硬件索引 + Personal Agent / 语音三层厚度等可视化长文 | [在线检索雷达 ↗](https://smile-xuc.github.io/bringup/open-source.html) · [深度长文](#深度原理交互长文) |
 
 > **交叉阅读提示**：品牌商 / 产品经理建议按 **「品类」** 找市场与算账；开发者 / 架构师建议按 **「方案」** 选技术栈与跑 Demo。
 
@@ -187,7 +187,7 @@
 ### 把底层原理也弄明白：4 篇交互式深度长文
 
 1. **[Personal Agent 设备，会是什么样？](https://smile-xuc.github.io/bringup/personal-agent.html)** —— 围绕闭环、审批与凭证五块积木，横向对照七家公开机制（含 OpenMausBot）。
-2. **[同一句话，三种厚度：语音硬件后面到底差在哪？](https://smile-xuc.github.io/bringup/voice-agent-runtime.html)** —— 用同一句人话对比 L1 / L2 / L3 的前台对话、编排状态与后台执行。
+2. **[同样是对硬件说话，背后差在哪？看懂语音硬件的 L1、L2、L3](https://smile-xuc.github.io/bringup/voice-agent-runtime.html)** —— 同样说一句话，看清指令控制、Agent 办事和生成外设三档的差别，以及工程上最容易踩的四个坑。
 3. **[Qwen-Omni-Realtime + Harness 多模态实时交互方案](https://smile-xuc.github.io/bringup/omni-runtime-host.html)** —— 可视化拆解模型、Runtime Host 与硬件终端各自的职责边界。
 4. **[TurboQuant 解读：模型的「草稿纸」为什么会占满显存？](https://smile-xuc.github.io/bringup/kv-cache-quantization.html)** —— 用交互式滑块直观理解 KV Cache、长上下文与量化压缩。
 
