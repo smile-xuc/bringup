@@ -686,7 +686,6 @@ a.featured-card:active,a.cat-card:active { transform:scale(.992); }
   .bottom-nav { padding-inline:14px; }
   .nav-brand { justify-content:flex-start;padding-inline:10px; }
   .nav-wordmark { display:flex;align-items:baseline;gap:5px;font-size:17px;font-weight:700;letter-spacing:-.5px; }
-  .nav-wordmark small { font:8px var(--mono);letter-spacing:0;color:var(--muted); }
   .nav-item { flex-direction:row;justify-content:flex-start;min-height:44px;padding:10px 14px;gap:11px;font-size:13px; }
   .nav-item .icon { width:19px;height:19px; }
   .home-intro { margin-top:20px; }
