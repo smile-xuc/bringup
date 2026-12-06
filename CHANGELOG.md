@@ -15,6 +15,7 @@
 
 ### 修复
 
+- 根目录 README 第一张图更新为首页文案改版后的广场第一屏截图
 - 根目录 README 在标题上方加上透明底 logo，并把第一张图换成广场首页第一屏，链到广场官网
 - 将站点 logo 与 favicon 改为透明底，并补上根路径 favicon.ico 与 kv-cache-quantization 页的图标链接
 - 更换 Bringup 项目 logo 与 favicon（站点图标、体验中心品牌标，以及广场 / 开源雷达 / omni-runtime-host 顶栏标）
