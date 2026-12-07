@@ -101,6 +101,16 @@
 - **可借鉴点**：同厂按形态分工，桌面云台工位伴侣与室内轮式 petbot 分卡；表情与注意力在 iPhone 本地处理，任务指令才上云
 - **另见**：[Loona Deskmate 商业产品卡][pet]
 
+### 案例：MOBUDDY AI Puffo（MOBUDDY / POPPO）— 随身毛绒挂件
+
+- **公开信息源**：[产品页](https://mobuddy.ai/products/mobuddy-ai-puffo-pufferfish-plush-toy) · [店面 JS](https://mobuddy.ai/products/mobuddy-ai-puffo-pufferfish-plush-toy.js)（查证 2026-12-07）
+- **形态**：随身毛绒挂件，不是桌面行走宠。官网规格名 "Puffo Pufferfish AI Smart Plush Pendant"；店面 JS 标题 "MOBUDDY AI Puffo Pufferfish Plush Toy"。系列 POPPO。尺寸 135 × 100 × 87 mm，重 133 g；便携挂绳；双目表情屏
+- **技术路线**：多模型对话并列 ChatGPT / Gemini / DeepSeek / Qwen / Doubao，未公开具体型号或版本。实现方式是云端。原文 "Connected via 2.4GHz Wi-Fi or mobile hotspot, Puffo accesses global data centers to ensure fast, low-latency interactions wherever your adventures take you."
+- **亮点**：唤醒词 "Yumi Yumi"；语音与触摸互动；双目表情；66+ 语；OTA
+- **公开数据**：在售（美区官方店，查证 2026-12-07）。首发价待核实。现价 US$89.00（四色相同；JS `price` 8900；JSON-LD `89.00` USD InStock）。MSRP 待核实（`compare_at_price` 为空）。未见公开销量
+- **可借鉴点**：带屏 IP 毛绒按随身挂件收录，与桌面行走宠分开；云端多模型并列，不单绑一家
+- **另见**：[MOBUDDY AI Puffo 商业产品卡][pet]
+
 ---
 
 ## 四、开源替代（快速验证）
@@ -119,7 +129,7 @@
 
 - [x] 国内工位桌宠 / 潮玩品牌公开 SKU（须附官网或媒体链接；Deskmate）
 - [ ] 企业定制工位伴侣案例（仅公开可查）
-- [ ] 带屏毛绒（IP 向）量产案例
+- [x] 带屏毛绒（IP 向）量产案例（MOBUDDY AI Puffo，随身毛绒挂件）
 
 补充位置：本品类本页，或 [awesome/commercial-products/by-category/05-desktop-pet.md][pet]。
 
@@ -128,7 +138,7 @@
 [pet]: ../../../awesome/commercial-products/by-category/05-desktop-pet.md
 
 **版本**：千问大模型方案
-**更新日期**：2026-11
+**更新日期**：2026-12
 
 <!-- FOOTER:START -->
 
