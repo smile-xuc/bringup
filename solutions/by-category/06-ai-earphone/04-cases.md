@@ -153,6 +153,16 @@
 - **可借鉴点**：开放式设计，翻译时仍能听到周围环境；一副耳机兼顾运动听歌、通话和翻译；附带 USB-C AI 翻译适配器（厂商称）
 - **另见**：[Mymanu Orb 商业产品卡][ear]
 
+### 案例：soundcore AeroFit 2 AI Assistant（Anker / soundcore）— 开放式翻译耳机
+
+- **公开信息源**：[美区产品页](https://us.soundcore.com/products/3874x-soundcore-aerofit-2-ai-assistant-translate-earbuds) · [美区店面 JS](https://us.soundcore.com/products/3874x-soundcore-aerofit-2-ai-assistant-translate-earbuds.js) · [对比文](https://www.soundcore.com/blogs/open-ear/aerofit-2-vs-aerofit-2-pro-vs-aerofit-2-ai)（查证 2026-12-07）
+- **形态**：开放式耳机（open-ear）。助手名 Anka，唤醒 "Hey Anka"。硬件续航官网写单次最长 8.5 小时、连充电盒 35 小时；Bluetooth 5.4、LDAC。续航与蓝牙不是 AI 功能
+- **技术路线**：100 种语言实时翻译；说 "Hey Anka" 后在提示音后说话，由 Anka 语音助手回应。基座模型与推理位置官方未写，待核实。美区产品页里的 "cloud" 只是 Shopify CDN 资源路径，不是推理位置依据
+- **亮点**：翻译耳机上的 "Hey Anka"。与已收录的 Liberty 5 Pro Max（录音/助手向，网页 / App 里 "Ask Anka"）不是同一 SKU
+- **公开数据**：在售（美区官方店，查证 2026-12-07；页内 HTML 有未水合 sold-out 模板，状态取 JS / JSON-LD InStock）。首发价待核实。现价 Solo US$129.99（JS 12999；SKU `A3874Z12` Jet Black、`A3874Z22` Pearl White、`A3874Z62` Sage Green）。Partner Bundle US$259.98（JS 25998）不是单只价。MSRP 待核实（`compare_at_price` 为空；tags 含 `fullprice`）。订阅条款待核实。未见公开销量
+- **可借鉴点**：出海 AI 翻译耳机按当期 SKU 单独建卡，不拿同品牌录音耳机去填这个缺口；单只价与 Bundle 价并列
+- **另见**：[soundcore AeroFit 2 AI Assistant 商业产品卡][ear]
+
 ---
 
 ## 四、开源 / 方案参考
@@ -167,7 +177,7 @@
 
 ## 五、待补充清单（欢迎 PR）
 
-- [ ] Anker / Soundcore 等出海 AI 翻译耳机当期 SKU 与订阅条款
+- [x] Anker / Soundcore 等出海 AI 翻译耳机当期 SKU 与订阅条款（soundcore AeroFit 2 AI Assistant；订阅条款待核实）
 - [ ] 白牌亚马逊高销量「Translator Earbuds」拆解（须附 listing 链接）
 - [ ] 车载 / 运动场景 AI 耳机公开案例
 - [x] Timekettle W4 Plus 买断版与订阅版
@@ -181,7 +191,7 @@
 [ear]: ../../../awesome/commercial-products/by-category/06-ai-earphone.md
 
 **版本**：千问大模型方案
-**更新日期**：2026-09
+**更新日期**：2026-12
 
 <!-- FOOTER:START -->
 

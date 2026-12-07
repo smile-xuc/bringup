@@ -211,10 +211,32 @@
 
 ---
 
+### MOBUDDY AI Puffo（MOBUDDY / POPPO）
+
+- **上市状态**：在售（美区官方店，查证 2026-12-07）
+- **官网/渠道**：<https://mobuddy.ai/products/mobuddy-ai-puffo-pufferfish-plush-toy> 产品页；店面 JS <https://mobuddy.ai/products/mobuddy-ai-puffo-pufferfish-plush-toy.js>
+- **形态**：随身毛绒挂件，不是桌面行走宠。官网规格名 "Puffo Pufferfish AI Smart Plush Pendant"；店面 JS 标题 "MOBUDDY AI Puffo Pufferfish Plush Toy"。系列 POPPO（官网规格表 Brand / Series 写 MOBUDDY / POPPO Series）。尺寸 135 × 100 × 87 mm，重 133 g；配便携挂绳（Portable Lanyard）；双目表情屏（dual-eye display screen）；唤醒词 "Yumi Yumi"；电池 1000 mAh；充电口 USB Type-C（5V 1A）。官网营销色 Iridescent Purple / Pearl Pink / Mint Green / Amber Brown；店面变体名 Purple / Pink / Green / Brown
+- **定价**：
+  - 首发价：待核实（查证 2026-12-07）
+  - 现价：US$89.00（$89.00 USD；四色相同；JS `price` 8900；JSON-LD `89.00` USD InStock）· 美国 · [产品页](https://mobuddy.ai/products/mobuddy-ai-puffo-pufferfish-plush-toy) · [店面 JS](https://mobuddy.ai/products/mobuddy-ai-puffo-pufferfish-plush-toy.js) · 查证 2026-12-07
+  - MSRP：待核实（`compare_at_price` 为空，不能当成已核 MSRP）· 查证 2026-12-07
+- **目标市场**：随身佩戴的带屏 IP 毛绒挂件。本次核的是美区官方店
+- **AI 能力**：
+  - AI 功能：做什么：多模型对话、语音与触摸互动、唤醒词 "Yumi Yumi"、双目表情、66+ 语、OTA。怎么实现：云端。经 2.4GHz Wi-Fi 或手机热点访问 global data centers。官方并列 ChatGPT、Gemini、DeepSeek、Qwen、Doubao，未写具体型号或版本。原文 "Connected via 2.4GHz Wi-Fi or mobile hotspot, Puffo accesses global data centers to ensure fast, low-latency interactions wherever your adventures take you." 模型原文 "Multi-Model AI Intelligence: Powered by world-class AI models including ChatGPT, Gemini, DeepSeek, Qwen, and Doubao." 互动原文 "Voice & Touch Interactive: Simply say "Yumi Yumi" to wake Puffo up! Touch its soft plush body to trigger sweet audio responses and expressive eye animations." 产品页另写 dual-eye display screen、Language Support 66+ Languages、OTA Updates。（[产品页](https://mobuddy.ai/products/mobuddy-ai-puffo-pufferfish-plush-toy)，查证 2026-12-07）
+- **大模型方案**：ChatGPT / Gemini / DeepSeek / Qwen / Doubao 并列（官网；未公开具体型号或版本）（非千问默认绑定）
+- **公开数据**：未见公开销量
+- **关键差异化**：① 随身毛绒挂件（135 × 100 × 87 mm，133 g，便携挂绳），不是桌面行走宠；② 对话经 Wi-Fi 或手机热点访问 global data centers，走云端；③ 五家模型并列，不单绑一家，未补未公开版本
+- **商业模式**：硬件销售。四色现价均为 US$89.00。首发价与 MSRP 待核实
+- **另见**：[公开案例](../../../solutions/by-category/05-desktop-pet/04-cases.md)
+
+> 来源：[产品页](https://mobuddy.ai/products/mobuddy-ai-puffo-pufferfish-plush-toy) · [店面 JS](https://mobuddy.ai/products/mobuddy-ai-puffo-pufferfish-plush-toy.js)（sha256 `b9f960b3fce77a1bbbb482372db788b5fcd81d196939c1b2097393b778c278de`，均查证 2026-12-07）
+
+---
+
 ## 待补充清单
 
 - [x] 国内工位桌宠 / 潮玩品牌公开 SKU（Loona Deskmate）
-- [ ] 带屏 IP 毛绒量产案例
+- [x] 带屏 IP 毛绒量产案例（MOBUDDY AI Puffo，随身毛绒挂件）
 
 ## 贡献指引
 
