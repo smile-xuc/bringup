@@ -24,6 +24,7 @@
 | 小智（XiaoZhi） | 开源 ESP32 固件 + 托管云或自建服务端 | [02 小智开源方案](./02-xiaozhi.md) |
 | 百炼硬件 Agent 开发平台（Agent Studio for Hardware） | 端侧 SDK + 云端全链路 + 可视化配置 | [01 千问方案 §1.1](./01-qwen/README.md) |
 | 乐鑫 ESP-VoCat（喵伴）+ 火山引擎硬件对话智能体 | ESP32-S3 语音开发套件 + 云端智能体 | 本页第 4 节 |
+| Seeed Studio reComputer RK Series（RK3576 / RK3588） | 开源 Rockchip AI Box（带壳主动散热，122 × 92 × 54 mm）；预装 Armbian；端侧 NPU 推理开发盒 | 本页第 6 节 |
 
 ## 3. 工作示例：灵机一动 Agent 平台 2.0 + LJWB130 开发板
 
@@ -96,7 +97,50 @@
 - 原型板到量产之间还要补哪些硬件、认证和合规工作。
 - 平台收费口径：设备授权、云端用量、订阅（本页未核实灵机一动的收费）。
 
+## 6. Seeed Studio reComputer RK Series（开发向 AI Box）
+
+Seeed Studio reComputer RK Series（reComputer RK3576 / reComputer RK3588）是开源 Rockchip AI Box。形态是带壳、主动散热的整机盒子，规格尺寸 122 × 92 × 54 mm，不是裸板；官方用这一形态对照传统单板电脑（[reComputer RK3576 产品页](https://www.seeedstudio.com/reComputer-RK3576-Open-Rockchip-AI-Box-tailored-for-AI-Application-Development.html) · [reComputer RK3588 产品页](https://www.seeedstudio.com/reComputer-RK3588-Open-Rockchip-AI-Box-tailored-for-AI-Application-Development.html)，查证 2026-12-08）。
+
+### 6.1 四个标准配置
+
+目录号取各变体页 JSON-LD 的 `sku`。
+
+| 型号 | RAM | 目录 sku | 变体页 |
+|---|---|---|---|
+| RK3576-20 | 4GB | 100062096 | [RK3576-20](https://www.seeedstudio.com/reComputer-RK3576-20-p-6816.html) |
+| RK3576-30 | 8GB | 100052518 | [RK3576-30](https://www.seeedstudio.com/reComputer-RK3576-30-p-6815.html) |
+| RK3588-30 | 8GB | 100071234 | [RK3588-30](https://www.seeedstudio.com/reComputer-RK3588-30-p-6817.html) |
+| RK3588-40 | 16GB | 100086238 | [RK3588-40](https://www.seeedstudio.com/reComputer-RK3588-40-p-6818.html) |
+
+更高容量（RK3576 16GB、定制 32GB RK3588）见官方规格表，下单页待核实，本页不写现货价。
+
+### 6.2 端侧 NPU 推理
+
+- 板载 INT8 约 6 TOPS NPU。产品页写可在设备上做推理，原文 "without relying on the cloud"（[reComputer RK3576 产品页](https://www.seeedstudio.com/reComputer-RK3576-Open-Rockchip-AI-Box-tailored-for-AI-Application-Development.html)，查证 2026-12-08）。
+- 工具链为 RKNN-Toolkit2 与 RKLLM。[reComputer AI Lab](https://sensecraft.seeed.cc/ai-lab/en/tutorials/rk/edge-ai-computer/rk3588/recomputer-rk3588-overview) 的一键部署示例包括计算机视觉（YOLO、YOLO11 等）、大语言模型（DeepSeek-R1 Distill Qwen 等）、视觉语言模型（Qwen2.5-VL）、语音（Whisper、MMS-TTS）（查证 2026-12-08）。
+- 官方称 M.2 可把算力扩展到约 26 TOPS。扩展卡细节不展开。
+
+### 6.3 软件
+
+- 产品页写 Armbian Pre-installed。
+- Armbian 主站上 [recomputer-rk3576-devkit](https://www.armbian.com/recomputer-rk3576-devkit/) 与 [recomputer-rk3588-devkit](https://www.armbian.com/recomputer-rk3588-devkit/) 均为 Platinum 支持，并提供 Stable 镜像（查证 2026-12-08）。
+
+### 6.4 现价
+
+现价（seeedstudio.com，查证 2026-12-08）。下表取各型号变体页 JSON-LD Offer。China / Germany 仓为表中左列，美仓略高。三仓均为 InStock。
+
+| 型号 | China / Germany（USD） | United States（USD） | 库存 |
+|---|---|---|---|
+| RK3576-20 | 159 | 164.99 | InStock |
+| RK3576-30 | 199 | 206.99 | InStock |
+| RK3588-30 | 279 | 289.99 | InStock |
+| RK3588-40 | 349 | 362.99 | InStock |
+
+同为 RK3576 族的铠盒 AIBOX-A1（消费向桌面 Agent 盒，本仓 04 条目约 ¥1,199，查证 2026-09-30）是另一款产品；本条是 Seeed 开发向 reComputer AI Box，不在商业九大品类建卡，也不与 SenseCAP Watcher、Jetson 开发套件混写。
+
 > 来源：[灵机一动官网首页](https://www.ljyd.cn/) · [关于我们](https://www.ljyd.cn/about) · [开发者平台](https://platform.ljyd.cn/) · [2.0 公开版（官网 news/22）](https://www.ljyd.cn/news/22) · [黑客松收官（官网 news/24）](https://www.ljyd.cn/news/24) · [首批体验官招募稿（ai6s.net 转载，2026-11-30）](https://ai6s.net/6b0d409540858c2d881eecc4.html) · [乐鑫 ESP-VoCat 文档](https://docs.espressif.com/projects/esp-dev-kits/zh_CN/latest/esp32s3/esp-vocat/index.html) · [火山引擎 硬件对话智能体](https://docs.volcengine.com/docs/real-time-communication/hardware-agent-demo-and-sdk?lang=zh)（均查证 2026-12-04）
+>
+> reComputer RK Series：[reComputer RK3576 产品页](https://www.seeedstudio.com/reComputer-RK3576-Open-Rockchip-AI-Box-tailored-for-AI-Application-Development.html) · [reComputer RK3588 产品页](https://www.seeedstudio.com/reComputer-RK3588-Open-Rockchip-AI-Box-tailored-for-AI-Application-Development.html) · [RK3576-20](https://www.seeedstudio.com/reComputer-RK3576-20-p-6816.html) · [RK3576-30](https://www.seeedstudio.com/reComputer-RK3576-30-p-6815.html) · [RK3588-30](https://www.seeedstudio.com/reComputer-RK3588-30-p-6817.html) · [RK3588-40](https://www.seeedstudio.com/reComputer-RK3588-40-p-6818.html) · [reComputer AI Lab overview](https://sensecraft.seeed.cc/ai-lab/en/tutorials/rk/edge-ai-computer/rk3588/recomputer-rk3588-overview) · [Armbian recomputer-rk3576-devkit](https://www.armbian.com/recomputer-rk3576-devkit/) · [Armbian recomputer-rk3588-devkit](https://www.armbian.com/recomputer-rk3588-devkit/)（均查证 2026-12-08）
 
 ---
 
