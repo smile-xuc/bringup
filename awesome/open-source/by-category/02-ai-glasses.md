@@ -1,7 +1,7 @@
 # 开源项目 · AI 眼镜方向
 
 > 本页收录 AI 眼镜方向的开源 AI 硬件项目。
-> 完整索引见 [在线检索雷达 ↗](https://smile-xuc.github.io/bringup/open-source.html)（[`docs/open-source.html`](../../../docs/open-source.html)）。
+> 完整索引见 [在线检索雷达 ↗](https://smile-xuc.github.io/Bringup/open-source.html)（[`docs/open-source.html`](../../../docs/open-source.html)）。
 > 对应方案：[`solutions/by-category/02-ai-glasses/`](../../../solutions/by-category/02-ai-glasses/)
 
 ## 推荐参考项目

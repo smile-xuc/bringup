@@ -68,7 +68,7 @@ Gateway（自托管：本机 / 家用电脑 / NAS / 自有服务器，Node.js 22
 
 上游已提供的示例：桌面办公、智能座舱、X-Omni 视觉对话、AI Passport、零售与航空客服；具身智能、直播助手为「规划中」（见[项目 README](https://github.com/QwenAudio/qwen-audio-agent) 与[示例索引](https://qwenaudio.github.io/qwen-audio-agent/zh/scenarios/)）。其中独立硬件终端只有 AI Passport（ESP32-C3，半双工）。本仓在 Agent 硬件品类有两个钉 npm 2.0.1 的开发者示例：[Demo C](../by-category/04-agent-hardware/demo/qwen-audio-agent/)（仅前台，说「你好」验证全双工语音回合）和 [Demo D](../by-category/04-agent-hardware/demo/qwen-audio-agent/acp-edit/)（语音委派 ACP 后台改 fixture 文件），均待真 Key 验证；AI Passport 只链上游[示例目录](https://github.com/QwenAudio/qwen-audio-agent/tree/v2.0.1/examples/ai-passport)，本仓不烧录固件。下表是适配判断，不是已落地案例。
 
-另有[纯语音状态演练](https://smile-xuc.github.io/bringup/app/#/lab/voice)，可无 Key 检查停播、更新、批准、取消和交付；它不连接真实 Gateway，不替代 Demo C / D 的服务验收。
+另有[纯语音状态演练](https://smile-xuc.github.io/Bringup/app/#/lab/voice)，可无 Key 检查停播、更新、批准、取消和交付；它不连接真实 Gateway，不替代 Demo C / D 的服务验收。
 
 | 品类 | 适配度 | 说明 |
 |---|:-:|---|

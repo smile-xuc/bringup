@@ -2,7 +2,7 @@
 
 网页会议纪要的可选接入组件：麦克风 PCM → `qwen-audio-3.1-asr-flash-streaming` → 确认转写。摘要仍由浏览器直连 `qwen3.8-flash`，复用原句回溯和人工修正。文件识别继续使用原来的 48 小时临时上传方案。
 
-**仓库没有提供公共托管网关。** [公开体验页面](https://smile-xuc.github.io/bringup/app/#/s/07-recorder.bailian/default)需要填写你自己可用的 `wss://主机/asr`；仅有百炼 Key 不能让浏览器直接设置官方 WebSocket 的鉴权头。
+**仓库没有提供公共托管网关。** [公开体验页面](https://smile-xuc.github.io/Bringup/app/#/s/07-recorder.bailian/default)需要填写你自己可用的 `wss://主机/asr`；仅有百炼 Key 不能让浏览器直接设置官方 WebSocket 的鉴权头。
 
 ## 本机启动
 

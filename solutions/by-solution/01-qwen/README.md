@@ -110,7 +110,7 @@ bl skill init                # 可选：为 Claude Code / Qwen Code 等 Agent �
 
 ### 1.3 端到端实时语音：Qwen-Omni-Realtime + Runtime Host 中间层
 
-> 完整方案：[omni-realtime/](./omni-realtime/) · 可视化架构页：<https://smile-xuc.github.io/bringup/omni-runtime-host.html>
+> 完整方案：[omni-realtime/](./omni-realtime/) · 可视化架构页：<https://smile-xuc.github.io/Bringup/omni-runtime-host.html>
 > 官方文档：<https://help.aliyun.com/zh/model-studio/realtime>
 
 前两种接入把语音链路当成一条可组装的流水线。Qwen-Omni-Realtime 走的是另一条路：音频直接进模型、直接出音频，WebSocket 双工，首包时延进入数百毫秒量级，还支持语义打断和情绪起伏。桌面机器人、伴随机器人这类高价值单品接入后，已知项目反馈用户单日活跃时长出现数量级增长。代价曾是单位时长成本显著高于三段式；2026-09 上架的 `qwen3.8-omni-flash-realtime` 把音频输出单价降到 3.5-Flash 的约 1/9，按目录价每轮已与三段式持平或更低，成本大头转为 instructions 与历史上下文，见 [omni-realtime §9](./omni-realtime/README.md)。

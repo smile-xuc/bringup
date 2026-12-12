@@ -1,7 +1,7 @@
 # 开源项目 · Agent 硬件 / 口袋助手 / 桌面盒子
 
 > 本页收录 Agent 硬件、口袋助手、桌面盒子与本地语音 Agent 方向的开源项目。
-> 完整索引见 [在线检索雷达 ↗](https://smile-xuc.github.io/bringup/open-source.html)（[`docs/open-source.html`](../../../docs/open-source.html)）。
+> 完整索引见 [在线检索雷达 ↗](https://smile-xuc.github.io/Bringup/open-source.html)（[`docs/open-source.html`](../../../docs/open-source.html)）。
 > 对应方案：[`solutions/by-category/04-agent-hardware/`](../../../solutions/by-category/04-agent-hardware/)
 >
 > **主品类纪律**：小智全文主落 [`03-toys-companion.md`](./03-toys-companion.md)，本页不重复。

@@ -2,7 +2,7 @@
 
 > ⚠️ **仅 macOS 12+**：上游完整桌面体验目前只支持 macOS 12+（Apple Silicon 与 Intel），Windows、Linux 标为「正在进行」。本仓 Linux CI 不验收本项目的桌面进程。
 >
-> 💡 **免装桌面端也能试核心交互**：体验中心的 **[看说体验 (`#/session`)](https://smile-xuc.github.io/bringup/app/#/session)** 支持用百炼 Key 在浏览器直连同一条 `qwen3.8-omni-flash-realtime` 实时会话（支持摄像头/共享屏幕连续对话、按需看图、最多两路并行视觉/声音条件监视、到点提醒、中英双语切换、断线自动续接及本机多记忆库向量检索；但**不含**委托给本地编码 CLI 的后台进程能力）。若需完整后台 Harness 编码委托或声音复刻，仍须在 Mac 上运行下文桌面端，详见 [Demo E](#附录demo-e--看屏解说macos)。
+> 💡 **免装桌面端也能试核心交互**：体验中心的 **[看说体验 (`#/session`)](https://smile-xuc.github.io/Bringup/app/#/session)** 支持用百炼 Key 在浏览器直连同一条 `qwen3.8-omni-flash-realtime` 实时会话（支持摄像头/共享屏幕连续对话、按需看图、最多两路并行视觉/声音条件监视、到点提醒、中英双语切换、断线自动续接及本机多记忆库向量检索；但**不含**委托给本地编码 CLI 的后台进程能力）。若需完整后台 Harness 编码委托或声音复刻，仍须在 Mac 上运行下文桌面端，详见 [Demo E](#附录demo-e--看屏解说macos)。
 
 > [Qwen-Live-Harness](https://github.com/QwenLM/Qwen-Live-Harness) 是 Qwen 团队以 Apache-2.0 开源的桌面 harness，围绕 Qwen Omni Realtime API 构建：在 Mac 上用语音加屏幕或摄像头画面和模型实时对话，复杂任务委托给 Qwen Code、Codex、Claude Code 等后台 Harness，另有主动提醒（Proactive）和长期记忆。2026-09-21 随 Qwen3.8 Omni Flash Realtime 发布 v1.0.0。
 >

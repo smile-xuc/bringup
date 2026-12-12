@@ -1,7 +1,7 @@
 # 开源项目 · 具身智能
 
 > 本页收录具身智能、机械臂与机器人学习相关开源项目。
-> 完整索引见 [在线检索雷达 ↗](https://smile-xuc.github.io/bringup/open-source.html)（[`docs/open-source.html`](../../../docs/open-source.html)）。
+> 完整索引见 [在线检索雷达 ↗](https://smile-xuc.github.io/Bringup/open-source.html)（[`docs/open-source.html`](../../../docs/open-source.html)）。
 > 对应方案：[`solutions/by-category/09-embodied/`](../../../solutions/by-category/09-embodied/) · 另见 [`solutions/by-solution/05-qwen-robot.md`](../../../solutions/by-solution/05-qwen-robot.md)
 >
 > PX4 等无人机项目仅作「另见」，主卡在 [`_others.md`](./_others.md)。

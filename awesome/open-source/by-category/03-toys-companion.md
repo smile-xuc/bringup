@@ -1,7 +1,7 @@
 # 开源项目 · 玩具/陪伴方向
 
 > 本页收录玩具/陪伴方向的开源 AI 硬件项目。
-> 完整索引见 [在线检索雷达 ↗](https://smile-xuc.github.io/bringup/open-source.html)（[`docs/open-source.html`](../../../docs/open-source.html)）。
+> 完整索引见 [在线检索雷达 ↗](https://smile-xuc.github.io/Bringup/open-source.html)（[`docs/open-source.html`](../../../docs/open-source.html)）。
 > 对应方案：[`solutions/by-category/03-toys-companion/`](../../../solutions/by-category/03-toys-companion/)
 
 ## 推荐参考项目

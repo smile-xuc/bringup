@@ -10,7 +10,7 @@
 
 从「这门生意能不能做、怎么搭、怎么算账」出发，持续维护的 AI 硬件商业化与工程实践库
 
-**[广场官网](https://smile-xuc.github.io/bringup/) · [在线体验中心](https://smile-xuc.github.io/bringup/app/) · [139+ 开源项目雷达](https://smile-xuc.github.io/bringup/open-source.html) · [技术方案](./solutions/by-solution/) · [参与共建](./CONTRIBUTING.md)**
+**[广场官网](https://smile-xuc.github.io/Bringup/) · [在线体验中心](https://smile-xuc.github.io/Bringup/app/) · [139+ 开源项目雷达](https://smile-xuc.github.io/Bringup/open-source.html) · [技术方案](./solutions/by-solution/) · [参与共建](./CONTRIBUTING.md)**
 
 [![License: CC BY 4.0](https://img.shields.io/badge/Docs-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 [![License: MIT](https://img.shields.io/badge/Code-MIT-blue.svg)](./LICENSE)
@@ -23,7 +23,7 @@
 </div>
 
 <p align="center">
-  <a href="https://smile-xuc.github.io/bringup/">
+  <a href="https://smile-xuc.github.io/Bringup/">
     <img src="./.github/assets/plaza-home-hero.png" width="960" alt="Bringup 广场首页第一屏：悬浮胶囊顶栏与主视觉「把想法点亮，做成真实产品」。点击打开广场官网。">
   </a>
 </p>
@@ -41,10 +41,10 @@
 | **九大品类商业与工程全案** | **9** 品类 × **6** 篇 = **54 篇** | 立项参考 | 市场规模、付费锚点、推荐架构、BOM 与云端算账、案例与合规 FAQ | [`solutions/by-category/`](./solutions/by-category/) |
 | **跨品类技术栈与延迟实测** | **13 套**方案 + **5 路**实测 | 立项参考 | 千问 / 小智 / 主流模型对照 / 端云协同 / Harness，附毫秒级首字延迟横评 | [`solutions/by-solution/`](./solutions/by-solution/) · [`benchmark/`](./benchmark/) |
 | **硬件人必读 AI 通识** | **7 篇**专题 | 立项参考 | 开放权重授权、芯片带宽与参数量、KV Cache 量化、Token 计费、蒸馏、端云切分、记忆 | [`primer/`](./primer/) |
-| **在线体验与成本核账中心** | **9 路**回放 + 真跑 + 实验室 | 在线体验 | 免安装看样本回放；填自有 Key 网页真跑、实时看说对话、核对账单差额 | [打开体验中心 ↗](https://smile-xuc.github.io/bringup/app/) |
-| **标准参考 Demo 与硬件路线** | **9 个** Python Demo + **3 条** ESP32 | 在线体验 | `python3 run.py` 无 Key 自动离线 mock；附 3 条 ESP32 原型 BOM 与研发预算 | [百炼参考 demo](#百炼参考-demo) · [硬件路线 ↗](https://smile-xuc.github.io/bringup/app/#/hardware) |
+| **在线体验与成本核账中心** | **9 路**回放 + 真跑 + 实验室 | 在线体验 | 免安装看样本回放；填自有 Key 网页真跑、实时看说对话、核对账单差额 | [打开体验中心 ↗](https://smile-xuc.github.io/Bringup/app/) |
+| **标准参考 Demo 与硬件路线** | **9 个** Python Demo + **3 条** ESP32 | 在线体验 | `python3 run.py` 无 Key 自动离线 mock；附 3 条 ESP32 原型 BOM 与研发预算 | [百炼参考 demo](#百炼参考-demo) · [硬件路线 ↗](https://smile-xuc.github.io/Bringup/app/#/hardware) |
 | **在售商业产品拆解库** | **138 款**产品卡 | 真机与开源 | 公开售价、AI 卖点、底层模型方案、商业模式，含停售/断服产品历史复盘 | [`awesome/commercial-products/`](./awesome/commercial-products/) |
-| **开源硬件雷达与原理长文** | **139+** 开源项目 + **4 篇**交互页 | 真机与开源 | 可搜索筛选的 GitHub 开源硬件索引 + Personal Agent / 语音三层厚度等可视化长文 | [在线检索雷达 ↗](https://smile-xuc.github.io/bringup/open-source.html) · [深度长文](#深度原理交互长文) |
+| **开源硬件雷达与原理长文** | **139+** 开源项目 + **4 篇**交互页 | 真机与开源 | 可搜索筛选的 GitHub 开源硬件索引 + Personal Agent / 语音三层厚度等可视化长文 | [在线检索雷达 ↗](https://smile-xuc.github.io/Bringup/open-source.html) · [深度长文](#深度原理交互长文) |
 
 > **交叉阅读提示**：品牌商 / 产品经理建议按 **「品类」** 找市场与算账；开发者 / 架构师建议按 **「方案」** 选技术栈与跑 Demo。
 
@@ -115,19 +115,19 @@
 
 ### 第一级 · 免安装、免 Key 浏览器秒试
 
-打开 **[在线体验中心](https://smile-xuc.github.io/bringup/app/)**（支持手机添加到主屏幕离线回看）：
+打开 **[在线体验中心](https://smile-xuc.github.io/Bringup/app/)**（支持手机添加到主屏幕离线回看）：
 
-- **精选交互样板**：[👓 一看即懂](https://smile-xuc.github.io/bringup/app/#/s/02-ai-glasses.bailian/default)（识别/读字/翻译/解释，单独标出「看不清/无法确定」项） · [🎙️ 会议纪要](https://smile-xuc.github.io/bringup/app/#/s/07-recorder.bailian/default)（结构化摘要/决策/待办 + 点击定位原句 + 人工修正）
+- **精选交互样板**：[👓 一看即懂](https://smile-xuc.github.io/Bringup/app/#/s/02-ai-glasses.bailian/default)（识别/读字/翻译/解释，单独标出「看不清/无法确定」项） · [🎙️ 会议纪要](https://smile-xuc.github.io/Bringup/app/#/s/07-recorder.bailian/default)（结构化摘要/决策/待办 + 点击定位原句 + 人工修正）
 - **九大品类全链路回放**：直接查看 9 个品类的真实输入输出轨迹、单次调用成本、硬件模组需求与合规要点
-- **开发者能力实验室（[`#/lab`](https://smile-xuc.github.io/bringup/app/#/lab)）**：在浏览器内免 Key 演练 Bailian CLI 命令校验、媒体证据时间线、纯语音任务编排与视觉上下文状态机（配套本地指南见 [`12-agent-capabilities.md`](./solutions/by-solution/12-agent-capabilities.md)）
+- **开发者能力实验室（[`#/lab`](https://smile-xuc.github.io/Bringup/app/#/lab)）**：在浏览器内免 Key 演练 Bailian CLI 命令校验、媒体证据时间线、纯语音任务编排与视觉上下文状态机（配套本地指南见 [`12-agent-capabilities.md`](./solutions/by-solution/12-agent-capabilities.md)）
 
 ### 第二级 · 填入自有 Key 浏览器真跑与核账（BYOK）
 
-在体验中心「[我的](https://smile-xuc.github.io/bringup/app/#/me)」页填入你自己的百炼 API Key（仅保存在本机浏览器存储，直连官方接入点，不经第三方中转）：
+在体验中心「[我的](https://smile-xuc.github.io/Bringup/app/#/me)」页填入你自己的百炼 API Key（仅保存在本机浏览器存储，直连官方接入点，不经第三方中转）：
 
 - **单次任务真跑**：支持 `01 IPC`、`02 眼镜拍照即问`、`04 Agent 硬件`、`07 录音卡纪要`（含配合[自托管网关](./services/asr-gateway/README.md)的实时录音转写）、`08 智能手表`、`09 具身智能` 上传个人图片或短录音实跑
-- **实时多模态对话（[`看说体验 #/session`](https://smile-xuc.github.io/bringup/app/#/session)）**：打开摄像头或共享屏幕，接通 `qwen3.8-omni-flash-realtime` 边看边聊；支持语音插话打断、主动条件监视（如看屏解说 / 咳嗽提醒）、到点提醒、多记忆库向量检索与中英双语切换。同一把 Key 也可直接体验 [🧸 玩具 `#/live/toy`](https://smile-xuc.github.io/bringup/app/#/live/toy)、[🪴 桌宠 `#/live/pet`](https://smile-xuc.github.io/bringup/app/#/live/pet)、[🎧 同传耳机 `#/live/earphone`](https://smile-xuc.github.io/bringup/app/#/live/earphone)
-- **跑测成本账本（[`#/cost-lab`](https://smile-xuc.github.io/bringup/app/#/cost-lab)）**：导入你自己的合同单价与运行轨迹，按请求 ID 去重核算真实调用开销与账单差额
+- **实时多模态对话（[`看说体验 #/session`](https://smile-xuc.github.io/Bringup/app/#/session)）**：打开摄像头或共享屏幕，接通 `qwen3.8-omni-flash-realtime` 边看边聊；支持语音插话打断、主动条件监视（如看屏解说 / 咳嗽提醒）、到点提醒、多记忆库向量检索与中英双语切换。同一把 Key 也可直接体验 [🧸 玩具 `#/live/toy`](https://smile-xuc.github.io/Bringup/app/#/live/toy)、[🪴 桌宠 `#/live/pet`](https://smile-xuc.github.io/Bringup/app/#/live/pet)、[🎧 同传耳机 `#/live/earphone`](https://smile-xuc.github.io/Bringup/app/#/live/earphone)
+- **跑测成本账本（[`#/cost-lab`](https://smile-xuc.github.io/Bringup/app/#/cost-lab)）**：导入你自己的合同单价与运行轨迹，按请求 ID 去重核算真实调用开销与账单差额
 
 <details>
 <summary><strong>展开：浏览器真跑与实时看说（#/session）详细运行边界说明</strong></summary>
@@ -144,7 +144,7 @@
 
 <a id="百炼参考-demo"></a>
 
-- **3 条 ESP32 硬件参考设计（[`app/#/hardware`](https://smile-xuc.github.io/bringup/app/#/hardware)）**：覆盖「小智 Wi-Fi 语音终端」「ESP-Skainet 离线语音控制」「ESP32 Camera 拍照问答」的硬件链路、原型 BOM、共享研发预算与开源许可证边界。
+- **3 条 ESP32 硬件参考设计（[`app/#/hardware`](https://smile-xuc.github.io/Bringup/app/#/hardware)）**：覆盖「小智 Wi-Fi 语音终端」「ESP-Skainet 离线语音控制」「ESP32 Camera 拍照问答」的硬件链路、原型 BOM、共享研发预算与开源许可证边界。
 - **9 个品类统一标准 Python Demo**：路径统一为 `solutions/by-category/<品类>/demo/bailian/`，无 Key 时执行 `python3 run.py` 自动进入离线 mock（不联网、不计费），填好 `.env` 即可切真实调用（统一规范见 [`demo-standard`](./solutions/demo-standard/README.md)）。
 
 <details>
@@ -152,15 +152,15 @@
 
 | # | 品类 Demo 目录 | 核心模型链路 | 在线回放 / 网页真跑 |
 |---|---|---|---|
-| 01 | [`01-ipc/demo/bailian/`](./solutions/by-category/01-ipc/demo/bailian/) | 事件抓拍 → `qwen3.7-flash` 事件卡 → 自然语言检索 → 看护日报 | [打开 01 方案页 ↗](https://smile-xuc.github.io/bringup/app/#/s/01-ipc.bailian) |
-| 02 | [`02-ai-glasses/demo/bailian/`](./solutions/by-category/02-ai-glasses/demo/bailian/) | `qwen3.8-omni-flash` 看图问答 + TTS；`--realtime` 实时视频通话 | [打开 02 方案页 ↗](https://smile-xuc.github.io/bringup/app/#/s/02-ai-glasses.bailian) |
-| 03 | [`03-toys-companion/demo/bailian/`](./solutions/by-category/03-toys-companion/demo/bailian/) | 按键说话 + 摄像头 → `qwen3.8-omni-flash-realtime` + 动作灯光工具 | [打开 03 方案页 ↗](https://smile-xuc.github.io/bringup/app/#/s/03-toys-companion.bailian) |
-| 04 | [`04-agent-hardware/demo/bailian/`](./solutions/by-category/04-agent-hardware/demo/bailian/) | 端侧规则先执行 → `qwen3.8-flash` 多轮工具编排 + 断网降级 | [打开 04 方案页 ↗](https://smile-xuc.github.io/bringup/app/#/s/04-agent-hardware.bailian) |
-| 05 | [`05-desktop-pet/demo/bailian/`](./solutions/by-category/05-desktop-pet/demo/bailian/) | `qwen3.8-omni-flash-realtime` 表情动作同步 + `qwen3.7-flash` 记忆日记 | [打开 05 方案页 ↗](https://smile-xuc.github.io/bringup/app/#/s/05-desktop-pet.bailian) |
-| 06 | [`06-ai-earphone/demo/bailian/`](./solutions/by-category/06-ai-earphone/demo/bailian/) | `qwen3.8-livetranslate-flash-realtime` 实时同传字幕 + 译音 + 说话人区分 | [打开 06 方案页 ↗](https://smile-xuc.github.io/bringup/app/#/s/06-ai-earphone.bailian) |
-| 07 | [`07-recorder/demo/bailian/`](./solutions/by-category/07-recorder/demo/bailian/) | `qwen-audio-3.1-asr-flash-filetrans` 异步转写 → `qwen3.8-flash` 纪要 | [打开 07 方案页 ↗](https://smile-xuc.github.io/bringup/app/#/s/07-recorder.bailian) |
-| 08 | [`08-smart-watch/demo/bailian/`](./solutions/by-category/08-smart-watch/demo/bailian/) | 本地红线规则先判 → `qwen3.7-flash` 结构化健康日报 → 表盘卡片 | [打开 08 方案页 ↗](https://smile-xuc.github.io/bringup/app/#/s/08-smart-watch.bailian) |
-| 09 | [`09-embodied/demo/bailian/`](./solutions/by-category/09-embodied/demo/bailian/) | 腕部相机画面 + 指令 → `qwen3.8-flash` 逐步调用技能（过本地安全门） | [打开 09 方案页 ↗](https://smile-xuc.github.io/bringup/app/#/s/09-embodied.bailian) |
+| 01 | [`01-ipc/demo/bailian/`](./solutions/by-category/01-ipc/demo/bailian/) | 事件抓拍 → `qwen3.7-flash` 事件卡 → 自然语言检索 → 看护日报 | [打开 01 方案页 ↗](https://smile-xuc.github.io/Bringup/app/#/s/01-ipc.bailian) |
+| 02 | [`02-ai-glasses/demo/bailian/`](./solutions/by-category/02-ai-glasses/demo/bailian/) | `qwen3.8-omni-flash` 看图问答 + TTS；`--realtime` 实时视频通话 | [打开 02 方案页 ↗](https://smile-xuc.github.io/Bringup/app/#/s/02-ai-glasses.bailian) |
+| 03 | [`03-toys-companion/demo/bailian/`](./solutions/by-category/03-toys-companion/demo/bailian/) | 按键说话 + 摄像头 → `qwen3.8-omni-flash-realtime` + 动作灯光工具 | [打开 03 方案页 ↗](https://smile-xuc.github.io/Bringup/app/#/s/03-toys-companion.bailian) |
+| 04 | [`04-agent-hardware/demo/bailian/`](./solutions/by-category/04-agent-hardware/demo/bailian/) | 端侧规则先执行 → `qwen3.8-flash` 多轮工具编排 + 断网降级 | [打开 04 方案页 ↗](https://smile-xuc.github.io/Bringup/app/#/s/04-agent-hardware.bailian) |
+| 05 | [`05-desktop-pet/demo/bailian/`](./solutions/by-category/05-desktop-pet/demo/bailian/) | `qwen3.8-omni-flash-realtime` 表情动作同步 + `qwen3.7-flash` 记忆日记 | [打开 05 方案页 ↗](https://smile-xuc.github.io/Bringup/app/#/s/05-desktop-pet.bailian) |
+| 06 | [`06-ai-earphone/demo/bailian/`](./solutions/by-category/06-ai-earphone/demo/bailian/) | `qwen3.8-livetranslate-flash-realtime` 实时同传字幕 + 译音 + 说话人区分 | [打开 06 方案页 ↗](https://smile-xuc.github.io/Bringup/app/#/s/06-ai-earphone.bailian) |
+| 07 | [`07-recorder/demo/bailian/`](./solutions/by-category/07-recorder/demo/bailian/) | `qwen-audio-3.1-asr-flash-filetrans` 异步转写 → `qwen3.8-flash` 纪要 | [打开 07 方案页 ↗](https://smile-xuc.github.io/Bringup/app/#/s/07-recorder.bailian) |
+| 08 | [`08-smart-watch/demo/bailian/`](./solutions/by-category/08-smart-watch/demo/bailian/) | 本地红线规则先判 → `qwen3.7-flash` 结构化健康日报 → 表盘卡片 | [打开 08 方案页 ↗](https://smile-xuc.github.io/Bringup/app/#/s/08-smart-watch.bailian) |
+| 09 | [`09-embodied/demo/bailian/`](./solutions/by-category/09-embodied/demo/bailian/) | 腕部相机画面 + 指令 → `qwen3.8-flash` 逐步调用技能（过本地安全门） | [打开 09 方案页 ↗](https://smile-xuc.github.io/Bringup/app/#/s/09-embodied.bailian) |
 
 </details>
 
@@ -173,23 +173,23 @@
 ### 近期收录与能力更新
 
 - **商业新品持续收录**：新增录音笔 [`Flowtica Scribe`](./awesome/commercial-products/by-category/07-recorder.md)、智能眼镜 [`INMO GO3`（眼镜单机 SKU）](./awesome/commercial-products/by-category/02-ai-glasses.md)、`Meta Ray-Ban Display`、`StackChan` 等商业产品卡与公开信源核对。
-- **多模态实时交互演进**：体验中心 [`看说体验 #/session`](https://smile-xuc.github.io/bringup/app/#/session) 补齐主动视觉/声音双通道监视、断线无感续接、多记忆库向量检索及中英文实时切换。
-- **Agent 硬件能力与工具链**：[`solutions/by-solution/`](./solutions/by-solution/) 新增 `Qwen Audio Agent`、`百炼 CLI`、`Qwen-MM-Plugins`、`Qwen-Live-Harness` 四篇开源工具导读与[能力实验室](https://smile-xuc.github.io/bringup/app/#/lab)。
+- **多模态实时交互演进**：体验中心 [`看说体验 #/session`](https://smile-xuc.github.io/Bringup/app/#/session) 补齐主动视觉/声音双通道监视、断线无感续接、多记忆库向量检索及中英文实时切换。
+- **Agent 硬件能力与工具链**：[`solutions/by-solution/`](./solutions/by-solution/) 新增 `Qwen Audio Agent`、`百炼 CLI`、`Qwen-MM-Plugins`、`Qwen-Live-Harness` 四篇开源工具导读与[能力实验室](https://smile-xuc.github.io/Bringup/app/#/lab)。
 - **完整演进脉络**：每次收录、价格重算与下线模型替换均记录于 [`CHANGELOG.md`](./CHANGELOG.md)。
 
 ### 两大生态追踪库
 
 - **[138+ 在售商业产品拆解库](./awesome/commercial-products/)**：严守公开信源收录已量产/众筹达成的 AI 硬件（涵盖 OpenAI / 千问 / 豆包 / DeepSeek / 智谱等各技术栈），统一拆解定价、AI 能力、商业模式，并原位保留〔已停售 / 已断服〕产品作为避坑对标。
-- **[139+ 开源 AI 硬件项目大盘](https://smile-xuc.github.io/bringup/open-source.html)**（仓库索引见 [`awesome/open-source/`](./awesome/open-source/)）：支持按语音、视觉、可穿戴、机器人、开发板等 15 个方向在线搜索与按 Star 排序，同时提供对齐九大品类的 [Markdown 精读分册](./awesome/open-source/by-category/)。
+- **[139+ 开源 AI 硬件项目大盘](https://smile-xuc.github.io/Bringup/open-source.html)**（仓库索引见 [`awesome/open-source/`](./awesome/open-source/)）：支持按语音、视觉、可穿戴、机器人、开发板等 15 个方向在线搜索与按 Star 排序，同时提供对齐九大品类的 [Markdown 精读分册](./awesome/open-source/by-category/)。
 
 <a id="深度原理交互长文"></a>
 
 ### 把底层原理也弄明白：4 篇交互式深度长文
 
-1. **[Personal Agent 设备，会是什么样？](https://smile-xuc.github.io/bringup/personal-agent.html)** —— 围绕闭环、审批与凭证五块积木，横向对照七家公开机制（含 OpenMausBot）。
-2. **[同样是对硬件说话，背后差在哪？看懂语音硬件的 L1、L2、L3](https://smile-xuc.github.io/bringup/voice-agent-runtime.html)** —— 同样说一句话，看清指令控制、Agent 办事和生成外设三档的差别，以及工程上最容易踩的四个坑。
-3. **[Qwen-Omni-Realtime + Harness 多模态实时交互方案](https://smile-xuc.github.io/bringup/omni-runtime-host.html)** —— 可视化拆解模型、Runtime Host 与硬件终端各自的职责边界。
-4. **[TurboQuant 解读：模型的「草稿纸」为什么会占满显存？](https://smile-xuc.github.io/bringup/kv-cache-quantization.html)** —— 用交互式滑块直观理解 KV Cache、长上下文与量化压缩。
+1. **[Personal Agent 设备，会是什么样？](https://smile-xuc.github.io/Bringup/personal-agent.html)** —— 围绕闭环、审批与凭证五块积木，横向对照七家公开机制（含 OpenMausBot）。
+2. **[同样是对硬件说话，背后差在哪？看懂语音硬件的 L1、L2、L3](https://smile-xuc.github.io/Bringup/voice-agent-runtime.html)** —— 同样说一句话，看清指令控制、Agent 办事和生成外设三档的差别，以及工程上最容易踩的四个坑。
+3. **[Qwen-Omni-Realtime + Harness 多模态实时交互方案](https://smile-xuc.github.io/Bringup/omni-runtime-host.html)** —— 可视化拆解模型、Runtime Host 与硬件终端各自的职责边界。
+4. **[TurboQuant 解读：模型的「草稿纸」为什么会占满显存？](https://smile-xuc.github.io/Bringup/kv-cache-quantization.html)** —— 用交互式滑块直观理解 KV Cache、长上下文与量化压缩。
 
 ---
 
@@ -199,15 +199,15 @@
 
 | 品类 | 核心商业场景与 AI 能力 | 快速跳转 |
 |---|---|---|
-| **01 · [IPC / AI 视觉](./solutions/by-category/01-ipc/)** | 事件摘要、自然语言找回放、自定义告警、每日看护总结、一键成片 | [商业](./solutions/by-category/01-ipc/01-business.md) · [方案](./solutions/by-category/01-ipc/02-solution.md) · [算账](./solutions/by-category/01-ipc/03-cost.md) · [体验 ↗](https://smile-xuc.github.io/bringup/app/#/c/01-ipc) |
-| **02 · [AI 眼镜](./solutions/by-category/02-ai-glasses/)** | 一看即懂（视觉问答）、面对面同传、给 AI 打电话、会议听记、波导提词 | [商业](./solutions/by-category/02-ai-glasses/01-business.md) · [方案](./solutions/by-category/02-ai-glasses/02-solution.md) · [算账](./solutions/by-category/02-ai-glasses/03-cost.md) · [体验 ↗](https://smile-xuc.github.io/bringup/app/#/c/02-ai-glasses) |
-| **03 · [AI 玩具 / 陪伴 / 伴学](./solutions/by-category/03-toys-companion/)** | 爸妈声音克隆陪伴、每日学情日报、绘本拍照问答、口语陪练 | [商业](./solutions/by-category/03-toys-companion/01-business.md) · [方案](./solutions/by-category/03-toys-companion/02-solution.md) · [算账](./solutions/by-category/03-toys-companion/03-cost.md) · [体验 ↗](https://smile-xuc.github.io/bringup/app/#/c/03-toys-companion) |
-| **04 · [Agent 硬件](./solutions/by-category/04-agent-hardware/)** | 口袋助手 / 桌面 AI 盒子 / 家庭中枢：多 Agent 编排 + 端云协同降级 | [商业](./solutions/by-category/04-agent-hardware/01-business.md) · [方案](./solutions/by-category/04-agent-hardware/02-solution.md) · [算账](./solutions/by-category/04-agent-hardware/03-cost.md) · [体验 ↗](https://smile-xuc.github.io/bringup/app/#/c/04-agent-hardware) |
-| **05 · [桌宠](./solutions/by-category/05-desktop-pet/)** | 语音情绪与动作表情三路同步、每日记忆日记、BLE 降级对话 | [商业](./solutions/by-category/05-desktop-pet/01-business.md) · [方案](./solutions/by-category/05-desktop-pet/02-solution.md) · [算账](./solutions/by-category/05-desktop-pet/03-cost.md) · [体验 ↗](https://smile-xuc.github.io/bringup/app/#/c/05-desktop-pet) |
-| **06 · [AI 耳机](./solutions/by-category/06-ai-earphone/)** | 跨语言实时同传、随身语音对话、会议录音听记 | [商业](./solutions/by-category/06-ai-earphone/01-business.md) · [方案](./solutions/by-category/06-ai-earphone/02-solution.md) · [算账](./solutions/by-category/06-ai-earphone/03-cost.md) · [体验 ↗](https://smile-xuc.github.io/bringup/app/#/c/06-ai-earphone) |
-| **07 · [录音卡 / 会议盒子](./solutions/by-category/07-recorder/)** | 双轨/说话人分离转写 + 纪要 Agent（摘要、决策、待办与原句证据） | [商业](./solutions/by-category/07-recorder/01-business.md) · [方案](./solutions/by-category/07-recorder/02-solution.md) · [算账](./solutions/by-category/07-recorder/03-cost.md) · [体验 ↗](https://smile-xuc.github.io/bringup/app/#/c/07-recorder) |
-| **08 · [智能手表 / 健康可穿戴](./solutions/by-category/08-smart-watch/)** | 端侧红线预警 + 云端心率/睡眠/血氧日报解读 + 会员订阅商业化 | [商业](./solutions/by-category/08-smart-watch/01-business.md) · [方案](./solutions/by-category/08-smart-watch/02-solution.md) · [算账](./solutions/by-category/08-smart-watch/03-cost.md) · [体验 ↗](https://smile-xuc.github.io/bringup/app/#/c/08-smart-watch) |
-| **09 · [具身智能](./solutions/by-category/09-embodied/)** | VLA 端云协同规划 + 本地安全门校验 + 机械臂/四足/人形多本体适配 | [商业](./solutions/by-category/09-embodied/01-business.md) · [方案](./solutions/by-category/09-embodied/02-solution.md) · [算账](./solutions/by-category/09-embodied/03-cost.md) · [体验 ↗](https://smile-xuc.github.io/bringup/app/#/c/09-embodied) |
+| **01 · [IPC / AI 视觉](./solutions/by-category/01-ipc/)** | 事件摘要、自然语言找回放、自定义告警、每日看护总结、一键成片 | [商业](./solutions/by-category/01-ipc/01-business.md) · [方案](./solutions/by-category/01-ipc/02-solution.md) · [算账](./solutions/by-category/01-ipc/03-cost.md) · [体验 ↗](https://smile-xuc.github.io/Bringup/app/#/c/01-ipc) |
+| **02 · [AI 眼镜](./solutions/by-category/02-ai-glasses/)** | 一看即懂（视觉问答）、面对面同传、给 AI 打电话、会议听记、波导提词 | [商业](./solutions/by-category/02-ai-glasses/01-business.md) · [方案](./solutions/by-category/02-ai-glasses/02-solution.md) · [算账](./solutions/by-category/02-ai-glasses/03-cost.md) · [体验 ↗](https://smile-xuc.github.io/Bringup/app/#/c/02-ai-glasses) |
+| **03 · [AI 玩具 / 陪伴 / 伴学](./solutions/by-category/03-toys-companion/)** | 爸妈声音克隆陪伴、每日学情日报、绘本拍照问答、口语陪练 | [商业](./solutions/by-category/03-toys-companion/01-business.md) · [方案](./solutions/by-category/03-toys-companion/02-solution.md) · [算账](./solutions/by-category/03-toys-companion/03-cost.md) · [体验 ↗](https://smile-xuc.github.io/Bringup/app/#/c/03-toys-companion) |
+| **04 · [Agent 硬件](./solutions/by-category/04-agent-hardware/)** | 口袋助手 / 桌面 AI 盒子 / 家庭中枢：多 Agent 编排 + 端云协同降级 | [商业](./solutions/by-category/04-agent-hardware/01-business.md) · [方案](./solutions/by-category/04-agent-hardware/02-solution.md) · [算账](./solutions/by-category/04-agent-hardware/03-cost.md) · [体验 ↗](https://smile-xuc.github.io/Bringup/app/#/c/04-agent-hardware) |
+| **05 · [桌宠](./solutions/by-category/05-desktop-pet/)** | 语音情绪与动作表情三路同步、每日记忆日记、BLE 降级对话 | [商业](./solutions/by-category/05-desktop-pet/01-business.md) · [方案](./solutions/by-category/05-desktop-pet/02-solution.md) · [算账](./solutions/by-category/05-desktop-pet/03-cost.md) · [体验 ↗](https://smile-xuc.github.io/Bringup/app/#/c/05-desktop-pet) |
+| **06 · [AI 耳机](./solutions/by-category/06-ai-earphone/)** | 跨语言实时同传、随身语音对话、会议录音听记 | [商业](./solutions/by-category/06-ai-earphone/01-business.md) · [方案](./solutions/by-category/06-ai-earphone/02-solution.md) · [算账](./solutions/by-category/06-ai-earphone/03-cost.md) · [体验 ↗](https://smile-xuc.github.io/Bringup/app/#/c/06-ai-earphone) |
+| **07 · [录音卡 / 会议盒子](./solutions/by-category/07-recorder/)** | 双轨/说话人分离转写 + 纪要 Agent（摘要、决策、待办与原句证据） | [商业](./solutions/by-category/07-recorder/01-business.md) · [方案](./solutions/by-category/07-recorder/02-solution.md) · [算账](./solutions/by-category/07-recorder/03-cost.md) · [体验 ↗](https://smile-xuc.github.io/Bringup/app/#/c/07-recorder) |
+| **08 · [智能手表 / 健康可穿戴](./solutions/by-category/08-smart-watch/)** | 端侧红线预警 + 云端心率/睡眠/血氧日报解读 + 会员订阅商业化 | [商业](./solutions/by-category/08-smart-watch/01-business.md) · [方案](./solutions/by-category/08-smart-watch/02-solution.md) · [算账](./solutions/by-category/08-smart-watch/03-cost.md) · [体验 ↗](https://smile-xuc.github.io/Bringup/app/#/c/08-smart-watch) |
+| **09 · [具身智能](./solutions/by-category/09-embodied/)** | VLA 端云协同规划 + 本地安全门校验 + 机械臂/四足/人形多本体适配 | [商业](./solutions/by-category/09-embodied/01-business.md) · [方案](./solutions/by-category/09-embodied/02-solution.md) · [算账](./solutions/by-category/09-embodied/03-cost.md) · [体验 ↗](https://smile-xuc.github.io/Bringup/app/#/c/09-embodied) |
 
 <details>
 <summary><strong>展开：单品类目录结构与全仓库文件树</strong></summary>
