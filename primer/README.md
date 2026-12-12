@@ -22,7 +22,7 @@
 |---|---|---|
 | 01 | [开放权重与模型授权](./01-open-weights.md) | 「开源模型」到底开放了什么？为什么厂商愿意开放？License 有哪些坑？端模型授权是怎么回事？ |
 | 02 | [模型规格与芯片载体](./02-model-size-chips.md) | 4B / 9B / 27B / 35B-A3B MoE 分别需要什么样的芯片才能跑？为什么瓶颈是内存带宽而不是算力？ |
-| 03 | [KV Cache 量化](./03-kv-cache-quantization.md) | 为什么聊得越久显存占得越多？量化压的是什么？巨值为什么让「直接粗存」翻车、旋转怎么救回来？另配 [交互式学习页](https://smile-xuc.github.io/bringup/kv-cache-quantization.html) |
+| 03 | [KV Cache 量化](./03-kv-cache-quantization.md) | 为什么聊得越久显存占得越多？量化压的是什么？巨值为什么让「直接粗存」翻车、旋转怎么救回来？另配 [交互式学习页](https://smile-xuc.github.io/Bringup/kv-cache-quantization.html) |
 | 04 | [Token 与计费](./04-token-billing.md) | 一次对话到底花多少钱？输入 / 输出 / 缓存 / 音频 token 怎么算？为什么「同传一小时」和「聊五句」不是同一套账？ |
 | 05 | [蒸馏](./05-distillation.md) | 蒸馏和量化有何不同？何时需要自研 / 采购端侧小模型？和端模型授权怎么一起看？ |
 | 06 | [端云协同基础](./06-edge-cloud.md) | 端侧该干什么、云端该干什么？延迟 / 隐私 / 成本 / 能力怎么切？ |

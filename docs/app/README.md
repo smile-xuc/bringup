@@ -4,7 +4,7 @@ GitHub Pages 上的静态网页，可以「添加到主屏幕」当 APP 用（PW
 
 体验中心按品类看方案时，先用仓库 README 的「[AI 硬件方案分层](../../README.md#ai-硬件方案分层)」判断厚度：L1 是交互与控制，L2 是带 harness 的任务完成，L3 是生成与外设闭环，三层可以叠加。品类卡片写「AI 在哪」时落到 **L1 / L2 / L3**，避免只写「带 AI」。入口是否语音或极简界面、有没有 harness、有没有生成或物理输出，以及价位锚点，都以该节为准。
 
-- 地址：<https://smile-xuc.github.io/bringup/app/>（Pages 是「从分支部署」master 的 `/docs`，合并即上线）
+- 地址：<https://smile-xuc.github.io/Bringup/app/>（Pages 是「从分支部署」master 的 `/docs`，合并即上线）
 - 没有后端、没有构建链：HTML + CSS + 原生 ES 模块；数据由仓库里的生成器产出并入库
 - 沿用官网的暖白底色、深灰文字、亮蓝主色与中性分隔线，统一线性图标和轻量微动效；系统深色和旧外观偏好均使用这一套浅色配色。手机底导航、平板紧凑导航与桌面侧栏共用一套页面。当前规范见 [界面设计说明](../../internal/UI_DESIGN.md)
 

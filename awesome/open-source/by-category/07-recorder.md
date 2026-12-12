@@ -1,7 +1,7 @@
 # 开源项目 · 录音/纪要方向
 
 > 本页收录录音/纪要方向的开源 AI 硬件与推理项目。
-> 完整索引见 [在线检索雷达 ↗](https://smile-xuc.github.io/bringup/open-source.html)（[`docs/open-source.html`](../../../docs/open-source.html)）。
+> 完整索引见 [在线检索雷达 ↗](https://smile-xuc.github.io/Bringup/open-source.html)（[`docs/open-source.html`](../../../docs/open-source.html)）。
 > 对应方案：[`solutions/by-category/07-recorder/`](../../../solutions/by-category/07-recorder/)
 
 ## 推荐参考项目

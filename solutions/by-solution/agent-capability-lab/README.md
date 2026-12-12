@@ -1,6 +1,6 @@
 # Agent 能力本地演练
 
-无依赖 Node.js runner，与[浏览器实验室](https://smile-xuc.github.io/bringup/app/#/lab)共用状态逻辑。这里的后台结果都是人工样本；不是上游协议适配器。
+无依赖 Node.js runner，与[浏览器实验室](https://smile-xuc.github.io/Bringup/app/#/lab)共用状态逻辑。这里的后台结果都是人工样本；不是上游协议适配器。
 
 ```bash
 node solutions/by-solution/agent-capability-lab/run.mjs voice

@@ -1,7 +1,7 @@
 # 开源项目 · AI 耳机方向
 
 > 本页收录 AI 耳机、同传与近耳可穿戴相关开源项目（开源整机偏少，允许含音频栈与翻译 App）。
-> 完整索引见 [在线检索雷达 ↗](https://smile-xuc.github.io/bringup/open-source.html)（[`docs/open-source.html`](../../../docs/open-source.html)）。
+> 完整索引见 [在线检索雷达 ↗](https://smile-xuc.github.io/Bringup/open-source.html)（[`docs/open-source.html`](../../../docs/open-source.html)）。
 > 对应方案：[`solutions/by-category/06-ai-earphone/`](../../../solutions/by-category/06-ai-earphone/)
 
 ## 推荐参考项目

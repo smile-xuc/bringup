@@ -348,7 +348,7 @@ input_audio_buffer.append …                (持续送 base64 音频)
 | [instructions.template.md](./instructions.template.md) | 提示词骨架：章节顺序 + 六个动态槽位 + 各段该写什么 |
 | [harness_skeleton.py](./harness_skeleton.py) | Runtime Host 最小骨架：建连、装配、前缀路由、`function_call_output` 回传、事件注入、会话滚动、打断 |
 | [.env.example](./.env.example) | 需要配置的环境变量 |
-| [交互式架构页](https://smile-xuc.github.io/bringup/omni-runtime-host.html) | 同一套内容的可视化版本（分类标签 + 搜索 + 折叠） |
+| [交互式架构页](https://smile-xuc.github.io/Bringup/omni-runtime-host.html) | 同一套内容的可视化版本（分类标签 + 搜索 + 折叠） |
 
 ---
 

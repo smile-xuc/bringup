@@ -5,7 +5,7 @@
 
 ## 1. 综合索引（HTML 大盘）
 
-完整项目集（139+ 项目，15 个品类）：**[在线搜索与筛选大盘 ↗](https://smile-xuc.github.io/bringup/open-source.html)**（仓内静态源页：[`../../docs/open-source.html`](../../docs/open-source.html)）
+完整项目集（139+ 项目，15 个品类）：**[在线搜索与筛选大盘 ↗](https://smile-xuc.github.io/Bringup/open-source.html)**（仓内静态源页：[`../../docs/open-source.html`](../../docs/open-source.html)）
 
 可在浏览器打开 HTML 进行搜索、分类筛选、Star 数排序。**HTML 是浏览/检索大盘**，按能力轴分类（语音 AI、视觉 AI、机器人、可穿戴、芯片平台等）。
 
